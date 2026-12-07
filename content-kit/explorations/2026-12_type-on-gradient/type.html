@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>TBA type on a gradient: exploration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kit-size" content="1080x1350">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="overlay.css">
+<link rel="stylesheet" href="page.css">
+<!-- tba-frame -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 17px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block, #tba-foot.block { border-radius: 12px; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
+#tba-bar span { font: 700 13px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<!-- EXPLORATION, 7 Dec 2026. Not part of the look: the guide has no gradient, no halftone ball and no motion in the loud look.
+     Slides are from batches/2026-12_wrapped/work/, words untouched (COPY.md is the source).
+     A kit working file like any other: overview, ?slide=N, ?sheet=1. More in README.md. -->
+<body>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../../../templates/">&larr; Templates</a><span><b>05</b> · Templates</span></div></div>
+<!-- /tba-frame -->
+
+
+<header id="tg-head" class="tg-wrap tg-only">
+  <div class="tg-row"><span class="tg-lb">Exploration 02</span><span class="tg-lb">7 Dec 2026</span><span class="tg-lb">Not part of the look</span></div>
+  <h1>Type on a gradient, in black or white</h1>
+  <p>The first exploration put a gradient behind the paper. Here the paper is gone. The gradient fills the frame, and the type is one layer on top of it in one colour: black or white.</p>
+  <p>Where the look used colour (the blue ball, the grey second weight, the blue tag) it now uses halftone and weight.</p>
+  <p>Below: the styles, the parts, eleven recap frames built from them, and a proposal for how the type moves.</p>
+  <p class="tg-small">The gradients on this page are stand-ins. The real backgrounds are being made separately, and the type layer does not depend on them.</p>
+  <div class="tg-controls" role="group" aria-label="Switches for every frame on the page">
+    <div class="tg-group" data-key="ground"><span class="tg-lb">Ground</span><button type="button" data-v="">As designed</button><button type="button" data-v="night">Night</button><button type="button" data-v="blue">Blue</button><button type="button" data-v="dusk">Dusk</button><button type="button" data-v="dawn">Dawn</button><button type="button" data-v="day">Day</button></div>
+    <div class="tg-group" data-key="colour"><span class="tg-lb">Type</span><button type="button" data-v="">Auto</button><button type="button" data-v="black">Black</button><button type="button" data-v="white">White</button></div>
+    <div class="tg-group" data-key="play"><span class="tg-lb">Motion</span><button type="button" data-v="1">Play</button><button type="button" data-v="0">Still</button></div>
+    <div class="tg-group" data-key="breath"><span class="tg-lb">One breath</span><button type="button" data-v="10">10 s</button><button type="button" data-v="5">5 s</button></div>
+    <div class="tg-group" data-key="ratio"><span class="tg-lb">In : out</span><button type="button" data-v="5:5">5 : 5</button><button type="button" data-v="4:6">4 : 6</button></div>
+  </div>
+  <div id="tg-checks"></div>
+</header>
+
+<!-- ======================================================= 1. STYLES ======================================================= -->
+<div class="tg-sec" id="styles">
+  <div class="tg-wrap tg-only">
+    <div class="tg-row"><span class="tg-lb">1</span><span class="tg-lb">Styles</span></div>
+    <h2>One colour, the same type, one screen</h2>
+    <p>The type styles are the loud look's own. Nothing was added to them. What changes is the colour, which is now a single one, and the way tone is made.</p>
+
+    <div class="tg-pair" data-pair>
+      <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+        <div class="top"><span class="label">TYPE</span><span class="label" data-swap="BLACK #000000">WHITE #FFFFFF</span></div>
+        <div class="rule"></div>
+        <p class="label s cap first">NUMERAL / ARCHIVO 600 / 200 TO 520 PX / LINE 0.9 / TRACKING −3%</p>
+        <p class="hero">6.6M</p>
+        <p class="label s cap">TITLE / ARCHIVO 400 AND 600 / 72 PX / LINE 1.0</p>
+        <p class="title wide">Minutes <b>you spent breathing</b></p>
+        <p class="label s cap">NOTE / ARCHIVO 400 / 40 PX / LINE 1.2</p>
+        <p class="note" style="margin-top:0">111,000 hours. Or 12.7 years of calm.</p>
+        <p class="label s cap">QUOTE / ARCHIVO 600 / 46 PX / LINE 1.1</p>
+        <ul class="quotes"><li><p class="q">“Like instant magic”</p></li></ul>
+        <p class="label s cap">LABEL / IBM PLEX MONO 400 / 26 PX / CAPITALS / TRACKING +4%</p>
+        <p class="label">MINUTES 05 / TOGETHER</p>
+      </div>
+    </div>
+
+    <div class="tg-pair" data-pair>
+      <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+        <div class="top"><span class="label">HALFTONE</span><span class="label">45° / ROUND DOT / 14 PX</span></div>
+        <div class="rule"></div>
+        <p class="label s cap first">FIVE TONES</p>
+        <div class="tones">
+          <figure><div class="ball ht t20"></div><figcaption class="label s">20</figcaption></figure>
+          <figure><div class="ball ht t40"></div><figcaption class="label s">40</figcaption></figure>
+          <figure><div class="ball ht t60"></div><figcaption class="label s">60</figcaption></figure>
+          <figure><div class="ball ht t80"></div><figcaption class="label s">80</figcaption></figure>
+          <figure><div class="ball"></div><figcaption class="label s">SOLID</figcaption></figure>
+        </div>
+        <p class="label s cap">A FLAT SCREEN ON NUMERALS, 80</p>
+        <p class="hero ht t80" style="font-size:250px">837,509</p>
+        <p class="label s cap">A GRADED SCREEN: SOLID AT THE FOOT, THINNING UPWARD</p>
+        <p class="hero" data-ht="screen" style="font-size:250px">35M+</p>
+        <p class="label s cap">A LINE OF DOTS, AND THE 4 PX RULE</p>
+        <span class="leader"></span>
+        <div class="rule" style="margin-top:0"></div>
+      </div>
+    </div>
+
+    <ul class="tg-rules">
+      <li><b>One colour per frame.</b> Black or white. No grey, no see-through type, no second colour.</li>
+      <li><b>White on dark, black on light.</b> The page measures the gradient under every piece of text and picks the colour whose worst spot is better. Small text needs 4.5 to 1. Titles and numerals need 3 to 1.</li>
+      <li><b>Keep the bright band off the text.</b> A gradient that runs from dark to light inside one frame has a middle where neither colour can carry small text. Put that band in the free middle of the layout. To see it, switch the ground to Dusk at the top: most frames fail, and the two that were laid out around the band (04 and 10) pass.</li>
+      <li><b>The second weight is a weight.</b> Regular beside semibold, in the same colour. The grey is gone.</li>
+      <li><b>One screen.</b> Round dots at 45 degrees, 14 px from dot to dot. Five tones: 20, 40, 60, 80 and solid.</li>
+      <li><b>Screens are for big shapes.</b> The ball from 150 px across, numerals from 200 px, bands. Never under or inside small text.</li>
+      <li><b>Small parts get a line of dots.</b> Between a label and its value, and as the scale of a bar.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================================= 2. COMPONENTS ======================================================= -->
+<div class="tg-sec" id="components">
+  <div class="tg-wrap tg-only">
+    <div class="tg-row"><span class="tg-lb">2</span><span class="tg-lb">Components</span></div>
+    <h2>The parts of a sleeve, redrawn for one colour</h2>
+    <p>The layout is the label sleeve as it is in the kit: label row, title beside the ball, free middle, numerals, note, rule, tag. Add the class <code>overlay</code> to a slide and every part below takes the frame's colour.</p>
+
+    <div class="tg-cards">
+
+      <article class="tg-card">
+        <div><h3>Head</h3><p>Label row, then the title beside the ball. The title's two weights replace its two colours.</p><pre>&lt;h2 class="title"&gt;Minutes &lt;b&gt;you spent breathing&lt;/b&gt;&lt;/h2&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed style="--k:0.4">
+            <div class="top"><span class="label">MINUTES 05</span><span class="label">2026</span></div>
+            <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Minutes <b>you spent breathing</b></h2></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Ball</h3><p>Still a flat circle. Under 150 px it is solid. From 150 px it can carry a screen. In motion its dots swell with the inhale until the circle is solid, and thin out again with the exhale.</p><pre>&lt;div class="ball"&gt;&lt;/div&gt;
+&lt;div class="ball ht t60"&gt;&lt;/div&gt;
+&lt;div class="ball ht t60" data-live="tone"&gt;&lt;/div&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <div class="balls">
+              <figure><div class="ball" style="--d:110px"></div><figcaption class="label s">SOLID</figcaption></figure>
+              <figure><div class="ball ht t40" style="--d:230px"></div><figcaption class="label s">SCREEN 40</figcaption></figure>
+              <figure><div class="ball ht t80" style="--d:230px"></div><figcaption class="label s">SCREEN 80</figcaption></figure>
+              <figure><div class="ball ht t60" style="--d:230px" data-live="tone"></div><figcaption class="label s">BREATHING</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Numerals, solid</h3><p>The default. Everything else on this list is a variant of it.</p><pre>&lt;p class="hero"&gt;&lt;span data-fit="320"&gt;112,849&lt;/span&gt;&lt;/p&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <p class="hero" style="font-size:270px">112,849</p>
+            <p class="note">59,790 of you were new this year.<br>Welcome to the band.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Numerals, screen</h3><p>Solid at the foot, dots thinning to the top. In motion the solid part rises with the inhale. Numerals from 200 px only.</p><pre>&lt;p class="hero" data-ht="screen"&gt;…&lt;/p&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <p class="hero" data-ht="screen" style="font-size:320px">6.6M</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Numerals, window</h3><p>A solid band from edge to edge with the numerals cut out, so the gradient is the colour of the number.</p><pre>&lt;p class="hero" data-ht="window"&gt;…&lt;/p&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <p class="hero" data-ht="window" style="font-size:270px">837,509</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Numerals, echo</h3><p>The line repeated above itself in lighter screens. Needs height, so it is for stories.</p><pre>&lt;span data-fit="320" data-echo="2"&gt;35M+&lt;/span&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <p class="hero" style="font-size:250px"><span data-echo="2">35M+</span></p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Rows</h3><p>Label, a line of dots, value. Both ends are the same colour and weight now, and the dots keep them apart.</p><pre>&lt;p class="row label"&gt;&lt;span&gt;NEW THIS YEAR&lt;/span&gt;&lt;span&gt;59,790&lt;/span&gt;&lt;/p&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <div class="rows" style="margin-top:0">
+              <p class="row label"><span>NEW THIS YEAR</span><span>59,790</span></p>
+              <p class="row label"><span>EVERY MONTH</span><span>22,512</span></p>
+              <p class="row label"><span>BUSIEST WEEK</span><span>9,709</span></p>
+              <p class="row label"><span>BUSIEST DAY</span><span>3,241</span></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Bars</h3><p>A solid bar on a scale of dots. The scale ends at 50%, as in the kit.</p><pre>&lt;div class="bar" style="--v:41"&gt;…&lt;/div&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <div class="rows" style="margin-top:0">
+              <div class="bar" style="--v:41"><span class="label">MORNING</span><i></i><span class="label">41%</span></div>
+              <div class="bar" style="--v:22"><span class="label">NIGHT</span><i></i><span class="label">22%</span></div>
+              <div class="bar" style="--v:19"><span class="label">EVENING</span><i></i><span class="label">19%</span></div>
+              <div class="bar" style="--v:18"><span class="label">AFTERNOON</span><i></i><span class="label">18%</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tg-card">
+        <div><h3>Band</h3><p>A field of dots across the free middle, from edge to edge. The only part that is halftone and nothing else. It swells with the inhale.</p><pre>&lt;div class="mid"&gt;&lt;canvas class="ht-band"&gt;&lt;/canvas&gt;&lt;/div&gt;</pre></div>
+        <div class="tg-pair" data-pair>
+          <div class="slide sleeve overlay tg-panel" data-colour="white" data-panel="night" data-fixed>
+            <div class="mid"><canvas class="ht-band"></canvas></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================= 3. FRAMES ======================================================= -->
+<div class="tg-sec" id="frames">
+  <div class="tg-wrap tg-only">
+    <div class="tg-row"><span class="tg-lb">3</span><span class="tg-lb">Frames</span></div>
+    <h2>Eleven recap frames</h2>
+    <p>Real slides from the 2026 recap, words untouched. Under each frame: the colour the page picked and the lowest contrast it measured under the text. Change the ground or force a colour with the switches at the top and the numbers follow.</p>
+  </div>
+  <div class="tg-grid">
+
+<section class="slide sleeve overlay" data-name="cover" data-ground="night" data-colour="auto" data-k="0.6">
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SWIPE →</p>
+</section>
+<aside class="tg-note tg-only"><h3>Cover, by night</h3><p>Solid numerals. The ball is a 60 screen and breathes.</p></aside>
+
+<section class="slide sleeve overlay" data-name="cover" data-ground="dawn" data-colour="auto" data-k="0.6">
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SWIPE →</p>
+</section>
+<aside class="tg-note tg-only"><h3>Cover, at dawn</h3><p>The same file on a light ground. Nothing changed but the colour.</p></aside>
+
+<section class="slide sleeve overlay" data-name="community" data-ground="blue" data-colour="auto" data-k="0.2">
+  <div class="top"><span class="label">COMMUNITY 01</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">People who<br><b>breathed with us</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">112,849</span></p>
+    <p class="note">59,790 of you were new this year.<br>Welcome to the band.</p>
+    <div class="rows">
+      <p class="row label"><span>NEW THIS YEAR</span><span>59,790</span></p>
+      <p class="row label"><span>EVERY MONTH</span><span>22,512</span></p>
+      <p class="row label"><span>BUSIEST WEEK</span><span>9,709</span></p>
+      <p class="row label"><span>BUSIEST DAY</span><span>3,241</span></p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">ALL OF YOU</p>
+</section>
+<aside class="tg-note tg-only"><h3>Rows</h3><p>The ground is the look's own blue. Lines of dots lead from each label to its value. The ball is small here, so it is solid.</p></aside>
+
+<section class="slide sleeve overlay" data-name="practices" data-ground="dusk" data-band="0.36" data-colour="auto" data-k="0.42">
+  <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Practices<br><b>you completed</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero" data-ht="window"><span data-fit="320">837,509</span></p>
+    <p class="note">One finished practice every 35 seconds,<br>all year long. You kept showing up.<br>That means the world to us.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">JAN – DEC</p>
+</section>
+<aside class="tg-note tg-only"><h3>Window</h3><p>The app's own sky. Its bright band sits in the free middle, where there is no text. The number is cut out of a solid band, so the sky is its colour.</p></aside>
+
+<section class="slide sleeve overlay" data-name="minutes" data-ground="day" data-colour="auto" data-k="0.5">
+  <div class="top"><span class="label">MINUTES 05</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Minutes <b>you spent breathing</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero" data-ht="screen"><span data-fit="320">6.6M</span></p>
+    <p class="note">111,000 hours. Or 12.7 years of calm.<br>The longest album ever recorded,<br>and nobody smashed a guitar.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">TOGETHER</p>
+</section>
+<aside class="tg-note tg-only"><h3>Screen</h3><p>The number is solid at the foot and thins to dots at the top. With the inhale the solid part rises until the number is full.</p></aside>
+
+<section class="slide sleeve overlay" data-name="breaths" data-ground="night" data-colour="auto" data-k="0.3">
+  <div class="top"><span class="label">BREATHS 06</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Slow breaths<br><b>taken with us</b></h2></div>
+  <div class="mid"><canvas class="ht-band" aria-hidden="true"></canvas></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">35M+</span></p>
+    <p class="note">Every one a little slower than the one before.<br>Slowing down in 2026 is pure rebellion.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">ROUGHLY</p>
+</section>
+<aside class="tg-note tg-only"><h3>Band</h3><p>A field of dots fills the free middle from edge to edge and swells with the inhale. No text touches it.</p></aside>
+
+<section class="slide sleeve overlay" data-name="ratios" data-ground="blue" data-colour="auto" data-k="0.36" data-ratio="4:6">
+  <div class="top"><span class="label">TOP RATIOS 07</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Your <b>rhythm</b> this year</h2></div>
+  <div class="mid ratios">
+    <div><p class="label">MOST BREATHED</p><p class="mark">4 : 6</p></div>
+    <div class="pair">
+      <div><p class="label">RUNNER-UP</p><p class="mark">5 : 7</p></div>
+      <div><p class="label">NEWCOMER OF THE YEAR</p><p class="mark">5.5 : 5.5</p></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <p class="note">4 in, 6 out won by a mile: 2 of every 5 practices. Punk needs three chords. You needed two numbers.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">RANKED BY YOU</p>
+</section>
+<aside class="tg-note tg-only"><h3>Ratios</h3><p>Type only. This frame breathes at 4 : 6, the ratio it is about.</p></aside>
+
+<section class="slide sleeve overlay" data-name="time of day" data-ground="dawn" data-colour="auto" data-k="0.36">
+  <div class="top"><span class="label">TIME OF DAY 08</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">When <b>you breathe</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">Mornings</span></p>
+    <p class="note">41% of practices happen in the morning. Breath first, inbox later. Anarchy.</p>
+    <div class="rows">
+      <div class="bar" style="--v:41"><span class="label">MORNING</span><i></i><span class="label">41%</span></div>
+      <div class="bar" style="--v:22"><span class="label">NIGHT</span><i></i><span class="label">22%</span></div>
+      <div class="bar" style="--v:19"><span class="label">EVENING</span><i></i><span class="label">19%</span></div>
+      <div class="bar" style="--v:18"><span class="label">AFTERNOON</span><i></i><span class="label">18%</span></div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SINCE MAY</p>
+</section>
+<aside class="tg-note tg-only"><h3>Bars</h3><p>Solid bars on a scale of dots. Black type, because the ground is light.</p></aside>
+
+<section class="slide sleeve overlay" data-name="reviews" data-ground="night" data-colour="auto" data-k="0.15">
+  <div class="top"><span class="label">REVIEWS 12</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">What <b>you told</b> us</h2></div>
+  <div class="mid">
+    <ul class="quotes">
+      <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
+      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
+      <li><p class="q">“Even my 6 year old uses it on demand”</p><p class="label s">APP STORE</p></li>
+      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
+      <li><p class="q">“Resonant breathing has given me me back”</p><p class="label s">GOOGLE PLAY</p></li>
+    </ul>
+  </div>
+  <div class="bottom">
+    <p class="note">You shared your love.<br>We read these out loud. Twice.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">YOUR WORDS</p>
+</section>
+<aside class="tg-note tg-only"><h3>Quotes</h3><p>The most text of any frame, and no halftone at all. The sources were grey. Now they are told apart by face and size only.</p></aside>
+
+<section class="slide sleeve story overlay" style="--h:1920px" data-name="story cover" data-ground="dusk" data-band="0.35" data-colour="auto" data-k="0.4">
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+</section>
+<aside class="tg-note tg-only"><h3>Story cover</h3><p>9:16 on the app's sky. The band keeps the height it has on 4:5, so it still fits in the free middle.</p></aside>
+
+<section class="slide sleeve story overlay" style="--h:1920px" data-name="story minutes" data-ground="day" data-colour="auto" data-k="0.1">
+  <div class="top"><span class="label">MINUTES 05</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Minutes <b>you spent breathing</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="285" data-echo="2">6.6M</span></p>
+    <p class="note">111,000 hours. Or 12.7 years of calm.<br>The longest album ever recorded,<br>and nobody smashed a guitar.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">TOGETHER</p>
+</section>
+<aside class="tg-note tg-only"><h3>Story with echo</h3><p>The number three times: a 20 screen, a 50 screen, then solid.</p></aside>
+
+  </div>
+</div>
+
+<!-- ======================================================= 4. MOTION ======================================================= -->
+<div class="tg-sec" id="motion">
+  <div class="tg-wrap tg-only">
+    <div class="tg-row"><span class="tg-lb">4</span><span class="tg-lb">Motion: a proposal</span></div>
+    <h2>The type moves on the breath</h2>
+    <p>The app has one movement: a breath. The proposal is that the type has no other clock. The four frames below run on it now, in this page.</p>
+
+    <table class="tg-table">
+      <tr><th>Rule</th><th>What it means</th></tr>
+      <tr><td>One clock</td><td>Time is counted in breaths, not seconds. The ball, the gradient and the type share the same breath. Its length is a setting: 10 s is the app's pace, 5 s is double time for reels. Its ratio is the app's: 5 : 5, 4 : 6.</td></tr>
+      <tr><td>One curve</td><td>Everything eases the way the breath does: slow, fast, slow. No bounce, no overshoot, nothing at constant speed.</td></tr>
+      <tr><td>In, hold, out</td><td>Parts arrive during an inhale and are all in place at its top. They hold. They leave in the last third of an exhale. A frame lasts one breath or more.</td></tr>
+      <tr><td>Nothing fades</td><td>There is no see-through state anywhere. When tone has to change, the halftone does it: dots grow or shrink.</td></tr>
+      <tr><td>One move per part</td><td>A part always moves the same way, on every slide. The list is below.</td></tr>
+    </table>
+
+    <table class="tg-table">
+      <tr><th>Move</th><th>For</th><th>What happens</th></tr>
+      <tr><td>Tick</td><td>Mono labels, the tag</td><td>The label types in, one character at a time.</td></tr>
+      <tr><td>Rise</td><td>Title, note, quotes, words as numerals</td><td>Each line comes up from behind its own baseline. The next line starts a little later.</td></tr>
+      <tr><td>Count</td><td>Numbers</td><td>The number counts up to its value in its own format, and develops from dots while it does.</td></tr>
+      <tr><td>Develop</td><td>The ball, screens, numerals on the way out</td><td>Dots grow until the shape is solid. To leave, they shrink to nothing.</td></tr>
+      <tr><td>Draw</td><td>Rule, bars, lines of dots</td><td>Grows from the left. Leaves to the right.</td></tr>
+      <tr><td>Breathe</td><td>The ball, screened numerals, the band; the width of the numerals</td><td>Never stops. Tone follows the breath. As an option, the numerals also narrow on the exhale and return to their drawn width on the inhale.</td></tr>
+      <tr><td>Turn</td><td>The colour of the type</td><td>Black becomes white, or white black, only at a turn of the breath, as a cut. Never as a fade.</td></tr>
+    </table>
+  </div>
+
+  <div class="tg-grid">
+
+<section class="slide sleeve overlay" data-name="score in two breaths" data-ground="blue" data-colour="auto" data-k="0.42" data-score data-breaths="2" id="m-score">
+  <div class="top"><span class="label">COMMUNITY 01</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">People who<br><b>breathed with us</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">112,849</span></p>
+    <p class="note">59,790 of you were new this year.<br>Welcome to the band.</p>
+    <div class="rows">
+      <p class="row label"><span>NEW THIS YEAR</span><span>59,790</span></p>
+      <p class="row label"><span>EVERY MONTH</span><span>22,512</span></p>
+      <p class="row label"><span>BUSIEST WEEK</span><span>9,709</span></p>
+      <p class="row label"><span>BUSIEST DAY</span><span>3,241</span></p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">ALL OF YOU</p>
+</section>
+<aside class="tg-note tg-only"><h3>The house score</h3><p>One attribute on the slide gives it this score. In on the first inhale, hold, out at the end of the second exhale. The blue line is now.</p><div class="tg-score" data-for="m-score"></div><div class="tg-score-key tg-lb"><span><i></i>arrives</span><span><i class="out"></i>leaves</span></div></aside>
+
+<section class="slide sleeve overlay" data-name="score in one breath" data-ground="dawn" data-colour="auto" data-k="0.36" data-score id="m-bars">
+  <div class="top"><span class="label">TIME OF DAY 08</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">When <b>you breathe</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">Mornings</span></p>
+    <p class="note">41% of practices happen in the morning. Breath first, inbox later. Anarchy.</p>
+    <div class="rows">
+      <div class="bar" style="--v:41"><span class="label">MORNING</span><i></i><span class="label">41%</span></div>
+      <div class="bar" style="--v:22"><span class="label">NIGHT</span><i></i><span class="label">22%</span></div>
+      <div class="bar" style="--v:19"><span class="label">EVENING</span><i></i><span class="label">19%</span></div>
+      <div class="bar" style="--v:18"><span class="label">AFTERNOON</span><i></i><span class="label">18%</span></div>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SINCE MAY</p>
+</section>
+<aside class="tg-note tg-only"><h3>The same score in one breath</h3><p>The reel pace. A word as the numeral rises instead of counting. Bars draw, their labels tick.</p><div class="tg-score" data-for="m-bars"></div></aside>
+
+<section class="slide sleeve overlay" data-name="breathe" data-ground="night" data-colour="auto" data-k="0.6">
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero" data-live="wdth"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SWIPE →</p>
+</section>
+<aside class="tg-note tg-only"><h3>Breathe</h3><p>No score, nothing arrives or leaves. The ball's dots swell, and the numerals use Archivo's width axis: narrower on the exhale, back to their drawn width at the top of the inhale. They never get wider than the still.</p></aside>
+
+<section class="slide sleeve overlay" data-name="turn" data-ground="night,day" data-turn="3" data-keep data-colour="auto" data-k="0.42" data-score data-breaths="3" data-leave="2">
+  <div class="top"><span class="label">TOP FAN 10</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Practices by<br><b>one of you</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">386</span></p>
+    <p class="note">386 practices on one counter.<br>Front row at every show.<br>You know who you are, and we love you for it.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">FRONT ROW</p>
+</section>
+<aside class="tg-note tg-only"><h3>Turn</h3><p>Night becomes day and back. The frame plays for two breaths, then the ground changes during a third breath with only the ball on screen. The type comes back in the other colour. While a ground passes through its middle, no text should be on it.</p></aside>
+
+  </div>
+
+  <div class="tg-wrap tg-only">
+    <h3 style="margin-top:44px">How it is written</h3>
+    <p>The score lives in the working file, next to the words. <code>data-score</code> on a slide gives it the house score. A part can carry its own cue: the move, the breath, and the share of that phase in per cent.</p>
+<pre class="tg-code">&lt;section class="slide sleeve overlay" data-score data-breaths="2"&gt;       the house score over two breaths
+  &lt;p class="note" data-in="rise 1 50-95" data-out="rise 2 68-92"&gt;…&lt;/p&gt;   this note's own cue
+  &lt;div class="ball ht t60" data-live="tone"&gt;&lt;/div&gt;                       breathes all the time
+&lt;/section&gt;
+
+type.html?slide=12&amp;t=3.2&amp;breath=5              frame 12 at 3.2 s, exact size: one frame of a video
+type.html?slide=12&amp;t=3.2&amp;bare=1&amp;colour=white   the same frame with no background, in white, to lay over footage</pre>
+    <table class="tg-table">
+      <tr><th>How to build it</th><th>Good for</th><th>Cost</th></tr>
+      <tr><td>This sketch, in the kit</td><td>The score stays next to the words and the layout. Any moment is a still at exact size, so stills and video come from one file.</td><td>About 400 lines of our own script to keep. Video needs a frame export and a tool to join frames (ffmpeg, not on this computer yet).</td></tr>
+      <tr><td>GSAP in the kit</td><td>The same idea with a well-known library doing the timing and the line splitting. Worth it if the moves get more complex than these.</td><td>A dependency, and the breath clock still has to be written on top.</td></tr>
+      <tr><td>A motion tool (After Effects, Rive, Jitter)</td><td>A motion designer can take over and polish by hand.</td><td>Every slide is rebuilt by hand from the score. Words and numbers get copied, so they can drift from COPY.md.</td></tr>
+      <tr><td>The video editor</td><td>Fastest for one reel.</td><td>Nothing is reusable, and the timing lives in one person's project file.</td></tr>
+    </table>
+    <p style="margin-top:18px"><b>Proposed:</b> keep the score in the kit as the one place where timing is decided, export frames with no background in black and in white, and lay them over the gradient in whichever editor cuts the reel.</p>
+  </div>
+</div>
+
+<footer id="tg-foot" class="tg-wrap tg-only">
+  <div class="tg-row" style="border:0;padding:0"><span class="tg-lb">Not done, not checked</span></div>
+  <ul class="tg-rules" style="margin-top:12px">
+    <li><b>Breaks three rules of the guide.</b> "No gradient in the loud look", "the ball is a flat circle in the ink", and there is no motion in the guide at all. Nothing here is in the kit or the guide.</li>
+    <li><b>No video file.</b> Frames only. Joining them needs ffmpeg, which is not installed here.</li>
+    <li><b>Checked as stills in Chrome on one Mac.</b> Not seen on a phone, and not in Safari.</li>
+    <li><b>The grounds are stand-ins.</b> The type has not been tried on the real fluid layer or the 24-hour sky yet.</li>
+  </ul>
+  <p class="tg-small" style="margin-top:18px">Files: <code>ContentKit/explorations/2026-12_type-on-gradient/</code>, README.md first. The folder <code>stills/</code> holds the 15 frames, the type layer of the 11 recap frames alone in white and in black (PNG with no background), and four motion strips.</p>
+</footer>
+
+<script>
+/* the specimen panels: the same sample again in black on a light ground */
+Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function (pair) {
+  var b = pair.firstElementChild.cloneNode(true);
+  b.dataset.colour = 'black'; b.dataset.panel = 'day';
+  Array.prototype.forEach.call(b.querySelectorAll('[data-swap]'), function (el) { el.textContent = el.dataset.swap; });
+  pair.appendChild(b);
+});
+</script>
+<script src="motion.js"></script>
+<script src="ground.js"></script>
+<script src="overlay.js"></script>
+<script>
+/* this page only: switches, captions, the score drawing */
+(function () {
+  var TG = window.TG, q = new URLSearchParams(location.search), root = document.documentElement;
+  function slides() { return Array.prototype.slice.call(document.querySelectorAll('section.slide.overlay')); }
+  var state = { ground: q.get('ground') || '', colour: q.get('colour') || '', play: TG.cfg.playing ? '1' : '0', breath: String(TG.cfg.breath), ratio: TG.cfg.ratio.join(':') };
+  if (state.colour === 'black' || state.colour === 'white') TG.force.colour = state.colour; else state.colour = '';
+  if (q.get('score') === '1') slides().forEach(function (s) { s.setAttribute('data-score', ''); });      /* a test aid: the house score on every frame */
+  slides().forEach(function (s) { s.dataset.ground0 = s.dataset.ground || ''; if (state.ground && TG.ground.ramps[state.ground] && !s.hasAttribute('data-keep')) s.dataset.ground = state.ground; });
+
+  function press() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tg-group'), function (g) {
+      Array.prototype.forEach.call(g.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === state[g.dataset.key])); });
+    });
+  }
+  function captions() {
+    var n = { white: 0, black: 0 }, low = null, fails = [];
+    slides().forEach(function (s, i) {
+      var fig = s.closest('.kit-fig'), cap = fig && fig.querySelector('figcaption'); if (!cap) return;
+      var el = cap.querySelector('.tg-is') || cap.appendChild(document.createElement('span'));
+      var is = s.dataset.is || 'white', c = s.dataset.contrast, ok = s.dataset.pass !== '0';
+      n[is]++;
+      el.className = 'tg-is' + (ok ? '' : ' fail');
+      el.textContent = is + (c ? ' ' + c + ' : 1' : '') + (ok ? '' : ' too low');
+      if (c && (low === null || +c < low.c)) low = { c: +c, i: i + 1, under: s.dataset.under };
+      if (!ok) fails.push('frame ' + String(i + 1).padStart(2, '0') + ' (' + is + ' ' + c + ' : 1 under ' + s.dataset.under + ', ' + (is === 'white' ? 'black' : 'white') + ' would be ' + s.dataset.other + ' : 1)');
+    });
+    var rep = document.getElementById('tg-report');
+    if (rep) rep.textContent = 'Type check: ' + slides().length + ' frames, white on ' + n.white + ', black on ' + n.black + '. ' + (low ? 'Lowest contrast under text: ' + low.c.toFixed(1) + ' : 1, frame ' + String(low.i).padStart(2, '0') + ', under ' + low.under + '. ' : '') + (fails.length ? 'Too low on ' + fails.length + ': ' + fails.join('; ') + '.' : 'Nothing is too low.') + (TG.cfg.reduced && !TG.cfg.playing ? ' Motion is off because this computer asks for reduced motion; "Play" turns it on.' : '');
+    root.dataset.type = rep ? rep.textContent : '';
+  }
+  document.addEventListener('tg:colour', captions);
+
+  /* the score of a frame, drawn: one row per kind of part, bars where it arrives and leaves */
+  function drawScore(box) {
+    var frame = document.getElementById(box.dataset.for); if (!frame) return;
+    var breaths = Math.max(1, parseInt(frame.dataset.breaths, 10) || 1), r = TG.parseRatio(frame.dataset.ratio) || TG.cfg.ratio, share = r[0] / (r[0] + r[1]);
+    function x(tau) { var ph = Math.min(breaths * 2 - 1, Math.floor(tau)), p = tau - ph, k = Math.floor(ph / 2), u = ph % 2 ? share + p * (1 - share) : p * share; return (k + u) / breaths * 100; }
+    var rows = {}, order = [];
+    TG.score(frame).forEach(function (c) { if (!rows[c.name]) { rows[c.name] = []; order.push(c.name); } rows[c.name].push(c); });
+    var phases = '';
+    for (var k = 0; k < breaths; k++) phases += '<div class="ph in" style="left:' + x(k * 2) + '%;width:' + (x(k * 2 + 1) - x(k * 2)) + '%">in</div><div class="ph" style="left:' + x(k * 2 + 1) + '%;width:' + (x(k * 2 + 1.999) - x(k * 2 + 1)) + '%">out</div>';
+    var html = '<div class="sr hd"><span class="tg-lb">breath</span><div class="tr">' + phases + '</div></div>';
+    order.forEach(function (name) {
+      var bars = phases.replace(/>(in|out)</g, '><');
+      rows[name].forEach(function (c) {
+        if (c.i) bars += '<div class="cu" title="' + c.i.move + '" style="left:' + x(c.i.a) + '%;width:' + (x(c.i.b) - x(c.i.a)) + '%"></div>';
+        if (c.o) bars += '<div class="cu out" title="' + c.o.move + '" style="left:' + x(c.o.a) + '%;width:' + (x(c.o.b) - x(c.o.a)) + '%"></div>';
+      });
+      html += '<div class="sr"><span class="tg-lb">' + name + '</span><div class="tr">' + bars + '</div></div>';
+    });
+    box.innerHTML = html + '<div class="now" hidden></div>';
+    box._frame = frame; box._x = x; box._now = box.querySelector('.now');
+  }
+  var scores = Array.prototype.slice.call(document.querySelectorAll('.tg-score'));
+  TG.hooks.push(function (frame, st) {
+    scores.forEach(function (box) {
+      if (box._frame !== frame || !box._now) return;
+      if (st.still) { box._now.hidden = true; return; }
+      box._now.hidden = false; box._now.style.left = 'calc(74px + (100% - 74px) * ' + (box._x(st.tau) / 100).toFixed(4) + ')';
+    });
+  });
+
+  TG.ready(function () {
+    var checks = document.getElementById('tg-checks'), kit = document.getElementById('kit-report');
+    if (checks) { if (kit) checks.appendChild(kit); var rep = document.createElement('pre'); rep.id = 'tg-report'; checks.appendChild(rep); }
+    /* each note goes under its slide */
+    Array.prototype.forEach.call(document.querySelectorAll('aside.tg-note'), function (note) { var fig = note.previousElementSibling; if (fig && fig.classList.contains('kit-fig')) fig.appendChild(note); });
+    scores.forEach(drawScore);
+    press(); captions();
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.tg-group button'); if (!b) return;
+    var key = b.parentNode.dataset.key, v = b.dataset.v; state[key] = v;
+    if (key === 'ground') slides().forEach(function (s) { if (!s.hasAttribute('data-keep')) TG.ground.set(s, v || s.dataset.ground0); });
+    if (key === 'colour') TG.force.colour = v || null;
+    if (key === 'ground' || key === 'colour') TG.overlay.recolour();
+    if (key === 'play') TG.play(v === '1');
+    if (key === 'breath') TG.cfg.breath = parseFloat(v);
+    if (key === 'ratio') { TG.cfg.ratio = TG.parseRatio(v); scores.forEach(drawScore); }
+    press(); TG.refresh();
+  });
+})();
+</script>
+<script src="../../kit/kit.js"></script>
+</body>
+</html>

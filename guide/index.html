@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBA Content Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400&family=Merriweather:wght@300;700&family=Lato:wght@400;700&display=swap">
+<style>
+:root {
+  /* The guide wears the loud look it describes: paper, one grotesk in two weights, mono labels, one blue ink.
+     Layout: one column of sections, each opened by a mono label over a rule; pictures in even grids. Single theme by choice. */
+  --paper: #FBFAF7; --paper-warm: #F4F3EE; --black: #14161A; --grey: #5D6068; --ink: #1D4FD8; --hair: #D1D0C6;
+  --display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--black); font: 400 18px/1.5 var(--display); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.label { font: 400 13px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.grey { color: var(--grey); } .ink { color: var(--ink); }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1 { font: 600 clamp(52px, 10vw, 132px)/1 var(--display); letter-spacing: -.02em; margin: .3em 0 .22em -.03em; text-wrap: balance; }
+h2 { font: 600 clamp(34px, 5.4vw, 60px)/1.02 var(--display); letter-spacing: -.02em; margin: 0 0 .5em -.02em; text-wrap: balance; }
+h3 { font: 600 22px/1.25 var(--display); letter-spacing: -.01em; margin: 2em 0 .55em; }
+p, li { max-width: 66ch; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.2em; margin: 0 0 1em; }
+li { margin-bottom: .4em; }
+.lede { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; max-width: 34em; }
+
+header { padding: 28px 0 36px; }
+.toprow { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; padding-top: 14px; border-top: 4px solid var(--black); }
+nav a { font: 400 13px/1.6 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--black); }
+nav a:hover { color: var(--ink); }
+
+section { padding: 56px 0 24px; }
+.sec { display: flex; justify-content: space-between; gap: 16px; border-top: 4px solid var(--black); padding-top: 12px; margin-bottom: 26px; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 40px; align-items: start; }
+.grid { display: grid; gap: 20px; margin: 18px 0 8px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+figure { margin: 0; min-width: 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--hair); background: var(--paper-warm); }
+figcaption { font: 400 12px/1.5 var(--mono); letter-spacing: .03em; color: var(--grey); margin-top: 8px; text-transform: uppercase; }
+figcaption b { color: var(--black); font-weight: 400; }
+.no figcaption b { color: #A3261E; } .yes figcaption b { color: var(--ink); }
+
+.rules { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; }
+.rules > li { counter-increment: r; border-top: 1px solid var(--hair); padding: 16px 0 18px 0; margin: 0; max-width: none; }
+.rules > li::before { content: counter(r, decimal-leading-zero); font: 400 13px/1.5 var(--mono); letter-spacing: .04em; color: var(--ink); display: block; margin-bottom: 4px; }
+.rules b { font-weight: 600; }
+.rules p { margin: 0; }
+.spec { margin-top: 12px; }
+.spec .big { font: 600 44px/1 var(--display); letter-spacing: -.02em; }
+.spec .big .second { font-weight: 400; color: var(--grey); }
+.spec .mono { font: 400 15px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.ratio { font: 600 72px/1 var(--display); letter-spacing: -.02em; }
+.dot { display: inline-block; width: 56px; height: 56px; border-radius: 50%; background: var(--ink); vertical-align: middle; }
+
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.chip { min-width: 0; }
+.chip i { display: block; height: 64px; border: 1px solid var(--hair); }
+.chip span { display: block; font: 400 12px/1.45 var(--mono); letter-spacing: .03em; margin-top: 6px; text-transform: uppercase; }
+.chip span em { font-style: normal; color: var(--grey); display: block; }
+
+.calm-spec { background: linear-gradient(90deg, #1A3253 0%, #2A5576 45%, #42697F 62%, #B7987B 80%, #E9904B 100%); color: #fff; padding: 26px 26px 28px; }
+.calm-spec .h { font: 300 clamp(30px, 4vw, 44px)/1.2 "Merriweather", Georgia, serif; }
+.calm-spec .h b { font-weight: 700; }
+.calm-spec .b { font: 400 18px/1.4 "Lato", "Helvetica Neue", Arial, sans-serif; margin-top: 12px; max-width: 26em; }
+.calm-spec .pill { display: inline-block; font: 700 15px/1 "Lato", Arial, sans-serif; background: #F3F7AB; color: #4A1A10; border-radius: 99px; padding: 8px 14px; margin-bottom: 14px; }
+
+.scroll { overflow-x: auto; margin: 14px 0 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 16px; line-height: 1.4; }
+th { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-align: left; color: var(--grey); padding: 0 16px 8px 0; border-bottom: 4px solid var(--black); vertical-align: bottom; }
+td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--hair); vertical-align: top; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+td code, p code, li code { font: 400 .88em var(--mono); background: var(--paper-warm); padding: 1px 5px; }
+td code { white-space: nowrap; }
+.doit { border-left: 4px solid var(--ink); padding-left: 18px; }
+.dont { border-left: 4px solid var(--black); padding-left: 18px; }
+.note { font-size: 15px; color: var(--grey); max-width: 70ch; }
+pre { font: 400 13px/1.6 var(--mono); background: var(--paper-warm); padding: 14px 16px; overflow-x: auto; margin: 10px 0 18px; }
+footer { border-top: 4px solid var(--black); margin-top: 56px; padding: 14px 0 60px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<!-- tba-frame -->
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 17px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block, #tba-foot.block { border-radius: 12px; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
+#tba-bar span { font: 700 13px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<body>
+<!-- tba-frame -->
+<div id="tba-bar"><div><a href="../">&larr; All pieces</a><span><b>04</b> · Brand guidelines</span></div></div>
+<!-- /tba-frame -->
+
+<div class="wrap">
+
+<header>
+  <div class="toprow"><span class="label">The Breathing App / Content guide / 7 Dec 2026</span><span class="label">Version 1</span></div>
+  <h1>Breathing is a practice.</h1>
+  <p class="lede">What our pictures look like, what size they are and how they get made. For Sergey, Eddie and Maksim, and for the Claude sessions we work through.</p>
+  <nav aria-label="Sections">
+    <a href="#looks">Two looks</a><a href="#loud">Loud</a><a href="#calm">Calm</a><a href="#words">Words</a><a href="#pictures">Pictures</a><a href="#sizes">Formats and sizes</a><a href="#examples">Good and not</a><a href="#open">Not decided</a><a href="#making">Making a piece</a>
+  </nav>
+</header>
+
+<section id="looks">
+  <div class="sec"><span class="label">01</span><span class="label grey">Start here</span></div>
+  <h2>Two looks. Each piece uses one.</h2>
+  <p class="lede">The product is calm. Marketing has to win the first look. The app and the store stay calm; everything that travels outside them is loud.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Where it appears</th><th>Look</th><th>Follow</th><th>Start from</th></tr></thead>
+    <tbody>
+      <tr><td>Instagram posts, carousels, stories, reel covers</td><td><b>Loud</b></td><td>Figma studies C and D</td><td><code>carousel-4x5</code>, <code>square-1x1</code>, <code>story-9x16</code></td></tr>
+      <tr><td>App Store in-app events</td><td><b>Loud</b>, without text</td><td>Figma studies C and D</td><td><code>event-card-16x9</code>, <code>event-detail-9x16</code></td></tr>
+      <tr><td>App Store and Google Play screenshots</td><td><b>Calm</b></td><td>The v8 store set</td><td><code>store-screenshot</code> for drafts, finished in Figma</td></tr>
+      <tr><td>Messages inside the app</td><td><b>Calm</b></td><td>The app itself</td><td>No template yet</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid g2">
+    <figure><img src="img/loud-d-cover.jpg" alt="Paper-coloured carousel cover with a black and white photograph of a flute player and the line Music made to be breathed."><figcaption><b>Loud</b> / approved 26 Nov 2026</figcaption></figure>
+    <figure><img src="img/calm-v8-a1.jpg" alt="Store screenshot on a navy sky with the serif headline When anxiety speeds you up."><figcaption><b>Calm</b> / store set v8, 17 Aug 2026</figcaption></figure>
+  </div>
+</section>
+
+<section id="loud">
+  <div class="sec"><span class="label">02</span><span class="label grey">Social, campaigns, events</span></div>
+  <h2>Loud</h2>
+  <p>All three founders approved this look on the call of 26 Nov 2026. Sergey: “like a new design newspaper”. Eddie: “a styled fanzine minimalist”. It is drawn from two studies on the Figma mood board, C “One ink” and D “Label sleeve”. Every value below was read from that file.</p>
+
+  <ol class="rules">
+    <li><p><b>One typeface, two weights.</b> Archivo 600 for what matters, Archivo 400 in grey for the rest. No serif, no italics, no third face.</p>
+      <div class="spec"><div class="big">NTHNL<br><span class="second">Air</span></div></div></li>
+    <li><p><b>Labels in mono capitals.</b> IBM Plex Mono 400, letter spacing +4%, parts separated by a slash.</p>
+      <div class="spec"><div class="mono">TBA 014 / Air / NTHNL</div><div class="mono grey">Flute / Sax / Synth</div></div></li>
+    <li><p><b>One ink.</b> Blue on paper. A piece spends it on one thing: the photograph, the ball, or one label.</p>
+      <div class="chips">
+        <div class="chip"><i style="background:#1D4FD8"></i><span>Ink<em>#1D4FD8</em></span></div>
+        <div class="chip"><i style="background:#FBFAF7"></i><span>Paper<em>#FBFAF7</em></span></div>
+        <div class="chip"><i style="background:#F4F3EE"></i><span>Warm paper<em>#F4F3EE</em></span></div>
+        <div class="chip"><i style="background:#14161A"></i><span>Type<em>#14161A</em></span></div>
+        <div class="chip"><i style="background:#5D6068"></i><span>Second<em>#5D6068</em></span></div>
+      </div></li>
+    <li><p><b>The ratio is the mark.</b> 5:5 and 4:6 are set like catalogue numbers, and releases are numbered: TBA 014.</p>
+      <div class="spec"><span class="ratio">5:5</span></div></li>
+    <li><p><b>Big and tight.</b> Display type has line height 1 and letter spacing −2%. On a frame 1080 px wide: 190 px for two or three words, 124 px for a sentence, 26 px for labels, 60 px margins, one rule of 4 px.</p></li>
+    <li><p><b>The ball is a flat circle in the ink.</b> No glow, no gradient, no rings. In a carousel it may grow toward the middle and settle by the end, like one breath.</p>
+      <div class="spec"><span class="dot" style="width:22px;height:22px"></span> <span class="dot" style="width:40px;height:40px"></span> <span class="dot"></span> <span class="dot" style="width:40px;height:40px"></span> <span class="dot" style="width:22px;height:22px"></span></div></li>
+    <li><p><b>Photographs of real people.</b> Mid-practice, in natural light. Printed in black and white on the sleeve, or in the one ink, where the lights stay a pale blue.</p></li>
+    <li><p><b>Humour stays in the words.</b> The picture is serious. The line under it can be dry.</p></li>
+  </ol>
+
+  <h3>The approved pieces</h3>
+  <div class="grid g3">
+    <figure><img src="img/loud-c-cover.jpg" alt="Carousel cover printed in blue ink: a flute player, the line Contains flute."><figcaption><b>C One ink</b> / carousel cover / 1080 x 1350</figcaption></figure>
+    <figure><img src="img/loud-d-cover.jpg" alt="Label sleeve carousel cover: square photograph, the line Music made to be breathed, a rule and mono labels."><figcaption><b>D Label sleeve</b> / carousel cover / 1080 x 1350</figcaption></figure>
+    <figure><img src="img/loud-c-square.jpg" alt="Square post in blue ink with the line About 60 tracks. One exhale."><figcaption><b>C One ink</b> / square post / 1080 x 1080</figcaption></figure>
+    <figure><img src="img/loud-d-square.jpg" alt="Square post: photograph on the left half, NTHNL in bold and Air in grey on the right."><figcaption><b>D Label sleeve</b> / square post / 1080 x 1080</figcaption></figure>
+    <figure><img src="img/loud-c-event.jpg" alt="Wide event picture in blue ink, without text."><figcaption><b>C One ink</b> / App Store event / 1920 x 1080 / no text</figcaption></figure>
+    <figure><img src="img/loud-d-event.jpg" alt="Wide event picture on paper: square photograph, a blue circle, one rule."><figcaption><b>D Label sleeve</b> / App Store event / 1920 x 1080 / no text</figcaption></figure>
+  </div>
+  <p class="note">These six are rendered from the kit templates and match the Figma originals in type, colour and position.</p>
+
+  <h3>The sleeve layout, for numbers and lists</h3>
+  <div class="cols">
+    <div>
+      <p>Built for the 2026 recap from study D, for slides that carry a figure, a list or a quote. Top to bottom:</p>
+      <ul>
+        <li>A label row: section and number on the left, year on the right.</li>
+        <li>A title in two weights beside the ball.</li>
+        <li>A free middle, or the list.</li>
+        <li>The figure, as large as the width allows.</li>
+        <li>One or two sentences.</li>
+        <li>The rule, then a tag in the ink.</li>
+      </ul>
+      <p class="note">Made with the kit on 7 Dec 2026. Sergey and Eddie have not reviewed it yet.</p>
+    </div>
+    <div class="grid g2" style="margin:0">
+      <figure><img src="img/wrapped-after-05.jpg" alt="Recap slide: Practices you completed, 837,509, with a blue ball top right."><figcaption>Recap slide 05</figcaption></figure>
+      <figure><img src="img/wrapped-08.jpg" alt="Recap slide: Your rhythm this year, with the ratios 4:6, 5:7 and 5.5:5.5."><figcaption>Recap slide 08</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="calm">
+  <div class="sec"><span class="label">03</span><span class="label grey">App, store, in-app</span></div>
+  <h2>Calm</h2>
+  <p>The look of the app and of the store listing. The reference is the v8 screenshot set of 17 Aug 2026, the latest complete one. The look has held from v4 to v8.</p>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Headlines in Merriweather Light</b> with one word in bold or in lemon. Everything else in Lato.</li>
+        <li><b>The app's sky</b>, from navy through amber to deep red. One sky runs across the whole set of screens.</li>
+        <li><b>The white ball</b> with thin orbit lines around it.</li>
+        <li><b>Black panels and rounded pills</b> for lists and labels.</li>
+      </ul>
+      <div class="calm-spec"><span class="pill">Since 2017</span><div class="h">When <b>anxiety</b> speeds you up</div><div class="b">It’s slow breathing that brings you back down.</div></div>
+      <div class="chips">
+        <div class="chip"><i style="background:#1A3253"></i><span>Navy<em>#1A3253</em></span></div>
+        <div class="chip"><i style="background:#2A5576"></i><span>Sea<em>#2A5576</em></span></div>
+        <div class="chip"><i style="background:#B7987B"></i><span>Sand<em>#B7987B</em></span></div>
+        <div class="chip"><i style="background:#E9904B"></i><span>Amber<em>#E9904B</em></span></div>
+        <div class="chip"><i style="background:#E1641F"></i><span>Ember<em>#E1641F</em></span></div>
+        <div class="chip"><i style="background:#6F130D"></i><span>Dusk<em>#6F130D</em></span></div>
+        <div class="chip"><i style="background:#F3F7AB"></i><span>Lemon<em>#F3F7AB</em></span></div>
+        <div class="chip"><i style="background:#1A1E23"></i><span>App black<em>#1A1E23</em></span></div>
+      </div>
+      <p class="note">Colours are the app's own (<code>app_colors.dart</code>).</p>
+    </div>
+    <div class="grid g3" style="margin:0">
+      <figure><img src="img/calm-v8-a1.jpg" alt="v8 screenshot 1: When anxiety speeds you up."><figcaption>v8 / A1</figcaption></figure>
+      <figure><img src="img/calm-v8-a4.jpg" alt="v8 screenshot 4: Since 2017, the original app for slooow breathing."><figcaption>v8 / A4</figcaption></figure>
+      <figure><img src="img/calm-v8-a5.jpg" alt="v8 screenshot 5: breathing ratios as black pills."><figcaption>v8 / A5</figcaption></figure>
+    </div>
+  </div>
+  <p class="note">The kit has a skeleton of this set (<code>store-screenshot</code>) for drafting words and screen order. Final store sets are finished in Figma, where the press logos, memoji and phone frames are.</p>
+</section>
+
+<section id="words">
+  <div class="sec"><span class="label">04</span><span class="label grey">Both looks</span></div>
+  <h2>Words</h2>
+  <div class="cols">
+    <div class="doit">
+      <h3 style="margin-top:0">Do</h3>
+      <ul>
+        <li>Be serious first, then allow one dry line. Lines the founders liked: “Music made to be breathed.” “Contains flute.” “About 60 tracks. One exhale.”</li>
+        <li>Give numbers as they are, with their unit and their period.</li>
+        <li>Under a review quote, name the store as a label. Never the person.</li>
+        <li>Write another brand's name in words unless its logo rules are followed.</li>
+        <li>For App Store events, keep text out of the picture and inside the limits: name 30 characters, short line 50, long line 120.</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3 style="margin-top:0">Do not</h3>
+      <ul>
+        <li>Swear.</li>
+        <li>Use mindfulness clichés.</li>
+        <li>Put the joke in the picture.</li>
+        <li>Use italics for emphasis in the loud look. Use the heavier weight.</li>
+        <li>On Google Play, write “Best”, “#1”, “Free”, “Sale” or “Download now” in a screenshot or feature graphic. The store forbids it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pictures">
+  <div class="sec"><span class="label">05</span><span class="label grey">Both looks</span></div>
+  <h2>Pictures</h2>
+  <div class="cols">
+    <div class="doit">
+      <h3 style="margin-top:0">Do</h3>
+      <ul>
+        <li>Photograph real people: artists, the founders, people who use the app.</li>
+        <li>Catch them mid-practice, in natural light.</li>
+        <li>Keep some analog texture. A sky may be rough.</li>
+        <li>In the loud look, print the photograph in black and white or in the one ink.</li>
+      </ul>
+    </div>
+    <div class="dont">
+      <h3 style="margin-top:0">Do not</h3>
+      <ul>
+        <li>Use pictures that look generated.</li>
+        <li>Use dark, gothic album-cover moods. On the call: “too depressive”.</li>
+        <li>Show breath made visible. On the call: “too mindfulness vibe”.</li>
+        <li>Use polished or vaporous skies. On the call: “too perfect”.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sizes">
+  <div class="sec"><span class="label">06</span><span class="label grey">Checked 7 Dec 2026</span></div>
+  <h2>Formats and sizes</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Channel</th><th>Piece</th><th>Size, px</th><th>What to know</th><th>Template</th></tr></thead>
+    <tbody>
+      <tr><td>Instagram</td><td>Carousel, feed post</td><td class="n">1080 x 1350</td><td>4:5. The profile grid shows a 3:4 crop, which trims about 34 px from each side. Our 60 px margins already clear it.</td><td><code>carousel-4x5</code></td></tr>
+      <tr><td>Instagram</td><td>Square post</td><td class="n">1080 x 1080</td><td>1:1. Cropped to 3:4 on the grid, so keep the subject away from the left and right edges.</td><td><code>square-1x1</code></td></tr>
+      <tr><td>Instagram</td><td>Story, reel cover</td><td class="n">1080 x 1920</td><td>9:16. Keep type out of the top 250 px and the bottom 340 px, where the interface sits. A reel cover is cropped to 3:4 on the grid.</td><td><code>story-9x16</code></td></tr>
+      <tr><td>App Store</td><td>In-app event card</td><td class="n">1920 x 1080</td><td>16:9, up to 3840 x 2160. JPG or PNG. Apple asks for no text or logos in the picture, and no borders or gradients.</td><td><code>event-card-16x9</code></td></tr>
+      <tr><td>App Store</td><td>Event details page</td><td class="n">1080 x 1920</td><td>9:16, up to 2160 x 3840. Same rules as the card.</td><td><code>event-detail-9x16</code></td></tr>
+      <tr><td>App Store</td><td>iPhone screenshots</td><td class="n">1242 x 2688</td><td>The size of sets v5 to v8, in the 6.5-inch class, which also takes 1284 x 2778. The 6.9-inch class takes 1260 x 2736, 1290 x 2796 or 1320 x 2868. Up to 10 per device size, JPG or PNG without transparency.</td><td><code>store-screenshot</code></td></tr>
+      <tr><td>Google Play</td><td>Feature graphic</td><td class="n">1024 x 500</td><td>Required. JPEG or 24-bit PNG without alpha. No ranking, price or award words, no store badges.</td><td>None yet</td></tr>
+      <tr><td>Google Play</td><td>Phone screenshots</td><td class="n">1080 x 1920 or larger</td><td>9:16. Between 2 and 8, each side 320 to 3840 px. At least 4 at 1080 px or more to be recommended. A tagline may fill up to 20% of the picture.</td><td>None yet</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Where the numbers come from: Apple's <a href="https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/">screenshot specifications</a> and <a href="https://developer.apple.com/app-store/in-app-events/">in-app events</a> pages; Google's <a href="https://support.google.com/googleplay/android-developer/answer/9866151">preview assets</a> page; for Instagram, <a href="https://buffer.com/resources/instagram-image-size/">third-party size guides</a>, because Instagram's own pages were not read. The story safe area is a convention from those guides. Check App Store Connect and Play Console before an upload: these numbers change.</p>
+</section>
+
+<section id="examples">
+  <div class="sec"><span class="label">07</span><span class="label grey">From our own work</span></div>
+  <h2>Good and not</h2>
+
+  <h3>The same slide, before the guide and with it</h3>
+  <div class="grid g2">
+    <figure class="no"><img src="img/wrapped-before-05.jpg" alt="First draft of a recap slide: navy sky, serif headline with italics, white ball with rings."><figcaption><b>Before</b> / the first recap draft, made when no guide existed: the app's calm look with italics, used on social</figcaption></figure>
+    <figure class="yes"><img src="img/wrapped-after-05.jpg" alt="The same recap slide in the label sleeve look."><figcaption><b>With the guide</b> / same words, same number, in the loud look</figcaption></figure>
+  </div>
+
+  <h3>Would not pass now</h3>
+  <div class="grid g2">
+    <figure class="no"><img src="img/avoid-50-banner.jpg" alt="A 2024 banner reading 50% off on a sunset above clouds."><figcaption><b>Not</b> / 2024 sale banner: a polished sky, and the price as the headline</figcaption></figure>
+    <figure class="no"><img src="img/avoid-ai-picture.jpg" alt="A generated picture of a man with clouds coming from his ears."><figcaption><b>Not</b> / 2024: a generated picture, with the joke in the image</figcaption></figure>
+  </div>
+
+  <h3>The first batch made with the kit</h3>
+  <figure><img src="img/wrapped-v1-sheet.jpg" alt="Contact sheet of the eighteen recap slides in the label sleeve look."><figcaption>2026 recap / carousel v1 / 18 slides / not yet reviewed by Sergey or Eddie</figcaption></figure>
+</section>
+
+<section id="open">
+  <div class="sec"><span class="label">08</span><span class="label grey">Open</span></div>
+  <h2>Not decided yet</h2>
+  <p>Asked for on the 26 Nov call, or surfaced while this guide was written. They may be tried as options in a batch. They are not defaults until the three founders pick.</p>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Halftone.</b> A sky printed as dots with the ball pasted on top. Tried as recap cover B. A halftone for photographs is not built.</li>
+        <li><b>A crafty second face.</b> Tried as recap cover C with a stand-in face. If the idea is chosen, the face still has to be picked.</li>
+        <li><b>Instruction plates.</b> Breathing drawn like a manual (Figma study E). No template yet.</li>
+        <li><b>Print textures and hand-drawn circles.</b> Not started.</li>
+        <li><b>A style set for generating pictures.</b> Not started.</li>
+        <li><b>Timed promises.</b> The research in the mood-board chat suggests describing a session by its length and not promising a result by a deadline. v8 says “in about 90 seconds”. Not confirmed either way.</li>
+        <li><b>Swearing in quotes.</b> The no-swearing rule came on 20 Nov. The v8 store quote says “calm the hell down”. Are review quotes exempt?</li>
+        <li><b>Stories.</b> The 9:16 templates are stretched from the approved 4:5 covers and have not been reviewed.</li>
+      </ul>
+    </div>
+    <figure><img src="img/wrapped-covers-sheet.jpg" alt="Three recap covers side by side: A plain label sleeve, B with a blue halftone sky and white ball, C with a hand-marker title."><figcaption>Recap cover options <b>A</b>, <b>B</b>, <b>C</b>. A is the approved look as it is.</figcaption></figure>
+  </div>
+</section>
+
+<section id="making">
+  <div class="sec"><span class="label">09</span><span class="label grey">The route</span></div>
+  <h2>Making a piece</h2>
+  <div class="cols">
+    <ol>
+      <li><b>Sources.</b> Final words, numbers and pictures go into the batch's <code>sources</code> folder, or the brief says where they are.</li>
+      <li><b>Brief.</b> <code>BRIEF.md</code> lists every piece: format, words and numbers, source files, status, open questions.</li>
+      <li><b>Work.</b> Working files are made from the templates. Open one in a browser to see every slide and its self-check.</li>
+      <li><b>Exports.</b> One command writes PNG files at exact size into <code>exports/v1</code>. It prints the self-check first and exports nothing if a font did not load. Each round gets a new folder. Nothing is overwritten.</li>
+      <li><b>Final.</b> When all three agree, the chosen files are copied to <code>exports/final</code>. Only those get posted.</li>
+    </ol>
+    <div>
+      <p>Everything lives in one folder, <code>TBA/ASO/ContentKit</code>. Its <code>README.md</code> has the commands, the naming and the short rules for a Claude session to read first.</p>
+<pre>./kit/new-batch.sh 2027-01_breathe-with-artists carousel-4x5
+./kit/render.sh &lt;working file&gt; &lt;exports/v1/…&gt; &lt;name&gt; sheet</pre>
+      <p class="note">File names carry the batch, the piece, the version and the slide: <code>wrapped-2026_carousel_v1_05.png</code>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="toprow"><span class="label">Sources: Figma mood board “Practice”, calls of 20 and 26 Nov 2026, store set v8</span><span class="label grey">Maksim sets the look / all three approve</span></div>
+</footer>
+
+</div>
+<!-- tba-frame -->
+<div id="tba-foot"><div><a href="../">&larr; All pieces</a><a href="../templates/">Next: 05 · Templates &rarr;</a></div></div>
+<!-- /tba-frame -->
+</body>
+</html>

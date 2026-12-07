@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TBA · Home and onboarding prototype · V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a1e23; --n900: #313539; --n700: #5f6165; --light: #f3f7ab; --mint: #94c7b8;
+    --w10: rgba(255,255,255,.1); --w06: rgba(255,255,255,.06); --w60: rgba(255,255,255,.6);
+    --spring: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: #0d0f12; color: #fff; font: 400 16px/24px Lato, system-ui, sans-serif; display: flex; overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+  img { -webkit-user-drag: none; user-drag: none; }
+  .serif { font-family: Merriweather, Georgia, serif; font-weight: 700; }
+  b, .b { font-weight: 700; }
+
+  /* ---------- prototype chrome ---------- */
+  aside { width: 264px; flex: none; padding: 20px 14px; overflow-y: auto; border-right: 1px solid rgba(255,255,255,.08); font-size: 13px; line-height: 18px; }
+  aside h1 { font: 700 15px/20px Lato; margin: 0 6px 2px; }
+  aside p.sub { color: var(--w60); margin: 0 6px 14px; }
+  aside .row { display: flex; gap: 6px; margin: 0 6px 14px; }
+  aside .row button { flex: 1; height: 30px; border-radius: 8px; background: var(--w10); text-align: center; }
+  aside .row button:hover { background: rgba(255,255,255,.18); }
+  aside ol { list-style: none; }
+  aside li.h { margin: 12px 8px 4px; font: 700 11px/16px Lato; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+  aside li.h:first-child { margin-top: 0; }
+  aside li button { width: 100%; padding: 6px 8px; border-radius: 8px; display: flex; gap: 8px; color: rgba(255,255,255,.75); }
+  aside li button:hover { background: var(--w06); }
+  aside li button.on { background: var(--w10); color: #fff; }
+  aside li span { color: rgba(255,255,255,.35); width: 16px; flex: none; text-align: right; }
+  aside label { display: flex; gap: 8px; align-items: center; margin: 14px 6px 8px; color: var(--w60); cursor: pointer; }
+  aside #hint { margin: 0 6px; padding: 10px; border-radius: 8px; background: var(--w06); color: rgba(255,255,255,.8); }
+  aside p.src { margin: 12px 6px 0; color: rgba(255,255,255,.5); }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; }
+  #fit { width: 390px; height: 844px; flex: none; transform-origin: center; }
+  @media (max-width: 760px) { aside { display: none; } }
+
+  /* ---------- phone ---------- */
+  /* overflow: clip, not hidden: a clipped box cannot be scrolled at all, so keyboard focus landing on something off-screen never shifts the layout */
+  #phone, #stage, .page, .ob, .sheet, .wheel { overflow: hidden; overflow: clip; }
+  #phone { position: relative; width: 390px; height: 844px; border-radius: 40px; background: var(--bg); box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 80px rgba(0,0,0,.6); user-select: none; -webkit-user-select: none; }
+  .status { position: absolute; inset: 0 0 auto 0; height: 59px; z-index: 5; pointer-events: none; }
+  .status p { position: absolute; left: 27px; top: 20px; width: 54px; text-align: center; font: 600 17px/22px -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing: -.408px; }
+  .status img { position: absolute; left: calc(83.33% - .3px); top: 23px; transform: translateX(-50%); }
+  .home-ind { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; border-radius: 100px; background: #fff; transform: translateX(-50%); z-index: 30; pointer-events: none; }
+
+  .screen { position: absolute; inset: 0; background-color: var(--bg); background-size: 100% 100%; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px); transition: opacity .22s ease, transform .28s ease, visibility 0s .28s; }
+  .screen.active { opacity: 1; visibility: visible; pointer-events: auto; transform: none; z-index: 2; transition: opacity .22s ease, transform .28s ease; }
+  .scroll { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 56px; }
+  .scroll::-webkit-scrollbar, .lane::-webkit-scrollbar, #pBody::-webkit-scrollbar { display: none; }
+  .abs { position: absolute; }
+  .hot #phone [data-go], .hot #phone [data-sheet], .hot #phone [data-back], .hot #phone [data-act] { outline: 1.5px dashed rgba(243,247,171,.85); outline-offset: -2px; }
+
+  .pill { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 3.5px 16px 4.5px; border-radius: 48px; background: var(--w10); font: 400 16px/24px Lato; white-space: nowrap; }
+  .pill:active, .libcard:active, .btn:active, .hero:active, .cta:active, .bubble:active { filter: brightness(1.25); }
+  .card { border-radius: 20px; background: var(--w06); overflow: hidden; }
+  .libcard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 358px; height: 112px; flex: none; border-radius: 12px; background: var(--w10); text-align: center; padding: 0 16.8px; }
+  .libcard h3 { font: 700 25px/1.3 Merriweather, serif; }
+  .libcard.row { flex-direction: row; justify-content: space-between; height: 59px; padding: 0 8px 0 16px; }
+  .libcard.row span.t { width: 48px; height: 48px; display: grid; place-items: center; }
+  .btn { display: flex; align-items: center; justify-content: center; border-radius: 12px; font: 700 16px/24px Lato; text-align: center; }
+  .btn.white { background: #fff; color: var(--bg); height: 56px; }
+  .btn.ghost { background: var(--w10); height: 52px; }
+  .back { position: absolute; left: 16px; top: 66px; z-index: 4; }
+  .muted { color: var(--w60); }
+  .badge { display: inline-block; background: var(--light); color: var(--bg); font: 700 12px/12px Lato; padding: 6px 10px; border-radius: 48px; white-space: nowrap; }
+
+  /* today: tune stack */
+  .bars { display: flex; gap: 5px; } .bars i { width: 76.75px; height: 5px; border-radius: 3px; background: var(--mint); } .bars i.off { background: rgba(148,199,184,.15); }
+  .stack { position: relative; height: 454px; touch-action: pan-y; }
+  .tune { position: absolute; left: 50.6px; top: 63.9px; width: 300px; height: 310px; padding: 24px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; border-radius: 24px; border: 1px solid rgba(255,255,255,.2); background-size: 100% 100%; transition: transform .55s var(--spring), border-color .3s; will-change: transform; }
+  .tune > span { transition: opacity .25s ease; }
+  .tune .k { font: 700 11px/15px Lato; color: rgba(255,255,255,.75); }
+  .tune .n { font-size: 38px; line-height: 51px; }
+  .tune .d { font-size: 17px; line-height: 23px; color: rgba(255,255,255,.9); }
+  .tune.s0 { transform: rotate(-3deg); z-index: 3; border-color: rgba(255,255,255,.25); }
+  .tune.s1 { transform: translate(.2px, 1px) rotate(4deg) scale(.98, .974); z-index: 2; }
+  .tune.s2 { transform: translate(-12.5px, 1.2px) rotate(9deg) scale(.933, .942); z-index: 1; }
+  .tune.s1 > span, .tune.s2 > span { opacity: 0; }
+  .tune.fly { transform: translate(-230px, 30px) rotate(-16deg) !important; z-index: 4 !important; }
+  .dots { position: absolute; top: 417px; left: 0; width: 390px; display: flex; gap: 8px; align-items: center; justify-content: center; padding-left: 11px; }
+  .dots button, .pdots button { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.6); transition: width .3s var(--spring), background .2s; }
+  .dots button.on, .pdots button.on { width: 22px; background: #fff; }
+
+  /* charts */
+  .chart { position: relative; overflow: hidden; }
+  .chart .g { position: absolute; left: 0; height: 1px; background: rgba(255,255,255,.09); }
+  .chart .ax { position: absolute; font: 400 10px/14px Lato; color: rgba(255,255,255,.45); width: 40px; }
+  .chart .bar { position: absolute; border-radius: 5px; }
+  .chart .lb { position: absolute; top: 136px; width: 30px; margin-left: -15px; text-align: center; font: 400 12px/16px Lato; color: rgba(255,255,255,.45); }
+  .chart .lb.on { color: #fff; font-weight: 700; }
+  .seg { display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: rgba(255,255,255,.04); width: 358px; }
+  .seg button { width: 114px; height: 32px; border-radius: 48px; text-align: center; }
+  .seg button.on { background: rgba(255,255,255,.16); }
+
+  /* home: pager of players */
+  #home { background: #000; }
+  /* --p is the scroll progress between a player (0) and its details (1). Player UI and details UI travel a full
+     screen; the gradient is one canvas behind both and travels less, so the UI moves in parallax over it. */
+  #stage { position: absolute; inset: 0; touch-action: none; --p: 0; --glide: .95s cubic-bezier(.32,.72,0,1); }
+  #home.open #stage { --p: 1; }
+  #stage.dragging, #stage.dragging * { transition: none !important; }
+  #track { position: absolute; inset: 0; transition: transform .5s var(--spring); will-change: transform; }
+  .page { position: absolute; top: 0; width: 390px; height: 844px; background-color: #000; }
+  .pbg { position: absolute; left: -200px; top: 0; width: 790px; height: 1400px; background-size: 100% 100%; transform-origin: 395px var(--oy); transform: translateY(calc(var(--p) * var(--ty))) scale(calc(1 + var(--p) * var(--ds))); transition: transform var(--glide); will-change: transform; }
+  .pui, .hud { position: absolute; inset: 0; transform: translateY(calc(var(--p) * -844px)); transition: transform var(--glide); will-change: transform; }
+  .pui { cursor: pointer; }
+  .hud { pointer-events: none; z-index: 3; } .hud #tunePill { pointer-events: auto; }
+  .pdots { position: absolute; top: 68px; left: 0; width: 389px; height: 30px; display: flex; gap: 8px; align-items: center; justify-content: center; z-index: 3; pointer-events: none; }
+  .pdots button { pointer-events: auto; position: relative; }
+  .pdots button::after { content: ""; position: absolute; inset: -12px -4px; }
+  .pdots button.on { width: 24px; }
+  .ptitle { position: absolute; left: 16px; width: 358px; display: flex; flex-direction: column; gap: 8.4px; text-align: center; pointer-events: none; }
+  .ptitle h2 { font: 700 48px/52px Merriweather, serif; }
+  .ptitle small { font: 400 14px/20px Lato; }
+  .hero { position: absolute; left: 119px; height: 80px; min-width: 160px; padding: 24px 36px; border-radius: 48px; background: #fff; color: var(--bg); display: flex; align-items: center; gap: 8px; font: 700 18px/24px Lato; }
+  .hero .ico { width: 24px; height: 24px; position: relative; flex: none; }
+  .hero .pause { display: none; position: absolute; inset: 4px 6px; border: solid var(--bg); border-width: 0 4px; }
+  .hero.playing img { display: none; } .hero.playing .pause { display: block; }
+  .hero .lbl { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+  .pico { position: absolute; width: 44px; height: 44px; display: grid; place-items: center; transform: translate(-50%, -50%); }
+  .plabel { position: absolute; left: 16px; width: 358px; height: 44px; margin-top: -10px; text-align: center; font: 700 18px/44px Lato; }
+
+  /* details: slide-up sheet over home */
+  .details { position: absolute; inset: 0; z-index: 2; transform: translateY(calc((1 - var(--p)) * 844px)); transition: transform var(--glide); will-change: transform; pointer-events: none; }
+  .details.on { pointer-events: auto; }
+  /* content fades out under the header instead of running through it */
+  .details .scroll { -webkit-mask-image: linear-gradient(transparent 92px, #000 122px); mask-image: linear-gradient(transparent 92px, #000 122px); }
+  .details .r { transform: translateY(calc((1 - var(--p)) * (30px + var(--i, 0) * 14px))); transition: transform var(--glide); }
+  .dhead { position: absolute; left: 0; top: 58px; width: 390px; height: 48px; z-index: 4; }
+  .dhead button { position: absolute; top: 0; width: 48px; height: 48px; display: grid; place-items: center; }
+  .dhead p { text-align: center; line-height: 48px; }
+  .lane { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; }
+  .lane .libcard { width: 310px; height: 163px; gap: 12.6px; }
+  .seq > div { display: flex; gap: 12px; align-items: center; padding: 13px 18px; }
+  .seq .n { width: 22px; font: 700 20px/27px Lato; color: rgba(255,255,255,.4); }
+  .seq .t { width: 216px; font: 700 15px/20px Lato; }
+  .seq .t small { display: block; font: 400 12px/16px Lato; color: var(--w60); }
+  .seq .m { width: 60px; text-align: right; font: 400 13px/18px Lato; color: var(--w60); }
+  .seq .cur .n { color: var(--mint); }
+  .act { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.04); font: 700 13px/18px Lato; color: rgba(255,255,255,.85); }
+  .act span { width: 115px; }
+  .pts { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 20px; color: rgba(255,255,255,.85); }
+  .pts li { padding-left: 14px; position: relative; } .pts li::before { content: ""; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; border-radius: 2px; background: var(--mint); }
+
+  /* sheets */
+  #scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
+  #scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: absolute; left: 0; bottom: 0; width: 390px; background: var(--n900); border-radius: 16px 16px 0 0; transform: translateY(105%); visibility: hidden; transition: transform .45s var(--spring), visibility 0s .45s; z-index: 11; }
+  .sheet.on { transform: none; visibility: visible; transition: transform .45s var(--spring); }
+  .handle { height: 17px; position: relative; } .handle::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 44px; height: 5px; margin-left: -22px; border-radius: 100px; background: #fff; }
+  .banner { position: absolute; top: 331px; width: 162px; height: 113px; border-radius: 12px; background: var(--w10); padding: 16px; }
+  .banner div { display: flex; justify-content: space-between; align-items: center; font: 700 18px/24px Lato; }
+  .banner p { margin-top: 8px; width: 130px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tabs { display: flex; height: 42px; padding: 3px; border-radius: 8px; background: var(--bg); width: 358px; }
+  .tabs button { flex: 1; border-radius: 6px; text-align: center; color: rgba(255,255,255,.5); }
+  .tabs button.on { background: var(--n900); color: #fff; }
+  .toggle { position: relative; width: 64px; height: 40px; flex: none; }
+  .toggle::before { content: ""; position: absolute; inset: 8px 0; border-radius: 30px; background: var(--n700); }
+  .toggle::after { content: ""; position: absolute; top: 10px; left: 30px; width: 32px; height: 20px; border-radius: 30px; background: var(--light); transition: left .2s, background .2s; }
+  .toggle.off::after { left: 2px; background: rgba(255,255,255,.6); }
+  #toast { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 8px 14px; border-radius: 20px; background: rgba(0,0,0,.75); font-size: 13px; white-space: nowrap; opacity: 0; transition: opacity .2s; z-index: 40; pointer-events: none; }
+  #toast.on { opacity: 1; }
+  #toast.up { bottom: 182px; }   /* above the onboarding button instead of on it */
+  #pBody { position: absolute; left: 0; top: 33px; width: 390px; height: 473px; overflow-y: auto; scrollbar-width: none; padding: 0 16px 28px; -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+
+  /* ---------- onboarding: components from the Figma file (Calibration, Onboarding C, Day 0) ---------- */
+  .ob { background-color: #000; }
+  .obg { position: absolute; inset: 0; }
+  .obhead { position: absolute; left: 0; top: 58px; width: 390px; height: 48px; z-index: 4; }
+  .obhead button { position: absolute; left: 4px; top: 0; width: 48px; height: 48px; display: grid; place-items: center; }
+  .obhead p { text-align: center; line-height: 48px; }
+  .obq { position: absolute; left: 24px; width: 342px; text-align: center; font: 400 32px/42px Merriweather, Georgia, serif; }
+  .obp { position: absolute; left: 40px; width: 310px; text-align: center; color: rgba(255,255,255,.88); }
+  .cta { position: absolute; left: 50%; transform: translateX(-50%); height: 80px; min-width: 112px; padding: 0 36px; border-radius: 48px; background: var(--light); color: var(--bg); font: 700 18px/24px Lato; display: flex; align-items: center; justify-content: center; white-space: nowrap; transition: opacity .2s; }
+  .cta.dim { opacity: .45; }
+  .olink { position: absolute; left: 16px; width: 358px; height: 44px; text-align: center; font: 700 18px/44px Lato; }
+  .bubble { position: absolute; height: 80px; border-radius: 40px; background: rgba(255,255,255,.14); font: 700 16px/24px Lato; display: flex; align-items: center; justify-content: center; white-space: nowrap; transition: background .2s, color .2s, transform .35s var(--spring); }
+  .bubble.add { background: #fff; color: var(--bg); }
+  .bubble.on { background: var(--light); color: var(--bg); transform: scale(1.05); }
+  #moreText { position: absolute; left: 16px; top: 256px; width: 358px; height: 112px; padding: 14px 16px; border: 0; outline: 0; resize: none; border-radius: 12px; background: rgba(0,0,0,.3); color: #fff; font: 400 16px/24px Lato; user-select: text; -webkit-user-select: text; }
+  #moreText::placeholder { color: rgba(255,255,255,.65); }
+  .sky { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+  .sky.on { opacity: 1; }
+  .vrow { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 8px 0 16px; }
+  .vrow + .vrow { border-top: 1px solid rgba(255,255,255,.08); }
+  .vrow .vs { font-size: 12px; line-height: 16px; color: var(--w60); }
+  .ball { position: absolute; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff 0%, #eef0f2 38%, #c5cbd2 80%, #aeb6bf 100%); box-shadow: 0 30px 80px rgba(0,0,0,.25); animation: breathe 11s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(.62); } 50% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
+
+  /* strength range (Figma node 33:3608): level rows with a rule under each, one bar that fills from the bottom */
+  .range { position: absolute; left: 32px; width: 326px; height: 328px; touch-action: none; cursor: pointer; }
+  .range .trk { position: absolute; left: 113px; top: 0; width: 100px; height: 328px; border-radius: 8px; background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.05)); pointer-events: none; }
+  .range .fill { position: absolute; left: 0; bottom: 0; width: 100px; height: 28px; border-radius: 8px; background: #fff; transition: height .55s var(--spring); }
+  .range.dragging .fill { transition: none; }
+  .range .lv { position: absolute; left: 0; width: 326px; height: 60px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.6); display: flex; align-items: flex-end; font: 700 16px/24px Lato; color: rgba(255,255,255,.72); transition: color .2s; }
+  .range .lv.on { color: #fff; }
+
+  /* time wheel */
+  .wheel { position: absolute; width: 358px; height: 176px; touch-action: none; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+  .wheel .band { position: absolute; left: 0; top: 66px; width: 358px; height: 44px; border-radius: 8px; background: var(--w10); }
+  .wheel .col { position: absolute; top: 0; width: 120px; height: 176px; cursor: grab; }
+  .wheel .strip { position: absolute; left: 0; top: 0; width: 120px; transition: transform .35s var(--spring); will-change: transform; }
+  .wheel .col.dragging .strip { transition: none; }
+  .wheel .strip button { display: block; width: 120px; height: 44px; text-align: center; font: 400 21px/44px Lato; color: rgba(255,255,255,.35); font-variant-numeric: tabular-nums; }
+  .wheel .strip button.near { color: rgba(255,255,255,.6); }
+  .wheel .strip button.on { color: #fff; font-weight: 700; }
+  .wheel .colon { position: absolute; left: 169px; top: 66px; width: 20px; text-align: center; font: 700 21px/42px Lato; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Home and onboarding · V2</h1>
+  <p class="sub">Clickable prototype · 29 frames</p>
+  <div class="row"><button id="navBack">← Back</button><button id="navHome">Today</button><button id="navRestart">Restart</button></div>
+  <ol id="index"></ol>
+  <label style="margin-bottom:2px"><input type="checkbox" id="hot"> Show hotspots</label>
+  <label style="margin-top:0"><input type="checkbox" id="fast"> Fast clock, a minute in a second</label>
+  <div id="hint"></div>
+  <p class="src">Workouts: Eddie Stern, “Evidence-Based Breathing Workouts” (October version), plus the ratio rules from the 4 Dec call. Built on the 20 Nov prototype.</p>
+</aside>
+<main><div id="fit"><div id="phone">
+  <div class="status"><p>9:41</p><img src="../assets/status-right.svg" width="77.4" height="13" alt=""></div>
+  <div id="screens"></div>
+  <div id="scrim" data-close></div>
+
+  <!-- Ratio sheet -->
+  <section class="sheet" id="sheet-ratio" style="height:646px">
+    <div class="handle" style="margin:0 16px"></div>
+    <p class="serif abs" style="top:44px;left:0;width:390px;text-align:center;font-size:24px;line-height:30px;color:#f2f2f2">Set the pace</p>
+    <button class="abs" data-act="ratio-up" style="left:171px;top:102px;width:48px;height:48px;display:grid;place-items:center"><img src="../assets/chevron-left.svg" width="28" height="28" style="transform:rotate(90deg)" alt="Faster"></button>
+    <p class="abs b" id="sheetRatio" style="top:165px;left:0;width:390px;text-align:center;font-size:48px;line-height:48px">5.4 : 5.6</p>
+    <button class="abs" data-act="ratio-down" style="left:171px;top:247px;width:48px;height:48px;display:grid;place-items:center"><img src="../assets/chevron-left.svg" width="28" height="28" style="transform:rotate(-90deg)" alt="Slower"></button>
+    <div class="banner" style="left:24px"><div><span id="sheetBpm">6 bpm</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10h4l2-6 3 12 3-9 1.5 3H19"/></svg></div><p>Slow breath of medium intensity</p></div>
+    <div class="banner" style="left:202px"><div><span>1:1</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="10" cy="10" r="3"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2.1 2.1M13.9 13.9 16 16M16 4l-2.1 2.1M6.1 13.9 4 16" stroke-linecap="round"/></svg></div><p>Balanced inhale<br>to exhale ratio</p></div>
+    <button class="btn white abs" data-act="ratio-save" style="left:24px;top:468px;width:342px">Save</button>
+    <button class="abs b" data-go="ratio-history" style="left:24px;top:540px;width:342px;height:48px;display:flex;align-items:center;justify-content:center;gap:12px">Calibrate personal ratio <span class="badge">NEW</span></button>
+  </section>
+
+  <!-- Clock sheet (Minutes / Breaths) -->
+  <section class="sheet" id="sheet-clock" style="height:699px">
+    <div style="margin:0 16px;width:358px;display:flex;flex-direction:column;gap:24px;align-items:center">
+      <div class="handle" style="width:358px"></div>
+      <p class="serif" style="font-size:24px;line-height:30px;color:#f2f2f2">Set the timer</p>
+      <div class="tabs" id="clockTabs"><button class="on" data-act="clock-minutes">Minutes</button><button data-act="clock-breaths">Breaths</button></div>
+      <div style="position:relative;width:354.5px;height:215px">
+        <img src="../assets/wheel.png" alt="" style="position:absolute;left:90px;top:0;width:297px;height:215px;object-fit:cover">
+        <div class="abs" style="left:218.5px;top:15px;width:113px;height:194px;background:var(--n900)"></div>
+        <div class="abs" style="left:0;top:90px;width:297px;height:34px;border-radius:7px;background:var(--w10)"></div>
+        <div class="abs" style="left:145.5px;top:90px;width:197px;height:34px;border-radius:8px;background:#46494d"></div>
+        <p class="abs b" style="left:166.5px;top:95px;font-size:21px">8</p>
+        <p class="abs" id="clockUnit" style="left:220.5px;top:94px;font-size:21px;color:rgba(255,255,255,.5)">minutes</p>
+      </div>
+      <div style="text-align:center"><p class="b" id="clockSum">48 breaths</p><p style="color:rgba(255,255,255,.5)">Based on 5:5 ratio setting</p></div>
+      <div style="width:358px;height:40px;display:flex;justify-content:space-between;align-items:center"><p class="b" style="font-size:18px">Enable timer</p><button class="toggle" data-act="toggle" aria-label="Enable timer"></button></div>
+      <div style="width:358px"><button class="btn white" data-close data-toast="Timer saved" style="width:358px">Save</button><button class="btn" data-close style="width:342px;height:48px;margin:8px 8px 0">Cancel</button></div>
+    </div>
+  </section>
+
+  <!-- Practice sheet: one practice of a workout, in Eddie's words -->
+  <section class="sheet" id="sheet-practice" style="height:664px">
+    <div class="handle" style="margin:0 16px"></div>
+    <div id="pBody"></div>
+    <button class="btn white abs" data-act="step-start" style="left:16px;top:522px;width:358px">Start from here</button>
+    <button class="btn abs" data-close style="left:24px;top:586px;width:342px;height:48px">Close</button>
+  </section>
+
+  <!-- Check-in sheet: strength range after a workout -->
+  <section class="sheet" id="sheet-feel" style="height:640px">
+    <div class="handle" style="margin:0 16px"></div>
+    <p class="serif abs" style="top:40px;left:0;width:390px;text-align:center;font-size:24px;line-height:30px;color:#f2f2f2">How was this practice?</p>
+    <div id="feelSlot"></div>
+    <p class="abs" id="feelNote" style="left:16px;top:436px;width:358px;text-align:center;font-size:14px;line-height:20px;color:rgba(255,255,255,.8)"></p>
+    <button class="btn white abs" data-act="feel-save" style="left:16px;top:488px;width:358px">Save</button>
+    <button class="btn abs" data-act="feel-skip" style="left:24px;top:552px;width:342px;height:48px">Skip</button>
+  </section>
+
+  <div id="toast"></div>
+  <div class="home-ind"></div>
+</div></div></main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const img = (n, s, extra = '') => `<img src="../assets/${n}.svg" width="${s}" height="${s}" alt="" draggable="false" ${extra}>`;
+
+/* Font Awesome Pro glyphs from the design, drawn as stand-ins */
+const ICO = {
+  smile: `<svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><circle cx="11" cy="13" r="2.2" fill="#1a1e23"/><circle cx="21" cy="13" r="2.2" fill="#1a1e23"/><path d="M9.5 19.5c1.6 2.6 3.9 3.9 6.5 3.9s4.9-1.3 6.5-3.9" fill="none" stroke="#1a1e23" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  clock: `<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 3a10 10 0 1 1-7.4 3.3"/><path d="M13 3v4M9 9l4 4.5"/></svg>`,
+  glass: `<svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h16M3 22h16M5 2c0 5 6 7 6 10s-6 5-6 10M17 2c0 5-6 7-6 10s6 5 6 10"/></svg>`,
+  heart: `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1a1e23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 28.5S5 21.6 5 13.2C5 9.5 7.9 6.6 11.5 6.6c2.3 0 4.3 1.2 5.5 3 1.2-1.8 3.2-3 5.5-3 3.6 0 6.5 2.9 6.5 6.6 0 8.4-12 15.3-12 15.3Z"/><path d="M9.5 16.5h4l2-3.5 3 6 2-2.5h4"/></svg>`,
+  tick: `<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1a1e23" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"/></svg>`,
+  arrow: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1e23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>`,
+  unlock: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8.2 14.5 16 5.5"/></svg>`,
+  bell: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5a5 5 0 0 0-5 5c0 4.5-2 5.5-2 5.5h14s-2-1-2-5.5a5 5 0 0 0-5-5ZM8.3 16.5a2 2 0 0 0 3.4 0"/></svg>`,
+  flag: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18V3M5 4h10l-2.5 3.5L15 11H5"/></svg>`,
+};
+
+/* ---------- gradients (Figma radial gradient, same stops everywhere) ---------- */
+const HEAD = [[26,50,83,1,0],[42,85,118,1,.375],[66,105,127,1,.48958],[95,117,126,1,.53255],[124,129,125,1,.57552],[183,152,123,1,.66146],[233,144,75,1,.73438],[229,122,53,1,.77604],[225,100,31,1,.81771],[168,59,22,1,.85938],[139,39,17,1,.88021],[111,19,13,1,.90104]];
+const TAIL = [[83,14,10,1,.92208],[55,9,6,1,.94311],[28,5,3,1,.96415],[14,2,2,1,.97466],[0,0,0,1,.98518]];
+const ORB = [[55,9,6,.5,.95052],[0,0,0,0,1]];
+function grad(w, h, m, orb, x0 = 0) {
+  const stops = HEAD.concat(orb ? ORB : TAIL).map(([r,g,b,a,o]) => `<stop stop-color='rgba(${r},${g},${b},${a})' offset='${o}'/>`).join('');
+  const svg = `<svg viewBox='${x0} 0 ${w} ${h}' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='${x0}' y='0' width='${w}' height='${h}' fill='url(#g)'/><defs><radialGradient id='g' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(${m})'>${stops}</radialGradient></defs></svg>`;
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+}
+/* the same gradient as CSS, for the onboarding skies: horizontal radius, vertical radius, centre */
+const STOPS = HEAD.concat(TAIL).map(([r,g,b,a,o]) => `rgb(${r},${g},${b}) ${+(o * 100).toFixed(2)}%`).join(',');
+const sky = (rx, ry, cx, cy) => `radial-gradient(ellipse ${rx}px ${ry}px at ${cx}px ${cy}px,${STOPS})`;
+const SUN = sky(2700, 900, 195, -270);
+
+/* ---------- content ---------- */
+const TUNES = [
+  { name: 'Majoer', desc: 'A sound to breathe with.<br>Follow your own rhythm.', grad: '300 310 -8.2965e-15 112.19 -247.22 -3.395e-13 150 -554.8' },
+  { name: 'Moby',   desc: 'Slow ambient waves.<br>Let each breath drift.',     grad: '294 302 -4.7226e-15 88.721 -196.66 -3.2754e-13 147 128.1' },
+  { name: 'Naomi',  desc: 'Soft piano, a warm room.<br>Settle into the pace.',  grad: '280 292 4.3933e-15 94.053 -205.36 -3.3907e-13 140 -667.73' },
+];
+
+/* Workouts. Source: Eddie Stern, "Evidence-Based Breathing Workouts" (the October document).
+   n = short name on lists, full / alt = his names, how = his instruction, why = his evidence note, ev = his rating.
+   pace: true = runs on the user's resonance pace, false = keeps its own rhythm (4 Dec call: everything on resonance
+   except Bhramari, guided relaxation and Kapalabhati). rule = a limit Eddie named on the 4 Dec call.
+   m / dm = the sky behind the player and behind its details. Swap this block when his 4 Dec revision arrives. */
+const WORKOUTS = [
+  { name: 'Energizing', aim: 'more energy', m: '0 150 -157.8 0 195 -900', dm: '0 138 -145.2 0 195 -960',
+    blurb: 'A short, activating sequence to build alertness. It ends with a brief regulating breath so you land clear-headed, not jittery.',
+    safety: 'Kapalabhati is a forceful technique. Skip it, or check with a clinician first, during pregnancy, with uncontrolled high blood pressure, hernia, recent abdominal or eye surgery, glaucoma or retinal conditions, or epilepsy, and use caution if prone to panic or anxiety attacks. Stop and breathe normally if you feel dizzy, lightheaded, or notice chest discomfort. Right-nostril breathing may transiently raise blood pressure; approach cautiously if hypertensive or anxiety-prone.',
+    steps: [
+      { n: 'Box Breathing', full: 'Box Breathing', alt: '', min: 3, tag: 'Counts of four', pace: false, ev: 'Moderate',
+        how: 'Inhale through the nose for 4 counts, hold for 4, exhale through the mouth for 4, hold empty for 4. Repeat continuously.',
+        why: 'A real-world smartphone study found box breathing produced a large, statistically significant drop in in-the-moment anxiety and reduced attentional slip-ups, with the biggest benefit for people prone to anxiety (Riedl et al. 2026).' },
+      { n: 'Right Nostril', full: 'Right Nostril Breathing', alt: 'Surya Bhedana', min: 3, tag: 'Right nostril only', pace: true, ev: 'Preliminary',
+        how: 'Close the left nostril with a finger. Breathe slowly and steadily in and out through the right nostril only.',
+        why: 'A small controlled study found right-nostril breathing significantly shortened reaction time and raised blood-pressure and arousal markers compared with left-nostril or alternate-nostril breathing (Bhavanani et al. 2014).' },
+      { n: 'Kapalabhati', full: 'Kapalabhati', alt: 'Skull-Shining Breath', min: 3, tag: '3 rounds of 20', pace: false, ev: 'Preliminary', rule: 'Never more than five rounds.',
+        how: 'Sit tall. Do 3 rounds of 20 short, sharp exhales through the nose, pumping the lower belly (the inhale is passive). Rest 30 to 45 seconds between rounds.',
+        why: 'Small studies found kapalabhati increased EEG gamma-wave activity (cortical arousal), sped up brain response speed to stimuli, and briefly improved working-memory accuracy (Budhi et al. 2024; Joshi & Telles 2009; Singh 2024).' },
+      { n: 'Resonance Breath', full: 'Resonance Frequency Breathing', alt: 'Closing breath', min: 2, tag: 'Equal in and out', pace: true, ev: 'Moderate',
+        how: 'Breathe slowly and evenly at about 5.5 to 6 breaths per minute (roughly a 5-second inhale, 5-second exhale) to settle back to a productive, non-jittery level of alertness.',
+        why: 'Included here to regulate, not to energize. This is a well-studied calming and regulating pattern, used to prevent overshoot after the more forceful practices above.' },
+    ] },
+  { name: 'Calming', aim: 'calm', m: '2.6698e-14 63.795 -67.122 -1.9305e-13 195 150.57', dm: '1.8018e-15 87.8 -92.379 -1.5331e-13 195 -374.5',
+    blurb: 'A gentle, well-evidenced down-regulation sequence for stress, tension, or an anxious moment.',
+    safety: 'These are low-risk techniques for most people. For progressive muscle relaxation, skip or lighten the tensing step (use a “release-only” version) if you have a recent muscle or joint injury, uncontrolled high blood pressure, or a condition where straining is medically inadvisable.',
+    steps: [
+      { n: 'Belly Breathing', full: 'Diaphragmatic Breathing', alt: 'Belly breathing', min: 3, tag: 'Slow, into the belly', pace: true, ev: 'Strong',
+        how: 'One hand on chest, one on belly. Inhale slowly through the nose, letting the belly rise while the chest stays still; exhale slowly and fully.',
+        why: 'A systematic review found diaphragmatic breathing significantly lowered salivary cortisol, blood pressure, and perceived stress (Hopper et al. 2019); a 26-RCT meta-analysis found slow-paced breathwork significantly reduced stress, anxiety, and depression (Fincham et al. 2023).' },
+      { n: 'Cyclic Sighing', full: 'Physiological Sigh', alt: 'Cyclic sighing', min: 2, tag: 'Two inhales, one long exhale', pace: false, ev: 'Strong',
+        how: 'Inhale through the nose, then take a second short “top-up” inhale through the nose without exhaling, then exhale slowly and fully through the mouth. Repeat.',
+        why: 'A 28-day Stanford RCT found this technique produced the greatest mood improvement and the largest drop in breathing rate versus box breathing, cyclic hyperventilation, and mindfulness meditation (Balban et al. 2023); a separate pilot RCT found it reduced pain in a clinic waiting room (Hanley et al. 2025).' },
+      { n: 'Left Nostril', full: 'Left Nostril Breathing', alt: 'Chandra Bhedana', min: 3, tag: 'Left nostril only', pace: true, ev: 'Preliminary',
+        how: 'Close the right nostril with a finger. Breathe slowly and steadily in and out through the left nostril only.',
+        why: 'A small controlled study found left-nostril breathing significantly lowered heart rate and blood pressure compared with right-nostril or alternate-nostril breathing (Bhavanani et al. 2014).' },
+      { n: 'Humming Breath', full: 'Bhramari', alt: 'Humming Bee Breath', min: 3, tag: 'Hum on the exhale', pace: false, ev: 'Preliminary',
+        how: 'Close your eyes. Inhale through the nose, then hum continuously through a gentle exhale with your mouth closed. Optionally rest fingertips lightly near the outer ears. Repeat.',
+        why: 'Small studies found Bhramari lowered heart rate and blood pressure immediately after practice (Kuppusamy et al. 2016); a 6-month RCT found improved lung function and heart-rate-variability markers of relaxation (Rohini et al. 2025).' },
+      { n: 'Guided Relaxation', full: 'Guided Relaxation', alt: 'Progressive muscle relaxation or imagery', min: 5, tag: 'Audio guided', pace: false, ev: 'Strong',
+        how: 'Follow audio guidance to either tense each major muscle group for 5 to 10 seconds then release it, head to toe, or visualize a calming scene while breathing slowly.',
+        why: 'A systematic review of 46 studies (3,400+ adults) found progressive muscle relaxation produced moderate-to-large reductions in stress, anxiety, and depression (Khir et al. 2024). Most trials used 15 to 20+ minute sessions; a 5-minute audio format has real-world precedent (Minen et al. 2020).' },
+    ] },
+  { name: 'Focusing', aim: 'focus', m: '0 150 -157.8 0 195 -300', dm: '0 136 -143.1 0 195 -420',
+    blurb: 'A sequence chosen for its ties to attention and vigilance outcomes specifically, not just general calm.',
+    safety: 'All practices in this workout carry a low-risk profile for the general population.',
+    steps: [
+      { n: 'Resonance Breath', full: 'Resonance Frequency Breathing', alt: '', min: 3, tag: 'Equal in and out', pace: true, ev: 'Moderate', rule: 'Equal inhale and exhale only in this workout.',
+        how: 'Breathe slowly and evenly at about 5.5 to 6 breaths per minute, settling into a steady rhythm.',
+        why: 'Proposed to stimulate vagal-afferent pathways to brain regions involved in attention and emotional regulation (Lehrer & Gevirtz 2014); a large meta-analysis confirms robust physiological effects during practice (Laborde et al. 2022).' },
+      { n: 'Box Breathing', full: 'Box Breathing', alt: '', min: 3, tag: 'Counts of four', pace: false, ev: 'Moderate',
+        how: 'Inhale 4 counts, hold 4, exhale 4, hold empty 4. Repeat continuously.',
+        why: 'A real-world study found box breathing reduced attentional commission errors (fewer impulsive mistakes) immediately after practice, with the strongest benefit in people with higher trait anxiety (Riedl et al. 2026).' },
+      { n: 'Alternate Nostril', full: 'Alternate Nostril Breathing', alt: 'Nadi Shodhana', min: 4, tag: 'Switch sides each breath', pace: true, ev: 'Moderate',
+        how: 'Close the right nostril, inhale left. Close the left nostril, exhale right, then inhale right. Close the right nostril, exhale left. That’s one round. Continue slowly.',
+        why: 'An RCT found alternate nostril breathing significantly lowered blood pressure while improving performance on a sustained-attention vigilance test (Telles et al. 2017); a 2024 meta-analysis of 6 RCTs (525 participants) confirmed the blood-pressure effect.' },
+      { n: 'Breath Counting', full: 'Breath Counting', alt: '', min: 3, tag: 'Count exhales 1 to 9', pace: false, ev: 'Moderate',
+        how: 'Silently count each exhale from 1 to 9, then restart at 1. If you lose count or notice your mind has wandered, just note it and restart at 1.',
+        why: 'Validated across four studies (400+ participants) as a genuine measure of sustained attention; four weeks of practice significantly improved attention and mindfulness scores versus working-memory training and no-training controls (Levinson et al. 2014).' },
+    ] },
+  { name: 'Sleep', aim: 'better sleep', m: '0 110 -115.7 0 195 180', dm: '0 120 -126.2 0 195 60',
+    blurb: 'A wind-down sequence weighted toward the gentlest, most calming practices, closing with the strongest sleep-specific evidence in the set.',
+    safety: 'Same general low-risk profile as the Calming workout. The progressive-muscle-relaxation tensing step can be replaced with a release-only version if needed.',
+    steps: [
+      { n: 'Rose Breathing', full: 'Rose Breathing', alt: 'Extended-exhale imagery breath', min: 3, tag: 'Short in, long out', pace: false, ev: 'Preliminary',
+        how: 'Inhale slowly through the nose as if smelling a rose (about 3 to 4 seconds); exhale slowly and fully through pursed lips as if blowing out a candle (about 6 to 8 seconds, longer than the inhale).',
+        why: '“Rose breathing” has not itself been studied under that name; it is a teaching and imagery device. Its underlying pattern draws on well-supported slow-breathing physiology (Laborde et al. 2022, 223 studies) and a review finding slow breathing reduced stress and anxiety in children and teens (Tsakona et al. 2025).' },
+      { n: 'Left Nostril', full: 'Left Nostril Breathing', alt: 'Chandra Bhedana', min: 3, tag: 'Left nostril only', pace: true, ev: 'Preliminary',
+        how: 'Close the right nostril with a finger. Breathe slowly and steadily in and out through the left nostril only.',
+        why: 'A small controlled study found left-nostril breathing significantly lowered heart rate and blood pressure (Bhavanani et al. 2014).' },
+      { n: 'Humming Breath', full: 'Bhramari', alt: 'Humming Bee Breath', min: 3, tag: 'Hum on the exhale', pace: false, ev: 'Preliminary',
+        how: 'Close your eyes. Inhale through the nose, then hum gently through a slow exhale with your mouth closed. Repeat.',
+        why: 'A small, uncontrolled 15-day program found Bhramari improved self-reported sleep quality alongside reduced stress, anxiety, and depression in people recovering from illness (Jagadeesan et al. 2022).' },
+      { n: 'Resonance Breath', full: 'Resonance Frequency Breathing', alt: 'Longer exhale', min: 3, tag: '4 in · 6 out, or 5 · 7', pace: true, paceText: 'Resonance sound, longer exhale · 4 : 6', ev: 'Preliminary', rule:'Longer exhale only here: 4 : 6 or 5 : 7, never an equal ratio. The October document still lists 5.5 : 5.5.',
+        how: 'Breathe slowly and evenly with the resonance sound, the exhale longer than the inhale: 4 seconds in and 6 out, or 5 in and 7 out.',
+        why: 'A small pilot RCT among family caregivers found heart-rate-variability biofeedback with nightly home practice of resonance breathing significantly improved sleep quality, tracking with HRV increases (Hasuo et al. 2020).' },
+      { n: 'Guided Relaxation', full: 'Guided Relaxation', alt: 'Progressive muscle relaxation or sleep imagery', min: 5, tag: 'Audio guided', pace: false, ev: 'Strong',
+        how: 'Follow an audio-guided body scan or gentle tense-and-release sequence, paired with slow breathing, moving toward a fully relaxed state.',
+        why: 'A meta-analysis of 31 RCTs (2,277 patients) found progressive muscle relaxation produced a large improvement in sleep quality alongside reduced anxiety (Donato et al. 2026).' },
+    ] },
+];
+const total = (w, from = 0) => w.steps.slice(from).reduce((a, s) => a + s.min, 0);
+/* the general in-app disclaimer his document suggests */
+const DOCTOR = 'Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.';
+
+/* Ratios, with the names and descriptions the app already ships (breathings_info.dart) */
+const RES = [
+  { name: 'Resonance Breath', title: 'Resonance<br>Frequency', sub: '5 seconds in · 5 seconds out', label: 'Balanced ratio', k: '5 : 5 · Free', free: true,
+    about: 'Resonance is the scientific name that describes what happens when we breathe in the cardiac cycle, which describes how our body monitors blood pressure and adjusts it depending on what is happening at any given moment of the day...',
+    points: ['Tones the Vagus Nerve', 'Shuts off the stress response', 'Activates relaxation response'] },
+  { name: 'Longer Exhale', title: 'Longer<br>Exhale', sub: '4 seconds in · 6 seconds out', label: 'Extended exhale', k: '4 : 6', draft: true,
+    about: 'A resonance pace with the exhale a little longer than the inhale, for winding down. The Sleep workout uses it, at 4 : 6 or 5 : 7...',
+    points: ['There is no breath retention for this ratio', 'The longer exhale leans the breath toward rest'] },
+  { name: 'Calming Breath', title: 'Calming<br>Breath', sub: '4 seconds in · 8 seconds out', label: '1 : 2 ratio', k: '1 : 2',
+    about: 'In order to calm the mind and nervous system, this ratio has an exhalation that is twice as long as the inhalation with no breath holds...',
+    points: ['The calming ratio extends the exhalation by twice as long as the inhalation for a 1:2 ratio', 'There is no breath retention for this ratio', 'The extended exhalation stimulates the parasympathetic nervous system, which is calming'] },
+  { name: 'Kids Breath', title: 'Kids<br>Breath', sub: '2 seconds in · 3 seconds out', label: 'For ages 5 to 12', k: '2 : 3 · Free', free: true,
+    about: 'Resonance frequency is too slow for most children, so we have included two, simpler ratios for them. One is inhaling for 2 seconds and exhaling for three seconds, and the other is inhaling for three seconds and exhaling for five seconds...' },
+];
+const RET = [
+  { name: 'Focusing Breath', title: 'Focusing<br>Breath', sub: '4 in · 4 hold · 4 out · 4 hold', label: '1 : 1 : 1 : 1 ratio', k: '1 : 1 : 1 : 1',
+    about: 'To stimulate focused attention and engage the executive functions of the frontal cortex, all of the ratios in Focusing are equal...',
+    points: ['The focusing ratio is a 1:1:1:1 ratio, meaning an equal inhale, retention, exhale, and retention', 'This breath rate focuses your awareness into heightened states of perception'] },
+  { name: 'Energizing Breath', title: 'Energizing<br>Breath', sub: '4 in · 8 hold · 4 out', label: '1 : 2 : 1 ratio', k: '1 : 2 : 1',
+    about: 'The ratio chosen for the energizing pathway mildly stimulates the sympathetic nervous system by holding the breath for twice as long as you inhale for, and then exhaling for the same length as your inhale...',
+    points: ['The energizing ratio is a 1:2:1 breath rate pattern', 'There is no retention after the exhale'] },
+  { name: 'Grounding Breath', title: 'Grounding<br>Breath', sub: '4 in · 8 hold · 8 out', label: '1 : 2 : 2 ratio', k: '1 : 2 : 2',
+    about: 'This ratio is designed to stabilize the nervous system through the retention and exhalation being the same length, and the inhalation half the length of them...',
+    points: ['The grounding ratio is a 1:2:2:0 ratio', 'The inhale retention and exhalation are the same length, with no exhalation retention'] },
+];
+const CUSTOM = { name: 'Personal Ratio', title: 'Personal<br>Ratio', sub: 'Fine-tune your pattern', label: 'Custom pattern',
+  about: 'You can choose from 1 to 30 seconds for inhale and exhale, and from 0 to 90 seconds for both breath holds...' };
+
+/* The four Home pages under the pagination dots: Workout, Resonance (no holds), Retention (holds), Personal ratio */
+const PAGES = [
+  { top: 275, cy: 650, gx: 308, ly: 760 },
+  { top: 275, cy: 650, gx: 308, ly: 760, m: '6.1192e-15 271.85 -286.03 -9.8004e-13 195 -1930', dm: '5.4788e-15 243.4 -256.09 -8.171e-13 195 -1930' },
+  { top: 275, cy: 650, gx: 308, ly: 760, m: '-1.0785e-14 305.45 -321.38 -9.243e-13 195 -1510.5', dm: '-9.9574e-15 282 -296.71 -8.5334e-13 195 -1744' },
+  { top: 275, cy: 650, gx: 308, ly: 760, m: '0 20.5 -20.5 0 195 334', dm: '0 27 -27 0 195 40', orb: true },
+];
+
+const LEVELS = ['Too strong', 'Strong', 'Just right', 'Easy', 'Too easy'];
+const PACE = [
+  { t: '4.5 · 4.5', n: 'About 6½ breaths a minute. A little faster, so air comes sooner.', r: [4.5, 4.5] },
+  { t: '5.0 · 5.0', n: 'About 6 breaths a minute. One step faster.', r: [5, 5] },
+  { t: '5.5 · 5.5', n: 'About 5½ breaths a minute. The pace you just tried.', r: [5.5, 5.5] },
+  { t: '6.0 · 6.0', n: 'About 5 breaths a minute. One step slower.', r: [6, 6] },
+  { t: '6.5 · 6.5', n: 'About 4½ breaths a minute. Slower and deeper.', r: [6.5, 6.5] },
+];
+const FEEL = ['Next time we shorten the longest practice.', 'Next time we slow the pace a touch.', 'We keep this workout as it is.', 'Next time resonance runs a minute longer.', 'Next time every practice that can stretch runs longer.'];
+const GOALS = [['Energise', 30, 250, 152], ['Calm Down', 208, 262, 152], ['Focus', 24, 352, 152], ['Better Sleep', 196, 366, 170]];
+const CHIPS = ['Racing mind at bedtime', 'Back-to-back meetings', 'Calm before I speak', 'Afternoon slump'];
+
+const lib = (k, t, attrs) => `<button class="libcard r" ${attrs || 'data-toast="Not part of this prototype"'}><p>${k}</p><h3>${t}</h3></button>`;
+const wcard = (w, i) => `<button class="libcard r" data-act="workout" data-w="${i}"><p>Workout · ${total(w)} min</p><h3>${w.name}</h3><p style="font-size:14px;line-height:20px;color:rgba(255,255,255,.7)">${w.steps.length} practices</p></button>`;
+const dhead = (t, done) => `<div class="dhead"><button data-act="close-details" style="left:0" aria-label="Close">${img('cross', 28)}</button><p>${t}</p><button ${done ? 'data-act="done"' : 'data-go="today" data-toast="Marked as done"'} style="right:0;top:0" aria-label="Done">${img('check-solid', 32)}</button></div>`;
+const eddie = `<div class="r" style="display:flex;gap:8.4px;align-items:center;margin-top:4.2px"><i style="width:2px;height:32px;background:rgba(255,255,255,.5)"></i><p style="font-size:14px;line-height:20px">Eddie Stern, MSc<br>Yoga Teacher, Researcher, Author</p></div>`;
+const obhead = n => `<div class="obhead"><button data-back aria-label="Back">${img('chevron-left', 28)}</button><p>${n} of 7</p></div>`;
+const range = (id, top) => `<div class="range" id="${id}" style="top:${top}px" role="radiogroup" aria-label="How it felt"><div class="trk"><i class="fill"></i></div>${LEVELS.map((l, i) => `<button class="lv" role="radio" data-lv="${i}" style="top:${i * 60}px">${l}</button>`).join('')}</div>`;
+const trow = (ic, d, now, t) => `<div style="display:flex;gap:14px;align-items:flex-start"><span style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--w10);display:grid;place-items:center">${ic}</span><div><p class="b" style="font-size:18px;line-height:24px">${d}${now ? ' <span class="badge" style="margin-left:6px;vertical-align:2px;padding:4px 8px;font-size:11px">NOW</span>' : ''}</p><p style="font-size:14px;line-height:20px;color:rgba(255,255,255,.85)">${t}</p></div></div>`;
+const vrow = (t, a) => `<div class="vrow"><div><p class="b">${t}</p><p class="vs"></p></div><button class="toggle" data-act="vtoggle" aria-label="${a}"></button></div>`;
+
+/* Details: a workout in Eddie's words, or a ratio as the app describes it */
+const wDetails = w => { const n = w.steps.length; return `${dhead(w.name + ' workout', true)}<div class="scroll">
+    <div style="margin:127px 16px 0;width:358px;display:flex;flex-direction:column;gap:18px">
+      <div class="r" style="display:flex;gap:10px;align-items:center">${img('replay', 24)}<p class="b" style="font-size:18px">${total(w)} minutes · ${n} practices</p></div>
+      <div class="card r" style="padding:18px 20px;display:flex;flex-direction:column;gap:8px"><p style="font-size:18px;line-height:26px">Workout briefing</p><p style="font-size:14px;line-height:19px;color:rgba(255,255,255,.7)">${w.blurb}</p><p style="font-size:12px;line-height:16px;color:rgba(255,255,255,.55)">Eddie Stern, MSc · every practice is tied to published research</p></div>
+      <div class="r" style="display:flex;gap:12px"><button class="act" data-act="page-details" data-page="1">${img('info', 20)}<span>How to breathe</span></button><button class="act" data-go="ratio-history">${img('replay', 20)}<span>Calibrate</span></button></div>
+      <div class="card seq r" style="background:rgba(255,255,255,.05)">
+        <p class="b" style="padding:12px 18px;background:rgba(148,199,184,.16);line-height:22px">Your practice · 1–${n}</p>
+        ${w.steps.map((s, i) => `<div class="${i === S.step ? 'cur' : ''}" data-act="step" data-i="${i}" style="cursor:pointer"><span class="n">${i + 1}</span><span class="t">${s.n}<small>${s.tag}</small></span><span class="m">${s.min} min</span></div>`).join('')}
+      </div>
+      <div class="card r" style="padding:16px 18px;display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04)">${img('info', 20, 'style="flex:none;margin-top:1px"')}<div><p class="b" style="font-size:15px;line-height:20px">Before you start</p><p style="margin-top:4px;font-size:13px;line-height:18px;color:rgba(255,255,255,.7)">${w.safety}</p><p style="margin-top:6px;font-size:13px;line-height:18px;color:rgba(255,255,255,.7)">${DOCTOR}</p></div></div>
+    </div>
+    <p class="b r" style="margin:21px 16px 8px;font-size:18px">More workouts</p><div class="lane">${WORKOUTS.map((o, i) => o === w ? '' : wcard(o, i)).join('')}</div>
+  </div>`; };
+const about = (p, laneTitle, cards) => `${dhead(p.name)}<div class="scroll"><div style="margin:142px 16px 0">
+      <p class="b r" style="font-size:24px;line-height:24px">About ${p.name}</p>${p.draft ? '<p class="r muted" style="margin-top:6px;font-size:14px;line-height:20px">New ratio from the 4 Dec call. Draft copy, Eddie’s text to come.</p>' : eddie}
+      <p class="r" style="margin-top:16px;width:334px">${p.about} <span style="color:var(--light)" data-toast="Article is not part of this prototype">Learn more</span></p>
+      ${p.points ? `<ul class="pts r">${p.points.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}
+    </div><p class="b r" style="margin:24px 16px 8px;font-size:18px">${laneTitle}</p><div class="lane">${cards}</div></div>`;
+const presetCards = (list, pg, cur) => list.map((p, i) => i === cur ? '' : `<button class="libcard r" data-act="preset" data-page="${pg}" data-i="${i}"><p>${p.k}</p><h3>${p.name}</h3></button>`).join('');
+function detailsHTML(i) {
+  if (i === 0) return wDetails(WORKOUTS[S.workout]);
+  if (i === 1) return about(RES[S.pre[1]], 'More ratios without holds', presetCards(RES, 1, S.pre[1]));
+  if (i === 2) return about(RET[S.pre[2]], 'More ratios with holds', presetCards(RET, 2, S.pre[2]));
+  return about(CUSTOM, 'Guided practices', lib('Practice Introduction', 'Guided Resonance', 'data-act="page" data-page="1"') + lib('Breathing Practice', 'Focusing Breath', 'data-act="page" data-page="2"'));
+}
+
+const page = (o, i) => `<div class="page" style="left:${i * 390}px${o.orb ? ';background-color:var(--bg)' : ''}"><div class="pbg"></div><div class="pui" data-act="details">
+    <div class="ptitle" style="top:${o.top}px"><p class="pk"></p><h2 class="serif"></h2><small></small></div>
+    <button class="pico" data-sheet="sheet-clock" style="left:82px;top:${o.cy + 40}px" aria-label="Set the timer">${ICO.clock}</button>
+    <button class="hero" data-act="play" style="top:${o.cy}px"><span class="ico">${img('play', 24)}<i class="pause"></i></span><span class="lbl"></span></button>
+    <button class="pico" data-sheet="sheet-ratio" style="left:${o.gx}px;top:${o.cy + 40}px" aria-label="Set the pace">${ICO.glass}</button>
+    <button class="plabel" data-act="details" style="top:${o.ly}px"></button>
+  </div><div class="details"></div></div>`;
+
+const weekBars = [[3,42,84],[37,50,76],[71,14,112],[105,32,94]];
+const planChart = `<div class="chart" style="width:318px;height:157px">
+  ${[[6,'60 min'],[66,'30 min'],[126,'0']].map(([y,l]) => `<i class="g" style="top:${y}px;width:272px"></i><span class="ax" style="left:280px;top:${y-6}px">${l}</span>`).join('')}
+  ${[...Array(8)].map((_, i) => { const x = 3 + 34 * i, p = weekBars[i];
+    return `<i class="bar" style="left:${x}px;top:6px;width:24px;height:120px;background:rgba(148,199,184,${i < 4 ? .09 : .18})"></i>${p ? `<i class="bar" style="left:${x}px;top:${p[1]}px;width:24px;height:${p[2]}px;background:${i === 3 ? '#94c7b8' : 'rgba(148,199,184,.7)'}"></i>` : ''}<span class="lb ${i === 3 ? 'on' : ''}" style="left:${x + 12}px">${i + 1}</span>`; }).join('')}
+</div>`;
+const dayBars = { 1: ['#69b8ab','rgba(105,184,171,.55)',37.2,84.8], 2: ['#87a9d4','rgba(135,169,212,.55)',53.1,68.9], 3: ['#b4a1d4','rgba(180,161,212,.55)',26.6,95.4], 6: ['rgba(220,165,105,.4)','rgba(220,165,105,.15)',58.4,63.6] };
+const weekChart = `<div class="chart" style="width:322px;height:152px">
+  ${[[8,'20 min'],[65,'10 min'],[122,'0 min']].map(([y,l]) => `<i class="g" style="top:${y}px;width:275px"></i><span class="ax" style="left:282px;top:${y-7}px">${l}</span>`).join('')}
+  ${'MTWTFSS'.split('').map((d, i) => { const x = 6 + 39 * i, b = dayBars[i];
+    return `${b ? `<i class="bar" style="left:${x}px;top:${b[2]}px;width:25px;height:${b[3]}px;background:linear-gradient(${b[0]},${b[1]})"></i>` : ''}<span class="lb ${i === 3 ? 'on' : ''}" style="left:${x + 13}px;top:132px;width:32px;margin-left:-16px;${i === 3 ? '' : 'color:rgba(255,255,255,.5)'}">${d}</span>`; }).join('')}
+</div>`;
+const wrow = (d, c, i, dim) => `<button data-act="workout" data-w="${i}" style="display:flex;gap:12px;align-items:center"><span class="muted" style="width:29px;font-size:13px;line-height:18px">${d}</span><i style="width:14px;height:14px;border-radius:4px;background:${c}"></i><span class="b" style="width:165px;font-size:15px;line-height:20px;${dim ? 'color:var(--w60)' : ''}">${WORKOUTS[i].name}</span><span class="muted" style="width:64px;text-align:right;font-size:13px;line-height:18px">${total(WORKOUTS[i])} min</span></button>`;
+const histRow = (d, n, r, b) => `<i style="display:block;height:1px;background:rgba(255,255,255,.08)"></i><div style="display:flex;gap:12px;align-items:center;padding:10px 0"><div style="width:138px"><p class="b" style="font-size:15px;line-height:20px">${d}</p><p style="font-size:12px;line-height:16px;color:rgba(255,255,255,.5);margin-top:3px">${n}</p></div><p class="b" style="width:94px;font-size:14px;line-height:19px;color:rgba(255,255,255,.85)">${r}</p><p class="b" style="width:62px;text-align:right;font-size:17px;line-height:23px;color:rgba(255,255,255,.85)">${b}</p></div>`;
+
+/* ---------- state ---------- */
+const OB = ['ob-welcome', 'ob-goal', 'ob-more', 'ob-reminder', 'ob-vitals', 'ob-practice', 'ob-comfort', 'ob-plan', 'ob-trial'];
+const S = { goal: null, own: false, plan: 3, workout: 3, step: 0, premium: true, pre: [0, 0, 0, 0] };
+const REM = { h: 21, m: 6, mins: 15 };
+const WEEK = { done: 3, of: 4, min: 47, target: 60 };
+let stack = ['ob-welcome'], sheet = null, timer = null, lastDrag = 0, fitScale = 1, health = 'idle', sheetStep = 0;
+const home = { page: 0, details: false };
+const cur = () => stack[stack.length - 1];
+
+$('#feelSlot').outerHTML = range('rFeel', 92);
+
+$('#screens').innerHTML = `
+<!-- Onboarding 1 · Welcome -->
+<section class="screen ob" id="ob-welcome">
+  <div class="obg" style="background-image:${SUN}"></div>
+  <div class="abs" style="left:61px;top:137px;width:268px;height:268px;border-radius:50%;background-image:${sky(1175, 1117, 134, 849)}"></div>
+  <p class="abs" style="left:0;top:449px;width:390px;text-align:center">Hi there!</p>
+  <p class="abs serif" style="left:24px;top:476px;width:342px;text-align:center;font-size:32px;line-height:44px">Your Breathing<br>Companion</p>
+  <p class="obp" style="top:572px;left:45px;width:300px">Let’s set up your workouts. Follow a few simple steps to get started.</p>
+  <button class="cta" data-go="ob-goal" style="top:650px">Get Started</button>
+  <button class="olink" data-act="finish-free" style="top:760px">Just breathe</button>
+</section>
+
+<!-- Onboarding 2 · Goal -->
+<section class="screen ob" id="ob-goal">
+  <div class="obg" style="background-image:${SUN}"></div>${obhead(1)}
+  <p class="obq" style="top:132px">What is your goal?</p>
+  ${GOALS.map(([l, x, y, w], i) => `<button class="bubble" data-act="goal" data-w="${i}" style="left:${x}px;top:${y}px;width:${w}px">${l}</button>`).join('')}
+  <button class="bubble add" data-act="goal-own" style="left:106px;top:462px;width:178px">+ Add New</button>
+  <p class="abs" id="goalNote" style="left:16px;top:568px;width:358px;text-align:center;font-size:14px;line-height:20px;color:rgba(255,255,255,.75)"></p>
+  <button class="cta" id="goalNext" data-act="goal-next" style="top:688px">Next</button>
+</section>
+
+<!-- Onboarding 3 · Tell us more -->
+<section class="screen ob" id="ob-more">
+  <div class="obg" style="background-image:${SUN}"></div>${obhead(2)}
+  <p class="obq" style="top:132px">Tell us more?</p>
+  <p class="obp" style="top:188px">A line about the moment you want to change helps shape your plan.</p>
+  <textarea id="moreText" maxlength="300" placeholder="A situation, a time of day, a habit" aria-label="Tell us more"></textarea>
+  <p class="abs" id="moreCount" style="left:16px;top:374px;width:358px;text-align:right;font-size:12px;line-height:16px;color:rgba(255,255,255,.75)"></p>
+  <div class="abs" style="left:16px;top:402px;width:358px;display:flex;flex-wrap:wrap;gap:8px">${CHIPS.map(c => `<button class="pill" data-act="more-fill" style="font-size:14px;padding:3.5px 12px 4.5px;background:rgba(255,255,255,.16)">${c}</button>`).join('')}</div>
+  <button class="cta" id="moreAdd" data-act="more-add" style="top:688px">Add</button>
+  <button class="olink" data-go="ob-reminder" style="top:772px">Skip</button>
+</section>
+
+<!-- Onboarding 4 · Reminder -->
+<section class="screen ob" id="ob-reminder">
+  <div class="sky" style="background-image:${sky(2700, 1076, 195, -538)}"></div><div class="sky" style="background-image:${sky(2700, 1196, 195, -448)}"></div>
+  <div class="sky" style="background-image:${sky(2700, 1494, 195, -1076)}"></div><div class="sky" style="background-image:${sky(2700, 1400, 195, -100)}"></div>${obhead(3)}
+  <p class="obq" style="top:118px;font-size:28px;line-height:36px">When shall we<br>remind you?</p>
+  <div class="abs" style="left:0;top:214px;width:390px;height:630px;background:var(--n900);border-radius:16px 16px 0 0">
+    <div class="handle" style="margin:0 16px"></div>
+    <div class="tabs abs" id="remTabs" style="left:16px;top:33px">${[['Morning', 7], ['Midday', 12], ['Evening', 18], ['Bedtime', 21]].map(([t, h]) => `<button data-act="rem-preset" data-h="${h}">${t}</button>`).join('')}</div>
+    <div class="wheel" id="wheel" style="left:16px;top:91px"><i class="band"></i><div class="col" data-col="h" style="left:49px" aria-label="Hour"><div class="strip"></div></div><span class="colon">:</span><div class="col" data-col="m" style="left:189px" aria-label="Minute"><div class="strip"></div></div></div>
+    <p class="abs b" style="left:16px;top:283px;font-size:18px">Minutes a day</p>
+    <p class="abs" id="remTarget" style="right:16px;top:286px;font-size:13px;line-height:18px;color:var(--mint)"></p>
+    <div class="tabs abs" id="minTabs" style="left:16px;top:315px">${[5, 10, 15, 20].map(v => `<button data-act="rem-mins" data-v="${v}">${v}</button>`).join('')}</div>
+    <p class="abs muted" style="left:16px;top:367px;width:358px;font-size:14px;line-height:20px">A target, not a schedule. Any workout counts, on any day.</p>
+    <button class="btn white abs" id="remSave" data-act="rem-save" style="left:16px;top:410px;width:358px"></button>
+    <button class="btn abs" data-act="rem-skip" style="left:24px;top:474px;width:342px;height:48px">Not now</button>
+  </div>
+</section>
+
+<!-- Onboarding 5 · Vitals -->
+<section class="screen ob" id="ob-vitals" style="background-color:var(--bg)">${obhead(4)}
+  <p class="obq" style="top:118px;font-size:28px;line-height:36px">Connect your vitals</p>
+  <p class="obp" style="top:162px">See your own trend as the weeks go by. Trends only, never a target.</p>
+  <div class="abs" data-grad="170 170 0 7.5 -7.5 0 85 85" data-orb style="left:110px;top:234px;width:170px;height:170px;border-radius:50%"></div>
+  <span class="abs" style="left:163px;top:287px;width:64px;height:64px;border-radius:18px;background:#fff;display:grid;place-items:center">${ICO.heart}</span>
+  <i class="abs" id="vCheck" style="left:213px;top:279px;width:26px;height:26px;border-radius:50%;background:var(--light);display:grid;place-items:center;transform:scale(0);transition:transform .4s var(--spring)">${ICO.tick}</i>
+  <div class="card abs" style="left:16px;top:432px;width:358px">${vrow('Resting heart rate', 'Share resting heart rate')}${vrow('Heart rate variability', 'Share heart rate variability')}${vrow('Time in bed', 'Share time in bed')}</div>
+  <button class="cta" id="vCta" data-act="health" style="top:688px"></button>
+  <button class="olink" data-go="ob-practice" style="top:772px">Not now</button>
+</section>
+
+<!-- Onboarding 6 · First practice -->
+<section class="screen ob" id="ob-practice">
+  <div class="obg" style="background-image:${sky(671.22, 637.95, 195, 150.57)}"></div>${obhead(5)}
+  <div class="ball" style="left:105px;top:136px;width:180px;height:180px"></div>
+  <div class="ptitle" style="top:352px"><p>First practice, with Eddie</p><h2 class="serif" style="font-size:40px;line-height:48px">Resonance<br>Breath</h2><small>In as the circle grows, out as it shrinks</small></div>
+  <button class="hero" data-act="ob-play" data-secs="60" style="top:650px"><span class="ico">${img('play', 24)}<i class="pause"></i></span><span class="lbl">1 min</span></button>
+  <button class="olink" data-go="ob-comfort" style="top:750px">I’m done</button>
+</section>
+
+<!-- Onboarding 7 · Comfort check -->
+<section class="screen ob" id="ob-comfort">
+  <div class="obg" style="background-image:${SUN}"></div>${obhead(6)}
+  <p class="obq" style="top:118px;font-size:28px;line-height:36px">How did that<br>pace feel?</p>
+  ${range('rComfort', 204)}
+  <div class="abs" style="left:16px;top:548px;width:358px;text-align:center">
+    <p class="b" style="font-size:11px;line-height:15px;letter-spacing:.08em;color:rgba(255,255,255,.65)">YOUR STARTING RHYTHM</p>
+    <p class="b" id="cRhythm" style="font-size:32px;line-height:40px;margin-top:2px"></p>
+    <p id="cNote" style="font-size:14px;line-height:20px;color:rgba(255,255,255,.8)"></p>
+  </div>
+  <button class="cta" data-act="comfort-next" style="top:688px">Next</button>
+</section>
+
+<!-- Onboarding 8 · Your plan -->
+<section class="screen ob" id="ob-plan">
+  <div class="obg" style="background-image:${sky(2700, 760, 195, -420)}"></div>${obhead(7)}
+  <p class="obq" style="top:112px;font-size:28px;line-height:36px">Your plan is ready</p>
+  <p class="obp" id="planSub" style="top:154px;left:24px;width:342px;font-size:14px;line-height:20px"></p>
+  <div class="abs" style="left:16px;top:196px;width:358px;display:flex;flex-direction:column;gap:8px">
+    <div class="card seq" id="planSeq" style="background:rgba(255,255,255,.08)"></div>
+    <div class="card" style="padding:14px 18px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.08)">
+      <div style="display:flex;justify-content:space-between"><p class="b" style="font-size:15px;line-height:20px">Weekly target</p><p id="planTarget" style="font-size:13px;line-height:20px;color:var(--mint)"></p></div>
+      <div class="bars"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+    </div>
+    <button class="libcard row" data-go="ob-reminder" style="height:52px"><p id="planRem"></p><span style="padding:0 8px;color:var(--light);font-weight:700">Change</span></button>
+  </div>
+  <button class="cta" data-go="ob-trial" style="top:688px">Start my plan</button>
+</section>
+
+<!-- Onboarding 9 · Trial offer -->
+<section class="screen ob" id="ob-trial">
+  <div class="obg" style="background-image:${SUN}"></div>
+  <button class="abs" data-act="finish-free" style="left:4px;top:58px;width:48px;height:48px;display:grid;place-items:center;z-index:4" aria-label="Close">${img('cross', 28)}</button>
+  <p class="abs serif" style="left:24px;top:112px;width:342px;text-align:center;font-size:34px;line-height:44px">Unlock Your<br>Optimal Breath</p>
+  <p class="obp" id="trialSub" style="top:210px;left:45px;width:300px"></p>
+  <p class="abs b" style="left:16px;top:306px;font-size:22px;line-height:30px">How Your Free Trial Works</p>
+  <p class="abs" style="left:16px;top:338px">7 days free, then [PRICE] a year</p>
+  <div class="abs" style="left:16px;top:380px;width:358px;display:flex;flex-direction:column;gap:12px">
+    ${trow(ICO.unlock, 'Day 1', 1, 'All four workouts, your plan and a pace that adapts to you')}${trow(ICO.bell, 'Day 6', 0, 'We’ll send you a reminder that your trial is ending')}${trow(ICO.flag, 'Day 7', 0, 'Your first week in review. Free breathing stays free')}
+  </div>
+  <button class="abs b" data-act="finish-trial" style="left:16px;top:612px;width:358px;height:80px;border-radius:8px;background:var(--light);color:var(--bg);font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px">Try for $0.00 ${ICO.arrow}</button>
+  <button class="abs b" data-act="finish-free" style="left:16px;top:700px;width:358px;height:44px;text-align:center">Continue for free</button>
+  <p class="abs" style="left:0;top:786px;width:390px;text-align:center;font-size:12px;line-height:16px;color:rgba(255,255,255,.6)">Privacy Policy · Terms &amp; Conditions · Restore</p>
+</section>
+
+<!-- Today -->
+<section class="screen" id="today"><div class="scroll">
+  <p class="serif" style="margin:74px 0 0 19px;font-size:32px;line-height:40px;color:#f2f2f2;width:224px;white-space:nowrap">Hi, Katsiaryna</p>
+  <button class="abs" data-go="profile" style="left:338px;top:77px;width:32px;height:32px" aria-label="Your profile">${ICO.smile}</button>
+  <button class="card" data-go="plan" style="display:flex;flex-direction:column;gap:13px;margin:18px 16px 0;padding:18px;width:358px">
+    <p class="b" style="font-size:17px;line-height:23px">Week 4 overview</p>
+    <div class="bars" id="weekBars"><i></i><i></i><i></i><i></i></div>
+    <div class="b" style="display:flex;justify-content:space-between;width:322px;font-size:13px;line-height:18px;color:rgba(255,255,255,.8)"><span id="weekW"></span><span id="weekM"></span></div>
+  </button>
+  <div class="stack" id="stack">
+    ${TUNES.map((t, i) => `<button class="tune s${i}" data-act="card" data-i="${i}" data-grad="${t.grad}"><span class="k">RESONANCE TUNE</span><span class="serif n">${t.name}</span><span class="d">${t.desc}</span></button>`).join('')}
+    <div class="dots">${TUNES.map((t, i) => `<button class="${i ? '' : 'on'}" data-act="front" data-i="${i}" aria-label="${t.name}"></button>`).join('')}</div>
+  </div>
+  <p class="b" style="margin:0 16px 8px;font-size:18px">Workouts</p>
+  <div class="lane">${WORKOUTS.map(wcard).join('')}</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin:16px 16px 0">
+    ${lib('Breathing Practice', 'Resonance Breath', 'data-act="open-preset" data-page="1"')}${lib('Breathing Practice', 'Focusing Breath', 'data-act="open-preset" data-page="2"')}${lib('Breathing Practice', 'Personal Ratio', 'data-act="open-preset" data-page="3"')}
+    <button class="libcard row" data-toast="Favorites is not part of this prototype"><p>Your Favorites</p><span class="t">${img('chevron-right', 24)}</span></button>
+    <button class="libcard row" data-go="plan"><p>Your Activities</p><span class="t">${img('chevron-right', 24)}</span></button>
+  </div>
+</div></section>
+
+<!-- Your profile -->
+<section class="screen" id="profile"><button class="pill back" data-back>Back</button><div class="scroll">
+  <p class="serif" style="margin:122px 0 0 19px;font-size:32px;line-height:30px">Your profile</p>
+  <div style="position:relative;height:56px;margin-top:24px;white-space:nowrap">
+    <div class="abs" style="left:16px"><p style="font-size:14px;line-height:20px;color:#babcbd">Breath Count</p><p class="serif" style="font-size:25px;line-height:1.3;margin-top:4px">54</p></div>
+    <div class="abs" style="left:144px"><p style="font-size:14px;line-height:20px;color:#babcbd">Mindful Minutes</p><p class="serif" style="font-size:25px;line-height:1.3;margin-top:4px">2435</p></div>
+  </div>
+  <div style="position:relative;height:417px;margin-bottom:7px">
+    <button class="abs" data-go="ratio-history" data-grad="410 410 3.5357e-13 18.078 -18.078 -1.2005e-9 205 204.5" data-orb style="left:-10px;top:7px;width:410px;height:410px;border-radius:50%;background-size:100% 100%" aria-label="Ratio history"></button>
+    <p class="abs" style="left:0;top:140.5px;width:390px;text-align:center;pointer-events:none">Personal ratio</p>
+    <p class="abs serif ratioText" style="left:0;top:178px;width:390px;text-align:center;font-size:40px;line-height:1.3;pointer-events:none">5.4 : 5.6</p>
+    <button class="pill abs" data-go="ratio-history" style="left:163.5px;top:251px;width:60px">Edit</button>
+  </div>
+  <button class="card" data-go="plan" style="display:flex;flex-direction:column;gap:16px;margin:0 16px;padding:16px 20px;width:358px;background:rgba(255,255,255,.05)">
+    <p class="b" style="font-size:18px">Plan overview</p>${planChart}
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:14px;align-items:center"><img src="../assets/ring-week.svg" width="34" height="34" alt=""><div><p class="muted" style="font-size:13px;line-height:18px">This week</p><p class="b" style="font-size:18px;margin-top:3px">3 of 4 workouts</p></div></div>
+      <div style="display:flex;gap:14px;align-items:center"><span style="width:34px;height:34px;position:relative;flex:none"><img src="../assets/ring-plan.svg" width="17" height="29.48" alt="" style="position:absolute;left:17px;top:0"></span><div><p class="muted" style="font-size:13px;line-height:18px">Plan minutes</p><p class="b" style="font-size:18px;margin-top:3px">183 of 480 min</p></div></div>
+    </div>
+  </button>
+</div></section>
+
+<!-- Your breathing ratio -->
+<section class="screen" id="ratio-history"><button class="pill back" data-back>Back</button>
+  <div style="position:absolute;left:16px;top:122px;width:358px;display:flex;flex-direction:column;gap:16px">
+    <p class="serif" style="font-size:26px;line-height:35px">Your breathing ratio</p>
+    <p style="font-size:15px;line-height:20px;color:rgba(255,255,255,.65)">Your pace adapts after calibration. It may become slower or faster to fit you.</p>
+    <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;line-height:15px"><span class="b muted">CURRENT RATIO</span><span style="color:rgba(255,255,255,.5)">Updated Oct 15</span></div>
+      <div style="display:flex;gap:18px">
+        <div style="width:150px"><p class="muted" style="font-size:14px;line-height:19px">Inhale</p><p class="serif" id="inS" style="font-size:34px;line-height:46px;margin-top:6px">5.4 s</p></div>
+        <div style="width:150px"><p class="muted" style="font-size:14px;line-height:19px">Exhale</p><p class="serif" id="exS" style="font-size:34px;line-height:46px;margin-top:6px">5.6 s</p></div>
+      </div>
+      <p class="b" id="bpmS" style="font-size:15px;line-height:20px">6.0 breaths / min</p>
+    </div>
+    <div class="card" style="padding:18px 20px 6px;background:rgba(255,255,255,.04)">
+      <p class="b" style="font-size:18px">Calibration history</p>
+      <div class="b" style="display:flex;gap:12px;padding:14px 0 10px;font-size:10px;line-height:14px;color:rgba(255,255,255,.4)"><span style="width:138px">CALIBRATED</span><span style="width:94px">IN / OUT</span><span style="width:62px;text-align:right">BREATHS/MIN</span></div>
+      ${histRow('Oct 15', 'Faster pace', '5.0 / 5.0 s', '6.0')}${histRow('Oct 8', 'Slower pace', '5.5 / 5.5 s', '5.5')}${histRow('Oct 1', 'Starting pace', '5.0 / 5.0 s', '6.0')}
+    </div>
+  </div>
+  <button class="btn ghost abs" data-sheet="sheet-ratio" style="left:16px;top:738px;width:358px">Calibrate again</button>
+</section>
+
+<!-- Your workout plan -->
+<section class="screen" id="plan"><button class="pill back" data-back>Back</button><div class="scroll">
+  <div style="margin:122px 16px 0;display:flex;flex-direction:column;gap:16px"><p class="serif" style="font-size:26px;line-height:35px">Your workout plan</p><p style="font-size:15px;line-height:20px;color:rgba(255,255,255,.65)">Your pace adapts after calibration. It may become slower or faster to fit you.</p></div>
+  <div class="card" style="margin:24px 16px 0;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <p class="b" id="rangeTitle" style="font-size:22px;line-height:30px">This week</p><p class="muted" id="rangeDates" style="font-size:14px;line-height:19px">12–18 October</p>${weekChart}
+    <div style="display:flex;gap:20px">
+      <div style="width:151px"><p class="muted" style="font-size:13px;line-height:18px">Minutes</p><p class="b" id="rangeMin" style="font-size:22px;line-height:30px;margin-top:3px">47 / 60</p></div>
+      <div style="width:151px"><p class="muted" style="font-size:13px;line-height:18px">Sessions</p><p class="b" id="rangeSes" style="font-size:22px;line-height:30px;margin-top:3px">3 / 4</p></div>
+    </div>
+  </div>
+  <div class="seg" style="margin:16px 16px 0"><button class="on" data-act="range" data-i="0">Week</button><button data-act="range" data-i="1">Month</button><button data-act="range" data-i="2">All</button></div>
+  <div class="card" style="margin:18px 16px 0;padding:18px;display:flex;flex-direction:column;gap:18px;background:rgba(255,255,255,.04)">
+    <p class="b" style="font-size:18px">Your workouts</p>
+    ${wrow('Tue', '#69b8ab', 1)}${wrow('Wed', '#87a9d4', 2)}${wrow('Thu', '#b4a1d4', 3)}${wrow('Sun', 'rgba(220,165,105,.5)', 0, 1)}
+  </div>
+</div></section>
+`;
+
+/* Home: four pages under the pagination dots; each page is a player and its details on one gradient canvas */
+$('#screens').insertAdjacentHTML('beforeend', `
+<section class="screen" id="home">
+  <div id="stage">
+    <div id="track">${PAGES.map(page).join('')}</div>
+    <div class="hud">
+      <div class="pdots">${['Workout', 'Resonance', 'Retention', 'Personal ratio'].map((t, i) => `<button data-act="page" data-page="${i}" aria-label="${t}"></button>`).join('')}</div>
+      <button class="pill abs" id="tunePill" data-go="today" style="left:16px;top:67px">Home</button>
+    </div>
+  </div>
+</section>`);
+
+$$('[data-grad]').forEach(el => { const [w, h, ...m] = el.dataset.grad.split(' '); el.style.backgroundImage = grad(w, h, m.join(' '), el.hasAttribute('data-orb')); el.style.backgroundSize = '100% 100%'; });
+/* One gradient canvas per page: the details gradient is the player gradient scaled about its centre and moved up */
+function paintBg(i, m, dm, orb) {
+  const el = $$('.pbg')[i], a = m.split(' ').map(Number), b = dm.split(' ').map(Number);
+  el.style.backgroundImage = grad(790, 1400, m, orb, -200);
+  el.style.setProperty('--oy', a[5] + 'px'); el.style.setProperty('--ty', (b[5] - a[5]) + 'px'); el.style.setProperty('--ds', b[1] / a[1] - 1);
+}
+PAGES.forEach((o, i) => i && paintBg(i, o.m, o.dm, o.orb));
+
+/* What each Home page shows right now */
+const preset = i => i === 1 ? RES[S.pre[1]] : i === 2 ? RET[S.pre[2]] : CUSTOM;
+function view(i) {
+  if (i === 0) { const w = WORKOUTS[S.workout]; return { k: !S.premium ? 'Premium workout' : S.workout === S.plan ? 'Your Journey' : 'Workout', t: `${w.name}<br>Workout`, s: w.steps[S.step].n, min: total(w, S.step), l: `Practice ${S.step + 1} of ${w.steps.length}` }; }
+  const p = preset(i);
+  return { k: S.premium ? 'Breathing Practice' : p.free ? 'Free practice' : 'Premium practice', t: p.title, s: p.sub, min: 2, l: p.label };
+}
+function paintHome() {
+  $$('.page').forEach((pg, i) => {
+    const v = view(i), h = $('.hero', pg), d = $('.details', pg), sc = $('.scroll', d), top = sc ? sc.scrollTop : 0;
+    $('.pk', pg).textContent = v.k; $('.ptitle h2', pg).innerHTML = v.t; $('.ptitle small', pg).textContent = v.s; $('.plabel', pg).textContent = v.l;
+    h.dataset.secs = v.min * 60; if (!h.classList.contains('playing')) $('.lbl', h).textContent = `${v.min} min`;
+    d.innerHTML = detailsHTML(i); $$('.r', d).forEach((el, k) => el.style.setProperty('--i', k)); $('.scroll', d).scrollTop = top;
+  });
+}
+function setWorkout(i) { stopPlay(); S.workout = i; S.step = 0; paintBg(0, WORKOUTS[i].m, WORKOUTS[i].dm); paintHome(); }
+
+/* ---------- navigation ---------- */
+const FRAMES = [
+  ['', 'Onboarding'],
+  ['ob-welcome', 'Welcome'], ['ob-goal', 'Goal'], ['ob-more', 'Tell us more'], ['ob-reminder', 'Reminder'], ['ob-vitals', 'Vitals'], ['ob-practice', 'First practice'], ['ob-comfort', 'Comfort check'], ['ob-plan', 'Your plan'], ['ob-trial', 'Trial offer'],
+  ['', 'Home, four swipe pages'],
+  ['workout:0', 'Workout · Energizing'], ['workout:1', 'Workout · Calming'], ['workout:2', 'Workout · Focusing'], ['workout:3', 'Workout · Sleep'], ['workout:d', 'Details · workout'], ['sheet-practice', 'Sheet · Practice'], ['sheet-feel', 'Sheet · How was it?'],
+  ['home:1', 'Resonance'], ['home:1:d', 'Details · Resonance'], ['home:2', 'Retention'], ['home:2:d', 'Details · Retention'], ['home:3', 'Personal ratio'], ['home:3:d', 'Details · Personal ratio'],
+  ['sheet-ratio', 'Sheet · Set the pace'], ['sheet-clock:minutes', 'Sheet · Timer, minutes'], ['sheet-clock:breaths', 'Sheet · Timer, breaths'],
+  ['', 'Hub'],
+  ['today', 'Today'], ['plan', 'Your workout plan'], ['profile', 'Your profile'], ['ratio-history', 'Your breathing ratio'],
+];
+const HINTS = {
+  'ob-welcome': 'Get Started begins the goal onboarding. “Just breathe” skips it and lands on the free Resonance page.',
+  'ob-goal': 'Each goal maps to one of Eddie’s four workouts. Pick one, then Next. + Add New goes straight to the free-text step.',
+  'ob-more': 'Optional. The chips fill the field. Add and Skip both continue.',
+  'ob-reminder': 'The presets move the wheel; drag, scroll or tap the wheel to fine-tune. The sky follows the hour. Minutes a day sets the weekly target.',
+  'ob-vitals': 'Connect Apple Health → Connecting… → Continue. The toggles choose what is shared. Not now skips.',
+  'ob-practice': 'One minute of resonance breathing. Play counts down and then moves on. “I’m done” moves on at once.',
+  'ob-comfort': 'Drag the bar or tap a level. It lands on “Just right” by itself. The answer sets the starting rhythm.',
+  'ob-plan': 'The workout for the chosen goal, with Eddie’s practices. Change → back to the reminder. Start my plan → trial offer.',
+  'ob-trial': 'Try for $0.00 → Home on the Workout page. Continue for free, or ✕ → Home on the free Resonance page.',
+  'today': 'Swipe the stack or tap a card behind to browse musicians. Tap the front card to pick that tune and open Home. Workout and practice cards open their Home page. Smiley → profile, week card → workout plan.',
+  'plan': 'Week / Month / All switch the range. Each workout opens on Home.',
+  'profile': 'Edit or the orb → ratio history. Plan overview → workout plan.',
+  'ratio-history': 'Calibrate again → Set the pace sheet.',
+  'home': 'Swipe sideways (or tap the dots at the top) to move between the four Home pages: Workout, Resonance, Retention, Personal ratio. Tap the bottom label or the background, or drag up, to scroll to details over the same gradient. Left icon → timer, right icon → pace picker. Home pill → Today.',
+  'home:d': '✕ (or dragging down from the top) scrolls back to the player. On a workout, tap a practice for Eddie’s how-to and evidence, and ✓ opens the check-in. The cards at the bottom switch workout or ratio.',
+  'sheet-practice': 'Eddie’s instruction, evidence note and rating for one practice. Start from here plays the workout from this practice.',
+  'sheet-feel': 'Drag the bar or tap a level; it lands on “Just right” by itself. Save logs the workout and returns to Today.',
+  'sheet-ratio': 'Chevrons change the ratio, Save applies it to the profile and ratio screens. Calibrate personal ratio → ratio history.',
+  'sheet-clock': 'Minutes / Breaths tabs switch the two frames. Toggle, Save and Cancel work.',
+};
+
+function render() {
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === cur()));
+  $$('.sheet').forEach(s => s.classList.toggle('on', s.id === sheet));
+  $('#scrim').classList.toggle('on', !!sheet);
+  $('#track').style.transform = `translateX(${-home.page * 390}px)`;
+  $$('.pdots button').forEach((b, i) => b.classList.toggle('on', i === home.page));
+  $$('.details').forEach((d, i) => d.classList.toggle('on', home.details && i === home.page));
+  $('#home').classList.toggle('open', home.details);
+  const onHome = cur() === 'home';
+  const key = sheet ? (sheet === 'sheet-clock' ? `sheet-clock:${clockMode}` : sheet) : !onHome ? cur() : home.page === 0 ? (home.details ? 'workout:d' : `workout:${S.workout}`) : `home:${home.page}${home.details ? ':d' : ''}`;
+  $$('#index button').forEach(b => b.classList.toggle('on', b.dataset.jump === key));
+  $('#hint').textContent = HINTS[sheet || (onHome ? (home.details ? 'home:d' : 'home') : cur())] || '';
+}
+function go(id, pg) {
+  stopPlay(); sheet = null; home.details = false;
+  if (id === 'home' && pg != null && cur() !== 'home') { const t = $('#track'); t.style.transition = 'none'; home.page = +pg; t.style.transform = `translateX(${-home.page * 390}px)`; t.offsetWidth; t.style.transition = ''; }
+  else if (id === 'home' && pg != null) home.page = +pg;
+  if (id === 'today') stack = ['today']; else if (cur() !== id) stack.push(id);
+  const sc = $('#' + id + ' > .scroll'); if (sc) sc.scrollTop = 0;
+  enter(id); render();
+}
+function back() { stopPlay(); if (sheet) sheet = null; else if (cur() === 'home' && home.details) home.details = false; else if (stack.length > 1) { stack.pop(); enter(cur()); } render(); }
+function openSheet(id) { sheet = id; if (id === 'sheet-ratio') { draft = [...ratio]; paintSheet(); } if (id === 'sheet-practice') paintPractice(); render(); }
+function setPage(i) { i = Math.max(0, Math.min(PAGES.length - 1, i)); if (i !== home.page) stopPlay(); home.page = i; render(); }
+function openDetails() { const sc = $('.scroll', $$('.details')[home.page]); sc.scrollTop = 0; home.details = true; render(); }
+function toast(t, up) { const el = $('#toast'); el.textContent = t; el.classList.toggle('up', !!up); el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+/* Onboarding ends on Home: the Workout page with a trial, the free Resonance page without one */
+function finish(premium) {
+  const inApp = stack.includes('home');   /* the offer was opened from a locked practice, not from onboarding */
+  S.premium = premium;
+  if (inApp) { stopPlay(); paintHome(); } else { S.plan = planned(); setWorkout(S.plan); S.pre = [0, 0, 0, 0]; paintHome(); }
+  sheet = null; home.details = false; if (!inApp || !premium) home.page = premium ? 0 : 1; stack = ['today', 'home']; render();
+  toast(premium ? `Trial started. ${WORKOUTS[S.workout].name} workout is ready` : 'Free breathing, as always');
+}
+
+/* ---------- state: tune, ratio, timer, range ---------- */
+let tune = 0, order = [0, 1, 2], ratio = [5.4, 5.6], draft = [...ratio], clockMode = 'minutes';
+function paintStack() { $$('.tune').forEach(c => { const s = order.indexOf(+c.dataset.i); c.classList.remove('s0', 's1', 's2'); c.classList.add('s' + s); }); $$('.dots button').forEach((b, k) => b.classList.toggle('on', k === order[0])); }
+function setFront(i, fly) {
+  if (i === order[0]) return;
+  const n = TUNES.length, old = $$('.tune')[order[0]];
+  order = [i, (i + 1) % n, (i + 2) % n];
+  if (fly) { old.classList.add('fly'); setTimeout(() => { old.classList.remove('fly'); paintStack(); }, 220); $$('.dots button').forEach((b, k) => b.classList.toggle('on', k === i)); }
+  else paintStack();
+}
+const fmt = r => `${r[0].toFixed(1)} : ${r[1].toFixed(1)}`;
+function paintSheet() { $('#sheetRatio').textContent = fmt(draft); $('#sheetBpm').textContent = `${Math.round(60 / (draft[0] + draft[1]) * 10) / 10} bpm`.replace('5.5 bpm', '6 bpm'); }
+function paintRatio() { $$('.ratioText').forEach(e => e.textContent = fmt(ratio)); $('#inS').textContent = `${ratio[0].toFixed(1)} s`; $('#exS').textContent = `${ratio[1].toFixed(1)} s`; $('#bpmS').textContent = `${(60 / (ratio[0] + ratio[1])).toFixed(1)} breaths / min`.replace('5.5 breaths', '6.0 breaths'); }
+function setClock(m) { clockMode = m; $$('#clockTabs button').forEach((b, i) => b.classList.toggle('on', (i === 0) === (m === 'minutes'))); $('#clockUnit').textContent = m; $('#clockUnit').style.left = m === 'minutes' ? '220.5px' : '223.5px'; $('#clockSum').textContent = m === 'minutes' ? '48 breaths' : '1:20 practice duration'; }
+const RANGES = [['This week', '12–18 October', '47 / 60', '3 / 4'], ['This month', 'October', '183 / 240', '12 / 16'], ['All time', 'Since 1 October', '183 / 480', '12 / 32']];
+function paintWeek() {
+  $('#weekW').textContent = `Workouts: ${WEEK.done}/${WEEK.of}`; $('#weekM').textContent = `Minutes: ${WEEK.min}/${WEEK.target}`;
+  $$('#weekBars i').forEach((b, i) => b.classList.toggle('off', i >= WEEK.done));
+  RANGES[0][2] = `${WEEK.min} / ${WEEK.target}`; RANGES[0][3] = `${WEEK.done} / ${WEEK.of}`;
+  if ($('.seg button').classList.contains('on')) { $('#rangeMin').textContent = RANGES[0][2]; $('#rangeSes').textContent = RANGES[0][3]; }
+}
+
+/* ---------- player ---------- */
+function stopPlay() { clearInterval(timer); timer = null; $$('.hero.playing').forEach(h => { h.classList.remove('playing'); $('.lbl', h).textContent = `${Math.round(h.dataset.secs / 60)} min`; }); }
+function play(el, secs, onEnd, onTick) {
+  stopPlay(); let s = secs; el.classList.add('playing');
+  const tick = () => { $('.lbl', el).textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; onTick && onTick(s); if (s-- <= 0) { stopPlay(); onEnd && onEnd(); } };
+  tick(); timer = setInterval(tick, $('#fast').checked ? 16 : 1000);
+}
+/* A workout counts down what is left of it, moves on practice by practice, then asks how it was */
+function playStep() {
+  const w = WORKOUTS[S.workout];
+  play($('.hero', $$('.page')[0]), total(w, S.step) * 60, () => { S.step = 0; paintHome(); openFeel(); }, left => {
+    let i = S.step; while (i < w.steps.length - 1 && left <= total(w, i + 1) * 60) i++;
+    if (i !== S.step) { S.step = i; paintHome(); }
+  });
+}
+function openFeel() { stopPlay(); feel.set(2); openSheet('sheet-feel'); feel.intro(); }
+function paintPractice() {
+  const w = WORKOUTS[S.workout], s = w.steps[sheetStep];
+  $('#pBody').innerHTML = `<p style="text-align:center;font-size:14px;line-height:20px;color:var(--w60)">Practice ${sheetStep + 1} of ${w.steps.length} · ${s.min} min</p>
+    <p class="serif" style="text-align:center;font-size:24px;line-height:30px;color:#f2f2f2;margin-top:6px">${s.full}</p>
+    <p style="text-align:center;font-size:14px;line-height:20px;color:var(--w60);margin-top:4px;min-height:20px">${s.alt}</p>
+    <div class="card" style="margin-top:16px;padding:16px 18px"><p class="b" style="font-size:18px">How to do it</p><p style="margin-top:8px;color:rgba(255,255,255,.88)">${s.how}</p>
+      <p style="margin-top:10px;font-size:13px;line-height:18px;color:var(--mint)">${s.paceText || (s.pace ? `Follows your pace · ${fmt(ratio)}` : 'Keeps its own rhythm')}</p>${s.rule ? `<p style="margin-top:4px;font-size:13px;line-height:18px;color:rgba(255,255,255,.6)">${s.rule}</p>` : ''}</div>
+    <div class="card" style="margin-top:8px;padding:16px 18px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><p class="b" style="font-size:18px">Why it’s included</p><span class="badge">${s.ev} evidence</span></div><p style="margin-top:8px;font-size:14px;line-height:20px;color:rgba(255,255,255,.72)">${s.why}</p></div>
+    <div style="display:flex;gap:8.4px;align-items:center;margin-top:14px"><i style="width:2px;height:32px;background:rgba(255,255,255,.5)"></i><p style="font-size:14px;line-height:20px">Eddie Stern, MSc<br>Yoga Teacher, Researcher, Author</p></div>`;
+  $('#pBody').scrollTop = 0;
+}
+
+/* ---------- strength range: tap a level or drag the bar; the fill springs to the level ---------- */
+function initRange(el, onChange) {
+  const st = { level: 2 }, fill = $('.fill', el), rows = $$('.lv', el);
+  const mark = lv => { rows.forEach((b, i) => { b.classList.toggle('on', i === lv); b.setAttribute('aria-checked', i === lv); }); onChange(lv); };
+  const paint = () => { fill.style.height = (328 - 60 * (st.level + 1)) + 'px'; mark(st.level); };
+  const yOf = e => (e.clientY - el.getBoundingClientRect().top) / fitScale;
+  const near = y => Math.max(0, Math.min(4, Math.round(y / 60) - 1)), row = y => Math.max(0, Math.min(4, Math.floor(y / 60)));
+  let d = null;
+  el.addEventListener('pointerdown', e => { d = { y0: yOf(e), moved: false }; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!d) return; const y = yOf(e); if (!d.moved && Math.abs(y - d.y0) < 4) return; d.moved = true; el.classList.add('dragging'); fill.style.height = Math.max(28, Math.min(268, 328 - y)) + 'px'; mark(near(y)); });
+  el.addEventListener('pointerup', e => { if (!d) return; const y = yOf(e); el.classList.remove('dragging'); st.level = d.moved ? near(y) : row(y); if (d.moved) lastDrag = Date.now(); d = null; paint(); });
+  el.addEventListener('pointercancel', () => { d = null; el.classList.remove('dragging'); paint(); });
+  el.addEventListener('click', e => { const b = e.detail === 0 && e.target.closest('.lv'); if (b) st.set(+b.dataset.lv); });
+  st.set = lv => { st.level = lv; paint(); };
+  st.intro = () => { fill.style.transition = 'none'; fill.style.height = '28px'; fill.offsetHeight; fill.style.transition = ''; clearTimeout(st.t); st.t = setTimeout(paint, 420); };
+  paint(); return st;
+}
+const comfort = initRange($('#rComfort'), lv => { $('#cRhythm').textContent = PACE[lv].t; $('#cNote').textContent = PACE[lv].n; });
+const feel = initRange($('#rFeel'), lv => { $('#feelNote').textContent = FEEL[lv]; });
+
+/* ---------- onboarding state ---------- */
+function paintGoal() {
+  $$('#ob-goal .bubble[data-w]').forEach(b => b.classList.toggle('on', +b.dataset.w === S.goal));
+  const w = WORKOUTS[S.goal];
+  $('#goalNote').innerHTML = w ? `<b style="color:var(--mint)">${w.name} workout</b> · ${total(w)} min · ${w.steps.length} practices` : 'Pick one. You can change it any time.';
+  $('#goalNext').classList.toggle('dim', S.goal == null);
+}
+function paintMore() { const v = $('#moreText').value; $('#moreCount').textContent = `${300 - v.length} characters remaining`; $('#moreAdd').classList.toggle('dim', !v.trim()); }
+const WH = { h: { n: 24, f: v => String(v).padStart(2, '0') }, m: { n: 12, f: v => String(v * 5).padStart(2, '0') } };
+const remTime = () => `${WH.h.f(REM.h)}:${WH.m.f(REM.m)}`;
+const remTarget = () => { const weekly = REM.mins * 4; return `${weekly} min, about ${Math.max(1, Math.min(5, Math.round(weekly / 15)))} workouts`; };
+function paintWheel(k0, p0) {
+  for (const k in WH) {
+    const pos = k === k0 ? p0 : REM[k], strip = $(`#wheel [data-col="${k}"] .strip`);
+    strip.style.transform = `translateY(${66 - pos * 44}px)`;
+    $$('button', strip).forEach((b, i) => { const dd = Math.abs(i - Math.round(pos)); b.className = dd === 0 ? 'on' : dd === 1 ? 'near' : ''; });
+  }
+}
+function paintRem() {
+  const part = REM.h >= 5 && REM.h <= 10 ? 0 : REM.h >= 11 && REM.h <= 15 ? 1 : REM.h >= 16 && REM.h <= 19 ? 2 : 3;
+  $$('#ob-reminder .sky').forEach((s, i) => s.classList.toggle('on', i === part));
+  $$('#remTabs button').forEach((b, i) => b.classList.toggle('on', i === part));
+  $$('#minTabs button').forEach(b => b.classList.toggle('on', +b.dataset.v === REM.mins));
+  $('#remSave').textContent = `Remind me at ${remTime()}`; $('#remTarget').textContent = `Weekly target: ${remTarget()}`;
+  paintWheel();
+}
+function paintHealth() {
+  const c = $('#vCta'); c.textContent = health === 'idle' ? 'Connect Apple Health' : health === 'wait' ? 'Connecting…' : 'Continue'; c.classList.toggle('dim', health === 'wait');
+  $('#vCheck').style.transform = health === 'done' ? 'scale(1)' : 'scale(0)';
+  $$('#ob-vitals .vrow').forEach(r => { $('.vs', r).textContent = $('.toggle', r).classList.contains('off') ? 'Not shared' : health === 'done' ? 'Shared from Apple Health' : 'Read only, from Apple Health'; });
+}
+const planned = () => S.goal != null ? S.goal : S.own ? 1 : S.plan;   /* the workout the onboarding plans for */
+function paintPlan() {
+  const w = WORKOUTS[planned()];
+  $('#planSub').textContent = S.own && S.goal == null ? `Built around your own goal. We start with the ${w.name} workout.` : `${w.name} workout, built for ${w.aim}. You can change anything later.`;
+  $('#planSeq').innerHTML = `<p class="b" style="padding:12px 18px;background:rgba(148,199,184,.16);line-height:22px">${w.name} workout · ${total(w)} min</p>${w.steps.map((s, i) => `<div><span class="n">${i + 1}</span><span class="t">${s.n}</span><span class="m">${s.min} min</span></div>`).join('')}`;
+  $('#planTarget').textContent = remTarget(); $('#planRem').textContent = `Reminder at ${remTime()}`;
+  $('#trialSub').textContent = `Your ${w.name} workout, a weekly plan and a pace that adapts to you. Free for 7 days.`;
+}
+const ENTER = { 'ob-goal': paintGoal, 'ob-more': paintMore, 'ob-reminder': paintRem, 'ob-vitals': paintHealth, 'ob-comfort': () => comfort.intro(), 'ob-plan': paintPlan, 'ob-trial': paintPlan };
+function enter(id) { if (ENTER[id]) ENTER[id](); }
+
+const ACTS = {
+  card(el) { const i = +el.dataset.i; if (i !== order[0]) return setFront(i); tune = i; go('home', S.premium ? 0 : 1); toast(`${TUNES[i].name} selected`); },
+  front(el) { setFront(+el.dataset.i); },
+  details() { openDetails(); },
+  'close-details'() { home.details = false; render(); },
+  page(el) { home.details = false; setPage(+el.dataset.page); },
+  'page-details'(el) { stopPlay(); home.page = +el.dataset.page; openDetails(); },
+  play(el) {
+    if (el.classList.contains('playing')) return stopPlay();
+    const p = home.page ? preset(home.page) : null;
+    if (!S.premium && !(p && p.free)) { go('ob-trial'); return toast(p ? `${p.name} is part of Premium` : 'Workouts are part of Premium'); }
+    if (p) play(el, +el.dataset.secs); else playStep();
+  },
+  'ob-play'(el) { if (el.classList.contains('playing')) return stopPlay(); play(el, 60, () => go('ob-comfort')); },
+  'ratio-up'() { draft = draft.map(v => Math.max(2, +(v - .1).toFixed(1))); paintSheet(); },
+  'ratio-down'() { draft = draft.map(v => Math.min(10, +(v + .1).toFixed(1))); paintSheet(); },
+  'ratio-save'() { ratio = [...draft]; paintRatio(); sheet = null; render(); toast('Pace saved'); },
+  'clock-minutes'() { setClock('minutes'); render(); }, 'clock-breaths'() { setClock('breaths'); render(); },
+  toggle(el) { el.classList.toggle('off'); },
+  range(el) { const r = RANGES[+el.dataset.i]; $$('.seg button').forEach(b => b.classList.toggle('on', b === el)); $('#rangeTitle').textContent = r[0]; $('#rangeDates').textContent = r[1]; $('#rangeMin').textContent = r[2]; $('#rangeSes').textContent = r[3]; },
+  /* workouts and ratios */
+  workout(el) { setWorkout(+el.dataset.w); if (cur() === 'home') { home.page = 0; home.details = false; render(); } else go('home', 0); },
+  preset(el) { stopPlay(); S.pre[+el.dataset.page] = +el.dataset.i; home.details = false; paintHome(); render(); },
+  'open-preset'(el) { S.pre[+el.dataset.page] = 0; paintHome(); go('home', el.dataset.page); },   /* Today names the first ratio of each page, so it opens that one */
+  step(el) { sheetStep = +el.dataset.i; openSheet('sheet-practice'); },
+  'step-start'() {
+    if (!S.premium) { go('ob-trial'); return toast('Workouts are part of Premium'); }
+    S.step = sheetStep; sheet = null; home.details = false; paintHome(); render(); playStep();
+  },
+  done() { openFeel(); },
+  'feel-save'() { const w = WORKOUTS[S.workout]; WEEK.done = Math.min(WEEK.of, WEEK.done + 1); WEEK.min += total(w); paintWeek(); S.step = 0; paintHome(); go('today'); toast(`${w.name} workout logged`); },
+  'feel-skip'() { S.step = 0; paintHome(); go('today'); },
+  /* onboarding */
+  goal(el) { S.goal = +el.dataset.w; S.own = false; paintGoal(); },
+  'goal-own'() { S.goal = null; S.own = true; paintGoal(); go('ob-more'); },   /* a goal in the user's own words: the plan starts on Calming */
+  'goal-next'() { if (S.goal == null) return toast('Pick a goal first', 1); go('ob-more'); },
+  'more-fill'(el) { $('#moreText').value = el.textContent; paintMore(); },
+  'more-add'() { if (!$('#moreText').value.trim()) return toast('Write a line, or skip', 1); go('ob-reminder'); },
+  'rem-preset'(el) { REM.h = +el.dataset.h; REM.m = 6; paintRem(); },
+  'rem-mins'(el) { REM.mins = +el.dataset.v; paintRem(); },
+  /* opened from "Change" on the plan, the reminder returns to the plan; in the flow it moves on to vitals */
+  'rem-save'() { if (stack[stack.length - 2] === 'ob-plan') { back(); toast(`Reminder set for ${remTime()}`, 1); } else go('ob-vitals'); },
+  'rem-skip'() { if (stack[stack.length - 2] === 'ob-plan') back(); else go('ob-vitals'); },
+  vtoggle(el) { el.classList.toggle('off'); paintHealth(); },
+  health() { if (health === 'idle') { health = 'wait'; paintHealth(); setTimeout(() => { health = 'done'; paintHealth(); }, 900); } else if (health === 'done') go('ob-practice'); },
+  'comfort-next'() { ratio = [...PACE[comfort.level].r]; paintRatio(); go('ob-plan'); },
+  'finish-trial'() { finish(true); },
+  'finish-free'() { finish(false); },
+};
+
+$('#phone').addEventListener('click', e => {
+  if (Date.now() - lastDrag < 300) return;
+  const el = e.target.closest('[data-act],[data-go],[data-sheet],[data-back],[data-close],[data-toast]'); if (!el) return;
+  const d = el.dataset;
+  if (d.act) return ACTS[d.act](el);
+  if (d.toast) toast(d.toast);
+  if (d.tune != null) { tune = +d.tune; setFront(tune); }
+  if (d.go) go(d.go, d.page); else if (d.sheet) openSheet(d.sheet); else if ('back' in d) back(); else if ('close' in d) { sheet = null; render(); }
+});
+$('#moreText').addEventListener('input', paintMore);
+
+/* ---------- gestures ---------- */
+/* Home: drag sideways to change page; drag up to scroll to details and down to come back (the canvas follows the finger) */
+let drag = null; const track = $('#track'), stage = $('#stage'), TRAVEL = 560;
+const endDrag = () => { track.style.transition = ''; stage.classList.remove('dragging'); stage.style.removeProperty('--p'); };
+stage.addEventListener('pointerdown', e => { if (sheet) return; drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, h: null, open: home.details, top: !home.details || $('.scroll', $$('.details')[home.page]).scrollTop <= 0 }; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.dx = (e.clientX - drag.x) / fitScale; drag.dy = (e.clientY - drag.y) / fitScale;
+  if (drag.h === null && Math.hypot(drag.dx, drag.dy) > 8) drag.h = Math.abs(drag.dx) > Math.abs(drag.dy);
+  if (drag.h === null) return;
+  if (drag.h) {
+    if (drag.open) return;
+    const edge = (home.page === 0 && drag.dx > 0) || (home.page === PAGES.length - 1 && drag.dx < 0);
+    track.style.transition = 'none'; track.style.transform = `translateX(${-home.page * 390 + drag.dx * (edge ? .3 : 1)}px)`;
+    return;
+  }
+  if (drag.open && !(drag.top && drag.dy > 0)) return;
+  const p = Math.max(0, Math.min(1, drag.open ? 1 - drag.dy / TRAVEL : -drag.dy / TRAVEL));
+  stage.classList.add('dragging'); stage.style.setProperty('--p', p);
+});
+addEventListener('pointerup', () => {
+  if (!drag) return; const d = drag; drag = null; endDrag();
+  if (d.h === null) return;
+  lastDrag = Date.now();
+  if (d.h) { if (!d.open) { if (Math.abs(d.dx) > 60) setPage(home.page + (d.dx < 0 ? 1 : -1)); else render(); } }
+  else if (!d.open) { if (d.dy < -80) openDetails(); }
+  else if (d.top && d.dy > 80) { home.details = false; render(); }
+});
+addEventListener('pointercancel', () => { if (drag) { drag = null; endDrag(); render(); } });
+
+/* Today: swipe the tune stack to bring the next musician forward */
+let sx = null; const st = $('#stack');
+st.addEventListener('pointerdown', e => sx = e.clientX);
+st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40 * fitScale) { lastDrag = Date.now(); const n = TUNES.length, dir = e.clientX < sx ? 1 : n - 1; setFront((order[0] + dir) % n, true); } sx = null; });
+
+/* Reminder: the time wheel. Drag a column, scroll it, or tap a row */
+for (const k in WH) $(`#wheel [data-col="${k}"] .strip`).innerHTML = [...Array(WH[k].n)].map((_, i) => `<button data-v="${i}" tabindex="-1">${WH[k].f(i)}</button>`).join('');
+$$('#wheel .col').forEach(col => {
+  const k = col.dataset.col, clamp = v => Math.max(0, Math.min(WH[k].n - 1, v)); let d = null;
+  col.addEventListener('pointerdown', e => { d = { y: e.clientY, p: REM[k], moved: false }; col.setPointerCapture(e.pointerId); });
+  col.addEventListener('pointermove', e => { if (!d) return; const dy = (e.clientY - d.y) / fitScale; if (!d.moved && Math.abs(dy) < 4) return; d.moved = true; col.classList.add('dragging'); d.pos = clamp(d.p - dy / 44); paintWheel(k, d.pos); });
+  col.addEventListener('pointerup', e => {
+    if (!d) return; col.classList.remove('dragging');
+    if (d.moved) { REM[k] = Math.round(d.pos); lastDrag = Date.now(); }
+    else { const hit = document.elementFromPoint(e.clientX, e.clientY), b = hit && hit.closest('#wheel .strip button'); if (b && col.contains(b)) REM[k] = +b.dataset.v; }
+    d = null; paintRem();
+  });
+  col.addEventListener('pointercancel', () => { d = null; col.classList.remove('dragging'); paintRem(); });
+  col.addEventListener('wheel', e => { e.preventDefault(); const now = Date.now(); if (now - (col.w || 0) < 70) return; col.w = now; REM[k] = clamp(REM[k] + (e.deltaY > 0 ? 1 : -1)); paintRem(); }, { passive: false });
+});
+
+/* sidebar */
+let num = 0;
+$('#index').innerHTML = FRAMES.map(([id, n]) => id ? `<li><button data-jump="${id}"><span>${++num}</span>${n}</button></li>` : `<li class="h">${n}</li>`).join('');
+function jump(key) {
+  const [id, a, d] = key.split(':'); stopPlay(); sheet = null; home.details = false;
+  if (id.startsWith('ob-')) { stack = OB.slice(0, OB.indexOf(id) + 1); enter(id); return render(); }
+  if (id === 'today') { stack = ['today']; return render(); }
+  if (id !== 'workout' && id !== 'home' && !id.startsWith('sheet')) { stack = ['today', id]; return render(); }
+  stack = ['today', 'home'];
+  if (id === 'workout') { S.premium = true; home.page = 0; if (a === 'd') return openDetails(); setWorkout(+a); return render(); }
+  if (id === 'home') { home.page = +a; if (d) return openDetails(); return render(); }
+  if (id === 'sheet-clock') setClock(a);
+  if (id === 'sheet-practice') { S.premium = true; home.page = 0; home.details = true; sheetStep = S.step; }
+  if (id === 'sheet-feel') { S.premium = true; home.page = 0; return openFeel(); }
+  openSheet(id);
+}
+$('#index').addEventListener('click', e => { const b = e.target.closest('button'); if (b) jump(b.dataset.jump); });
+$('#navBack').onclick = back; $('#navHome').onclick = () => go('today');
+$('#navRestart').onclick = () => {
+  Object.assign(S, { goal: null, own: false, plan: 3, premium: true, pre: [0, 0, 0, 0] }); Object.assign(REM, { h: 21, m: 6, mins: 15 }); Object.assign(WEEK, { done: 3, min: 47 });
+  health = 'idle'; ratio = [5.4, 5.6]; $('#moreText').value = ''; $$('#ob-vitals .toggle').forEach(t => t.classList.remove('off')); comfort.set(2);
+  setWorkout(3); paintRatio(); paintWeek(); paintGoal(); paintMore(); paintRem(); paintHealth(); paintPlan(); jump('ob-welcome');
+};
+$('#hot').onchange = e => document.body.classList.toggle('hot', e.target.checked);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return back();
+  if (cur() !== 'home' || sheet) return;
+  if (e.key === 'ArrowUp' && !home.details) openDetails();
+  if (e.key === 'ArrowDown' && home.details) back();
+  if (!home.details && e.key === 'ArrowRight') setPage(home.page + 1);
+  if (!home.details && e.key === 'ArrowLeft') setPage(home.page - 1);
+});
+
+function fit() { const m = $('main'), s = Math.min(1, (m.clientHeight - 24) / 844, (m.clientWidth - 24) / 390); fitScale = s; $('#fit').style.transform = `scale(${s})`; $('#fit').style.margin = `${-(844 * (1 - s)) / 2}px ${-(390 * (1 - s)) / 2}px`; }
+addEventListener('resize', fit); fit();
+setWorkout(S.workout); paintWeek(); paintGoal(); paintMore(); paintRem(); paintHealth(); paintPlan();
+/* A frame can be opened by address, for example index.html#workout:1 or index.html#today */
+const start = decodeURIComponent(location.hash.slice(1));
+if (FRAMES.some(f => f[0] && f[0] === start)) jump(start); else render();
+</script>
+</body>
+</html>

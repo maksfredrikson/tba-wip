@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluid Gradient Study</title>
+<meta name="kit-size" content="1080x1350">
+<link rel="stylesheet" href="../../kit/kit.css">
+<link rel="stylesheet" href="fluid.css">
+<!-- tba-frame -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 17px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block, #tba-foot.block { border-radius: 12px; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
+#tba-bar span { font: 700 13px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<!-- EXPLORATION, 7 Dec 2026. Not part of the look yet: the guide says no gradient in the loud look, and this file tests changing that.
+     A kit working file like any other (overview, ?slide=N, ?sheet=1), plus a gradient layer drawn by fluid.js.
+     Slides and words come from batches/2026-12_wrapped/work (copy from COPY.md, untouched). ?t=4.2 freezes time for stills. -->
+<body>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../../../templates/">&larr; Templates</a><span><b>05</b> · Templates</span></div></div>
+<!-- /tba-frame -->
+
+
+<header id="fx-head">
+  <div class="fx-row"><span class="fx-lb">The Breathing App / Exploration / 7 Dec 2026</span><span class="fx-lb">Not part of the look yet</span></div>
+  <h1>Fluid gradient behind the type</h1>
+  <p>Six ways to put a moving gradient behind the label-sleeve layouts, from least to most gradient, then two story frames. The slides are real ones from the 2026 recap, with the words untouched.</p>
+  <p>In six of the eight the gradient keeps off the circle: it sits beside it, runs around it, or shows only inside the numerals. In the two Ground pieces the circle sits on top of it. Nowhere is anything drawn over the circle. The circle breathes at the ratio, and the gradient follows the same breath.</p>
+  <p class="fx-small">The guide says no gradient in the loud look. This page tests what changing that would look like. Nothing here is approved.</p>
+  <div class="fx-controls">
+    <div class="fx-group" role="group" aria-label="Colour"><span class="fx-lb">Colour</span>
+      <button type="button" data-set="colour=design">As designed</button><button type="button" data-set="colour=ink">Ink</button><button type="button" data-set="colour=sky">Sky</button><button type="button" data-set="colour=ember">Ember</button></div>
+    <div class="fx-group" role="group" aria-label="Finish"><span class="fx-lb">Finish</span>
+      <button type="button" data-set="finish=design">As designed</button><button type="button" data-set="finish=smooth">Smooth</button><button type="button" data-set="finish=grain">Grain</button><button type="button" data-set="finish=steps">Steps</button><button type="button" data-set="finish=dots">Dots</button></div>
+    <div class="fx-group" role="group" aria-label="Ratio"><span class="fx-lb">Ratio</span>
+      <button type="button" data-set="ratio=design">As designed</button><button type="button" data-set="ratio=5:5">5:5</button><button type="button" data-set="ratio=4:6">4:6</button></div>
+    <div class="fx-group" role="group" aria-label="Circle"><span class="fx-lb">Circle</span>
+      <button type="button" data-set="ball=breathe">Breathing</button><button type="button" data-set="ball=still">Still</button></div>
+    <div class="fx-group" role="group" aria-label="Motion"><span class="fx-lb">Motion</span>
+      <button type="button" data-set="play=on">Play</button><button type="button" data-set="play=off">Pause</button></div>
+  </div>
+  <p class="fx-small fx-hint">The switches are for trying things, and some combinations fail. Dots under small type break the words, for one.</p>
+</header>
+
+<!-- 1. RULE: the rule thickens into a bar of gradient; its length follows the breath -->
+<section class="slide sleeve" data-name="rule" data-k="0.42" data-breathe>
+  <div class="top"><span class="label">BREATHS 06</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Slow breaths<br><b>taken with us</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">35M+</span></p>
+    <p class="note">Every one a little slower than the one before.<br>Slowing down in 2026 is pure rebellion.</p>
+  </div>
+  <div class="fx-bar"><canvas class="fx" data-fx="rule"></canvas></div>
+  <div class="rule"></div>
+  <p class="label tag">ROUGHLY</p>
+</section>
+<aside class="fx-note">
+  <h2>Rule</h2>
+  <p>The rule thickens into a bar of the app's sky. It fills with the inhale and empties with the exhale, so the piece keeps the pace the way the app does.</p>
+  <span class="fx-lb">Smallest dose / a second colour family next to the ink</span>
+</aside>
+
+<!-- 2. BAND: a full-bleed strip in the free middle -->
+<section class="slide sleeve" data-name="band" data-k="0.55" data-breathe>
+  <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Practices<br><b>you completed</b></h2></div>
+  <div class="mid fx-mid"><canvas class="fx band" data-fx="band"></canvas></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">837,509</span></p>
+    <p class="note">One finished practice every 35 seconds,<br>all year long. You kept showing up.<br>That means the world to us.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">JAN – DEC</p>
+</section>
+<aside class="fx-note">
+  <h2>Band</h2>
+  <p>A full-bleed strip in the free middle, where a photograph would go. Hard edges. The horizon inside it rises and falls with the breath.</p>
+  <span class="fx-lb">Reads as a window into the app / second colour family</span>
+</aside>
+
+<!-- 3. TYPE: the gradient shows only through the numerals -->
+<section class="slide sleeve" data-name="type" data-k="0.14" data-breathe>
+  <canvas class="fx full" data-fx="type"></canvas>
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SWIPE →</p>
+</section>
+<aside class="fx-note">
+  <h2>Type</h2>
+  <p>The gradient shows only through the numerals. Paper, labels and circle stay flat. The deep blue rises inside the letters with the inhale.</p>
+  <span class="fx-lb">One ink / nothing behind the type to fight with</span>
+</aside>
+
+<!-- 4. TIDE: a level of tint that stands on the rule and rises with the inhale -->
+<section class="slide sleeve" data-name="tide" data-k="0.45" data-breathe>
+  <canvas class="fx floor" data-fx="tide"></canvas>
+  <div class="top"><span class="label">MINUTES 05</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Minutes <b>you spent breathing</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">6.6M</span></p>
+    <p class="note">111,000 hours. Or 12.7 years of calm.<br>The longest album ever recorded,<br>and nobody smashed a guitar.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">TOGETHER</p>
+</section>
+<aside class="fx-note">
+  <h2>Tide</h2>
+  <p>A level of blue tint stands on the rule and rises with the inhale until the number is under. Shown in flat steps, so there is no smooth gradient anywhere.</p>
+  <span class="fx-lb">One ink / stops at the rule so the tag stays readable</span>
+</aside>
+
+<!-- 5. STREAM: pale ribbons over the whole frame that pass around the circle -->
+<section class="slide sleeve" data-name="stream" data-k="0.7" data-breathe>
+  <canvas class="fx full" data-fx="stream"></canvas>
+  <div class="top"><span class="label">TOP RATIOS 07</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Your <b>rhythm</b> this year</h2></div>
+  <div class="mid ratios">
+    <div><p class="label">MOST BREATHED</p><p class="mark">4 : 6</p></div>
+    <div class="pair">
+      <div><p class="label">RUNNER-UP</p><p class="mark">5 : 7</p></div>
+      <div><p class="label">NEWCOMER OF THE YEAR</p><p class="mark">5.5 : 5.5</p></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <p class="note">4 in, 6 out won by a mile: 2 of every 5 practices. Punk needs three chords. You needed two numbers.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">RANKED BY YOU</p>
+</section>
+<aside class="fx-note">
+  <h2>Stream</h2>
+  <p>Pale ribbons run across the whole frame and pass around the circle, which keeps a ring of paper. The circle breathes at 4:6, the ratio on the slide, and the tint deepens with each inhale.</p>
+  <span class="fx-lb">One ink / tint kept under a third so small labels stay readable</span>
+</aside>
+
+<!-- 6. GROUND: the sleeve turned inside out -->
+<section class="slide sleeve night" data-name="ground" data-k="0.6" data-breathe>
+  <canvas class="fx full" data-fx="ground"></canvas>
+  <div class="top"><span class="label">TOP FAN 10</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Practices by<br><b>one of you</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">386</span></p>
+    <p class="note">386 practices on one counter.<br>Front row at every show.<br>You know who you are, and we love you for it.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">FRONT ROW</p>
+</section>
+<aside class="fx-note">
+  <h2>Ground</h2>
+  <p>The sleeve turned inside out: the app's sky as the ground, white type, the app's white ball. The warm band stays in the free middle and lifts with the inhale. Here the circle sits on the gradient, flat, with nothing drawn over it.</p>
+  <span class="fx-lb">The whole frame / closest to the app, furthest from the approved look</span>
+</aside>
+
+<!-- 7. STORY, 9:16: the tide as a one-ink halftone -->
+<section class="slide sleeve story" style="--h:1920px" data-name="story-tide-dots" data-k="0.45" data-breathe>
+  <canvas class="fx floor" data-fx="tide" data-finish="dots" data-floor="baseline"></canvas>
+  <div class="top"><span class="label">MINUTES 05</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><h2 class="title">Minutes <b>you spent breathing</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="420">6.6M</span></p>
+    <p class="note">111,000 hours. Or 12.7 years of calm.<br>The longest album ever recorded,<br>and nobody smashed a guitar.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">TOGETHER</p>
+</section>
+<aside class="fx-note">
+  <h2>Story: tide in dots</h2>
+  <p>The tide as a one-ink halftone. It stands on the baseline of the number, so the note below stays on clean paper. This is the halftone idea from the 26 Nov call, in motion.</p>
+  <span class="fx-lb">9:16 / one ink</span>
+</aside>
+
+<!-- 8. STORY, 9:16: the ground in the one ink -->
+<section class="slide sleeve story night" style="--h:1920px" data-name="story-ground-ink" data-k="0.3" data-breathe>
+  <canvas class="fx full" data-fx="ground" data-colour="ink"></canvas>
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball"></div><p class="title plain">Our year in breaths</p></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="520">2026</span><span data-fit="520">Wrapped</span></p>
+    <p class="note">Made with your love. And your lungs.</p>
+  </div>
+  <div class="rule"></div>
+</section>
+<aside class="fx-note">
+  <h2>Story: ground in ink</h2>
+  <p>The ground in the one ink in place of the sky: deep blue with a lighter band in the free middle, white ball and type. The circle sits on the gradient here too.</p>
+  <span class="fx-lb">9:16 / one ink, inverted</span>
+</aside>
+
+<footer id="fx-foot">
+  <span class="fx-lb">What the stills show</span>
+  <ul>
+    <li><b>Flat steps in the one ink</b> sit closest to the approved look. Try Colour: Ink with Finish: Steps, and look at Band and Tide.</li>
+    <li><b>Sky colours</b> bring the app into the feed. They also put a second colour family next to the ink.</li>
+    <li><b>Dots</b> hold where no small type sits on them: in the band, in the rule, inside the numerals, behind large figures. Under labels and notes they break the words.</li>
+    <li><b>Smooth and grain</b> read most like a screen and least like print.</li>
+  </ul>
+  <p class="fx-small">Checked as stills at 1080 px wide, at three moments of the breath. Not yet seen on a phone, and not yet exported as video.</p>
+</footer>
+
+<script src="../../kit/kit.js"></script>
+<script src="fluid.js"></script>
+</body>
+</html>

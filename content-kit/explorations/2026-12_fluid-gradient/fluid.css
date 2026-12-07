@@ -1,0 +1,74 @@
+/* The Breathing App: fluid gradient exploration. Styles for the gradient layer and for this page.
+   EXPLORATION (7 Dec 2026). Not part of kit.css or the guide yet. Link it after kit.css. */
+
+:root { color-scheme: light; }
+
+/* ---------- the gradient layer inside a kit slide ---------- */
+.fx { position: absolute; display: block; pointer-events: none; }
+.fx.full { left: 0; top: 0; width: 100%; height: 100%; z-index: -1; }            /* behind everything, edge to edge */
+.fx.floor { left: 0; top: 0; width: 100%; z-index: -1; }                         /* from the top edge down to the rule; fluid.js sets the height */
+.sleeve .mid.fx-mid { position: relative; padding: 0; }
+.fx.band { left: calc(-1 * var(--m)); width: calc(100% + 2 * var(--m)); top: 44px; height: calc(100% - 88px); }   /* a full-bleed strip in the free middle */
+.fx-bar { position: relative; height: 56px; margin-top: 36px; flex: none; }      /* the rule, thickened */
+.fx-bar .fx { left: 0; top: 0; width: 100%; height: 100%; }
+.sleeve > .fx-bar + .rule { margin-top: 0; }
+
+/* the circle breathes: fluid.js sets --b from 0 (end of the exhale) to 1 (full) */
+.slide[data-breathe] > .head .ball { transform: scale(calc(0.86 + 0.14 * var(--b, 1))); }
+
+/* type as the window: a paper layer over the gradient, with a copy of the numerals cut out of it.
+   fluid.js makes the layer and places the copy exactly on the real numerals. */
+.slide > .fx-knock { position: absolute; inset: 0; z-index: -1; background: var(--paper); mix-blend-mode: lighten; pointer-events: none; }
+.slide > .fx-knock > .hero { position: absolute; margin: 0; color: #000; }
+.slide.fx-knocked > .bottom .hero { color: transparent; }
+
+/* the sleeve turned inside out: gradient as the ground, white type, the app's white ball */
+.slide.night { background: #1A3253; color: #fff; }
+.slide.night .title, .slide.night .second, .slide.night .grey { color: rgba(255, 255, 255, 0.68); }
+.slide.night .title b, .slide.night .title.plain { color: #fff; }
+.slide.night .tag { color: #fff; }
+.slide.night > .head .ball { background: #fff; }
+
+/* a 9:16 frame inside a 4:5 working file: <section class="slide sleeve story" style="--h:1920px"> */
+html.single:has(.slide.story.is-current), html.single:has(.slide.story.is-current) body { height: 1920px; }
+
+/* ---------- this page (overview only) ---------- */
+html.overview body { gap: 40px 28px; padding: 32px; }
+html.overview .slide { zoom: 0.5; }
+#fx-head { order: -2; flex-basis: 100%; max-width: 1180px; color: #14161A; font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+#kit-report { order: -1; }
+html.single #fx-head, html.sheet #fx-head, html.single .fx-note, html.sheet .fx-note, html.single #fx-foot, html.sheet #fx-foot { display: none; }
+.fx-lb { font: 400 12px/1.5 "IBM Plex Mono", "SF Mono", Menlo, monospace; letter-spacing: 0.04em; text-transform: uppercase; }
+#fx-head .fx-row { display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; border-bottom: 4px solid #14161A; padding-bottom: 10px; }
+#fx-head h1 { font: 600 clamp(38px, 6.4vw, 76px)/1 "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.02em; margin: 26px 0 16px -2px; text-wrap: balance; }
+#fx-head p { font-size: 18px; line-height: 1.45; max-width: 64ch; margin: 0 0 10px; }
+#fx-head p.fx-small, #fx-foot p.fx-small { font-size: 15px; line-height: 1.45; color: #45474D; }
+#fx-head p.fx-hint { margin-top: 14px; }
+#fx-foot { order: 99; flex-basis: 100%; max-width: 1180px; color: #14161A; font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; border-top: 4px solid #14161A; padding-top: 10px; margin-top: 12px; }
+#fx-foot ul { list-style: none; margin: 18px 0 14px; padding: 0; max-width: 72ch; }
+#fx-foot li { font-size: 18px; line-height: 1.45; padding: 10px 0; border-top: 1px solid rgba(20, 22, 26, 0.25); }
+#fx-foot li:first-child { border-top: 0; padding-top: 0; }
+#fx-foot b { font-weight: 600; }
+#fx-foot p { margin: 0; max-width: 72ch; }
+.fx-controls { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 22px; }
+.fx-group { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; }
+.fx-group > .fx-lb { margin-right: 10px; color: #45474D; }
+.fx-group button { font: 400 12px/1 "IBM Plex Mono", "SF Mono", Menlo, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #14161A; background: transparent; border: 1px solid #14161A; border-radius: 0; padding: 0 11px; min-height: 34px; margin-left: -1px; cursor: pointer; }
+.fx-group button:first-of-type { margin-left: 0; }
+.fx-group button:hover { background: rgba(20, 22, 26, 0.08); }
+.fx-group button[aria-pressed="true"] { background: #14161A; color: #FBFAF7; }
+.fx-group button:focus-visible { outline: 3px solid #1D4FD8; outline-offset: 2px; position: relative; z-index: 1; }
+
+.kit-fig { display: flex; flex-direction: column; width: min-content; }
+.kit-fig figcaption { font: 400 12px/1.5 "IBM Plex Mono", "SF Mono", Menlo, monospace; letter-spacing: 0.04em; text-transform: uppercase; color: #45474D; margin-top: 10px; }
+.fx-note { font: 400 15px/1.45 "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; color: #14161A; margin: 4px 0 0; }
+.fx-note h2 { font: 600 22px/1.2 "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; margin: 0 0 4px; }
+.fx-note p { margin: 0 0 6px; }
+.fx-note .fx-lb { display: block; color: #45474D; }
+
+@media (max-width: 640px) {
+  html.overview body { padding: 16px; gap: 28px 16px; }
+  html.overview .slide { zoom: 0.31; }
+  #fx-head p, #fx-foot li { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide[data-breathe] > .head .ball { transition: none; } }

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<title>Template: App Store screenshots, calm look, 1242 x 2688</title>
+<meta name="kit-size" content="1242x2688">
+<link rel="stylesheet" href="../kit.css">
+<style>
+  /* A skeleton of the v8 store set for drafting words and order. One sky runs across all screens (set --n to the
+     number of screens and --i to each screen's position, from 0). Final store sets are finished in Figma. */
+  .pano { --n: 3; background: #000; padding: 150px 110px; }
+  .pano::before { content: ""; position: absolute; top: 0; bottom: 0; z-index: -2; width: calc(var(--n) * 100%); left: calc(var(--i) * -100%);
+    background: linear-gradient(90deg, #1A3253 0%, #2A5576 19%, #42697F 29%, #B7987B 34.5%, #E9904B 40%, #E1641F 50%, #6F130D 62%, #1A0504 72%, #000 82%); }
+  .pano .orbits { position: absolute; z-index: -1; left: calc((0.88 - var(--i)) * 100%); top: 78%; width: 0; height: 0; }
+  .pano .orbits i { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.34); width: calc(var(--r) * 2); height: calc(var(--r) * 2); left: calc(var(--r) * -1); top: calc(var(--r) * -1); }
+  .pano .sun { position: absolute; z-index: -1; left: -1040px; top: 1300px; width: 1780px; height: 1780px; border-radius: 50%; background: radial-gradient(circle at 62% 30%, #EDEEF0, #B4B8BF 72%); }
+  .pano .dot { position: absolute; z-index: 1; width: 200px; height: 200px; border-radius: 50%; background: #fff; }
+  .pano .headline { font-size: 232px; }
+  .pano .body { font-size: 92px; margin-top: 110px; }
+  .pano .body b { font-weight: 700; display: block; margin-top: 90px; }
+  .pano .center { text-align: center; align-items: center; display: flex; flex-direction: column; }
+  .pano .pill.lemon { background: var(--lemon); color: #4A1A10; font-size: 76px; padding: .34em .9em; }
+  .pano .stars { color: var(--lemon); font-size: 84px; letter-spacing: .18em; margin-top: 110px; }
+  .pano .quote { font-style: italic; font-size: 62px; line-height: 1.4; margin-top: 50px; opacity: .92; }
+  .pano .list { display: flex; flex-direction: column; align-items: center; gap: 104px; margin-top: 170px; }
+  .pano .list .pill { font-size: 140px; font-weight: 400; padding: .52em 1.2em; background: rgba(34,34,34,.92); }
+</style>
+<!-- tba-frame -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 17px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block, #tba-foot.block { border-radius: 12px; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
+#tba-bar span { font: 700 13px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<!-- Words below are from the v8 set (17 Aug 2026), the current store reference. Press logos, memoji and
+     phone frames are not in the kit: they are placed in Figma. -->
+<body>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../../../templates/">&larr; Templates</a><span><b>05</b> · Templates</span></div></div>
+<!-- /tba-frame -->
+
+
+<section class="slide calm pano" style="--i:0" data-name="headline">
+  <div class="orbits"><i style="--r:1180px"></i><i style="--r:1620px"></i><i style="--r:2100px"></i><i style="--r:2700px"></i></div>
+  <div class="dot" style="right:150px;top:1990px"></div>
+  <h1 class="headline">When <b>anxiety</b> speeds you up</h1>
+  <p class="body">It’s slow breathing that brings you back down in about 90 seconds.<b>Follow the ball.<br>That’s it.</b></p>
+</section>
+
+<section class="slide calm pano" style="--i:1" data-name="proof">
+  <div class="orbits"><i style="--r:1180px"></i><i style="--r:1620px"></i><i style="--r:2100px"></i><i style="--r:2700px"></i></div>
+  <div class="sun"></div>
+  <div class="center" style="margin:130px -50px 0">
+    <span class="pill lemon">Since 2017</span>
+    <h1 class="headline" style="font-size:146px;margin-top:70px">The original app for slooow breathing</h1>
+    <p class="stars">★★★★★</p>
+    <p class="quote">“I use this app 3 times a day<br>to calm the hell down.”</p>
+  </div>
+</section>
+
+<section class="slide calm pano" style="--i:2" data-name="list">
+  <div class="orbits"><i style="--r:1180px"></i><i style="--r:1620px"></i><i style="--r:2100px"></i><i style="--r:2700px"></i></div>
+  <div class="center">
+    <p class="body" style="margin-top:0;font-size:94px;line-height:1.25">Neuro-science backed<br>breathing ratios</p>
+    <div class="list">
+      <span class="pill">Resonance</span><span class="pill">Focusing</span><span class="pill">Energizing</span><span class="pill">Calming</span><span class="pill">Grounding</span>
+    </div>
+  </div>
+</section>
+
+<script src="../kit.js"></script>
+</body>
+</html>

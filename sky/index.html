@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sky gradient · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@300&display=swap">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../">&larr; All pieces</a>
+  <p class="label"><span class="n">03</span> · Sky gradient</p>
+</div>
+
+<header class="pagehead">
+  <h1>A clear sky through 24 <b>hours</b></h1>
+  <p class="lede">One model of the cloudless sky for a whole day and night. Give it a time and a place, or just the sun's height, and it gives the gradient. The same model draws the live demo, the stills and video for marketing, and a form the app can use.</p>
+  <div class="actions">
+    <a class="btn" href="demo.html">Open the live demo</a>
+    <a class="pill" href="tba-sky.js">The library, one file</a>
+    <a class="pill" href="https://github.com/maksfredrikson/tba-sky-gradient">Code on GitHub</a>
+  </div>
+</header>
+
+<main>
+
+<section id="demo">
+  <h2>Live demo</h2>
+  <iframe class="frame" src="demo.html" title="Sky gradient live demo" loading="lazy"></iframe>
+  <p class="small soft" style="margin-top:10px">The demo runs here in the page. <a href="demo.html">Open it on its own</a> for the full window, which is better on a phone.</p>
+</section>
+
+<section id="moments">
+  <h2>Thirteen moments of one day</h2>
+  <p>Stills from the model at 1080 × 1920, shown smaller here. The day is the default one: 40° north on the March equinox, with sunrise at 06:00 and sunset at 18:00.</p>
+  <ul class="stills">
+    <li><img src="media/01_night_0000.jpg" width="540" height="960" alt="" loading="lazy"><span><b>00:00</b>Night</span></li>
+    <li><img src="media/02_dawn-blue-hour_0524.jpg" width="540" height="960" alt="" loading="lazy"><span><b>05:24</b>Dawn, blue hour</span></li>
+    <li><img src="media/03_dawn-civil_0545.jpg" width="540" height="960" alt="" loading="lazy"><span><b>05:45</b>Dawn</span></li>
+    <li><img src="media/04_sunrise_0603.jpg" width="540" height="960" alt="" loading="lazy"><span><b>06:03</b>Sunrise</span></li>
+    <li><img src="media/05_morning-golden_0626.jpg" width="540" height="960" alt="" loading="lazy"><span><b>06:26</b>Golden morning</span></li>
+    <li><img src="media/06_morning_0746.jpg" width="540" height="960" alt="" loading="lazy"><span><b>07:46</b>Morning</span></li>
+    <li><img src="media/07_noon_1200.jpg" width="540" height="960" alt="" loading="lazy"><span><b>12:00</b>Noon</span></li>
+    <li><img src="media/08_afternoon_1614.jpg" width="540" height="960" alt="" loading="lazy"><span><b>16:14</b>Afternoon</span></li>
+    <li><img src="media/09_evening-golden_1734.jpg" width="540" height="960" alt="" loading="lazy"><span><b>17:34</b>Golden evening</span></li>
+    <li><img src="media/10_sunset_1757.jpg" width="540" height="960" alt="" loading="lazy"><span><b>17:57</b>Sunset</span></li>
+    <li><img src="media/11_dusk-civil_1815.jpg" width="540" height="960" alt="" loading="lazy"><span><b>18:15</b>Dusk</span></li>
+    <li><img src="media/12_dusk-blue-hour_1836.jpg" width="540" height="960" alt="" loading="lazy"><span><b>18:36</b>Dusk, blue hour</span></li>
+    <li><img src="media/13_dusk-nautical_1857.jpg" width="540" height="960" alt="" loading="lazy"><span><b>18:57</b>Late dusk</span></li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>Two sample videos</h2>
+  <div class="videos">
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="media/poster_day-loop.jpg" width="1080" height="1920">
+        <source src="media/day-loop_story_24s.mp4" type="video/mp4">
+      </video>
+      <figcaption>A whole day as a loop without a seam. Story size, 24 seconds, 24 MB.</figcaption>
+    </figure>
+    <figure>
+      <video controls muted loop playsinline preload="none" poster="media/poster_dusk.jpg" width="1080" height="1350">
+        <source src="media/dusk_post_10s.mp4" type="video/mp4">
+      </video>
+      <figcaption>Dusk. Post size, 10 seconds, 9 MB.</figcaption>
+    </figure>
+  </div>
+  <p class="small soft">Neither video has been uploaded to a social platform yet. Platforms encode video again, which can add bands to a dark sky.</p>
+</section>
+
+<section id="snippet">
+  <h2>The snippet</h2>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">On a web page</h3>
+      <p>One file, <a href="tba-sky.js"><code>tba-sky.js</code></a> (200 KB), and two lines. The band under the title of the <a href="../">front page</a> is drawn this way.</p>
+<pre><code>&lt;script src="tba-sky.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  var view = TBASkyGL.create(canvas);
+  var scene = { hour: 18.3, look: 'tba',
+                view: { compass: 270 } };
+  view.draw(TBASky.frame(scene,
+    canvas.width, canvas.height));
+&lt;/script&gt;</code></pre>
+      <ul>
+        <li>A scene is plain data: the hour, the latitude, the day of the year, the look and the view.</li>
+        <li><code>TBASky.css(…)</code> gives the same sky as a plain gradient for CSS or Figma. A plain gradient has no glow round the sun.</li>
+        <li><code>TBASky.pacing(…)</code> runs through a day and slows down while the sky is changing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">For content</h3>
+      <p>The demo's Save panel makes a PNG or an MP4 of what is on screen. For a batch, the repository <a href="https://github.com/maksfredrikson/tba-sky-gradient">tba-sky-gradient</a> has a command-line tool:</p>
+<pre><code>node tools/render.cjs kit --size post,story
+node tools/render.cjs video --size story \
+  --run day --seconds 24</code></pre>
+      <p>Sizes: <code>post</code> 1080 × 1350, <code>square</code> 1080 × 1080, <code>story</code> 1080 × 1920, <code>wide</code> 1920 × 1080, <code>phone</code> 1170 × 2532, the two App Store sizes, or any width and height.</p>
+      <h3>In the app</h3>
+      <p>The repository holds a Flutter form: the model in Dart, the same shader, and two ways to draw. The shader gives the exact picture. A plain gradient costs next to nothing.</p>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <h2>What is in it, and what is not</h2>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">In the model</h3>
+      <ul>
+        <li>The zenith darker and bluer than the horizon, with pale haze low down.</li>
+        <li>The warm glow round the sun, with adjustable strength.</li>
+        <li>Reddening as the sun gets low, and the golden hour.</li>
+        <li>The orange band that shrinks after sunset.</li>
+        <li>The blue hour.</li>
+        <li>The pink belt and the blue-grey band of the Earth's shadow, opposite the sun.</li>
+        <li>Dawn and dusk that differ when you look along one bearing.</li>
+        <li>A night that is deep blue and lighter towards the horizon, not flat black.</li>
+        <li>Day length by latitude and season.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Left out</h3>
+      <ul>
+        <li>Clouds. The model leaves room for a cloud layer, and nothing is built.</li>
+        <li>The sun's disc, stars, the moon and the Milky Way.</li>
+        <li>Light pollution and changing weather.</li>
+        <li>Wide-gamut colour. The output is sRGB.</li>
+      </ul>
+      <h3>Not checked yet</h3>
+      <ul>
+        <li>A real phone, Safari and Firefox. The demo was run in Chrome only.</li>
+        <li>The Flutter code. It has not been compiled or run.</li>
+        <li>The frame cost on a phone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="small soft"><a href="../">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>
