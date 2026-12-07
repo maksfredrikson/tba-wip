@@ -63,7 +63,7 @@ html.overview .slide { zoom: 0.5; }
 .tg-cards { margin-top: 26px; border-top: 4px solid var(--tg-black); }
 .tg-card { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px 28px; align-items: start; padding: 22px 0 26px; border-bottom: 1px solid var(--tg-line); }
 .tg-card .tg-pair { margin-top: 0; }
-html.overview .tg-card .tg-panel { zoom: 0.4; padding: 44px var(--m) 48px; }   /* has to outrank "html.overview .slide" */
+html.overview .tg-card .tg-panel { --tba-t: 0.97776; zoom: 0.4091; transform: scale(0.97776); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; padding: 44px var(--m) 48px; }   /* has to outrank "html.overview .slide" */
 .tg-card p { font-size: 16px; }
 .tg-card pre { font: 400 11.5px/1.5 "IBM Plex Mono", "SF Mono", Menlo, monospace; color: var(--tg-grey); white-space: pre-wrap; margin: 10px 0 0; }
 .tg-card .balls { display: flex; align-items: flex-end; gap: 50px; }
@@ -109,8 +109,8 @@ html.overview .tg-card .tg-panel { zoom: 0.4; padding: 44px var(--m) 48px; }   /
 
 @media (max-width: 760px) {
   html.overview body { padding: 16px; }
-  html.overview .slide { zoom: 0.31; }
-  html.overview .tg-panel, html.overview .tg-card .tg-panel { zoom: 0.31; }
+  html.overview .slide { --tba-t: 0.75776; zoom: 0.4091; transform: scale(0.75776); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html.overview .tg-panel, html.overview .tg-card .tg-panel { --tba-t: 0.75776; zoom: 0.4091; transform: scale(0.75776); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .tg-card { grid-template-columns: 1fr; }
   .tg-wrap p, .tg-wrap li { font-size: 16px; }
   .tg-grid { gap: 28px 16px; }

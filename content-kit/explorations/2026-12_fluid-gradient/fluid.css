@@ -68,7 +68,7 @@ html.single #fx-head, html.sheet #fx-head, html.single .fx-note, html.sheet .fx-
 
 @media (max-width: 640px) {
   html.overview body { padding: 16px; gap: 28px 16px; }
-  html.overview .slide { zoom: 0.31; }
+  html.overview .slide { --tba-t: 0.75776; zoom: 0.4091; transform: scale(0.75776); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   #fx-head p, #fx-foot li { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .slide[data-breathe] > .head .ball { transition: none; } }

@@ -23,7 +23,7 @@ html.single .slide:not(.is-current) { display: none; }
 html.overview body { display: flex; flex-wrap: wrap; gap: 28px; padding: 28px; align-items: flex-start; }
 html.overview .slide { zoom: .5; }
 html.sheet body { display: grid; grid-template-columns: repeat(6, calc(var(--w) * .25)); gap: 24px; padding: 24px; width: max-content; }
-html.sheet .slide { zoom: .25; }
+html.sheet .slide { --tba-t: 0.6111; zoom: 0.4091; transform: scale(0.6111); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .kit-fig { margin: 0; }
 .kit-fig figcaption { font: 13px/1.5 Menlo, monospace; color: #55575C; margin-top: 6px; }
 .kit-fig.has-issue figcaption { color: #B3261E; }

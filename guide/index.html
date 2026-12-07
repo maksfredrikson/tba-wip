@@ -93,18 +93,16 @@ footer { border-top: 4px solid var(--black); margin-top: 56px; padding: 14px 0 6
 <!-- tba-frame -->
 <style>
 #tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
-  background: #1A1E23; color: #fff; font: 400 17px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
 #tba-foot { order: 99; }
 #tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); min-height: 56px;
   display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
-#tba-bar.block, #tba-foot.block { border-radius: 12px; }
 #tba-bar.block { margin-bottom: 16px; }
 #tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
-#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
-#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
-#tba-bar span { font: 700 13px/1.4 "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
-#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
 @media print { #tba-bar, #tba-foot { display: none; } }
 </style>
@@ -112,7 +110,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 </head>
 <body>
 <!-- tba-frame -->
-<div id="tba-bar"><div><a href="../">&larr; All pieces</a><span><b>04</b> · Brand guidelines</span></div></div>
+<div id="tba-bar"><div><a href="../">&larr; All pieces</a><span>04 / Brand guidelines</span></div></div>
 <!-- /tba-frame -->
 
 <div class="wrap">
@@ -380,7 +378,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 
 </div>
 <!-- tba-frame -->
-<div id="tba-foot"><div><a href="../">&larr; All pieces</a><a href="../templates/">Next: 05 · Templates &rarr;</a></div></div>
+<div id="tba-foot"><div><a href="../">&larr; All pieces</a><a href="../templates/">Next: 05 / Templates &rarr;</a></div></div>
 <!-- /tba-frame -->
 </body>
 </html>

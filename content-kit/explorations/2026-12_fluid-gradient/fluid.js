@@ -284,7 +284,7 @@
     var cv = T.cv, slide = T.slide;
     if (!slide.offsetWidth) { T.w = 0; return; }                       /* hidden, e.g. another slide in ?slide=N */
     if (T.preset.knock) knockout(T);
-    var zf = parseFloat(getComputedStyle(slide).zoom) || 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var zf = parseFloat(((parseFloat(getComputedStyle(slide)['zoom']) || 1) * (parseFloat(getComputedStyle(slide).getPropertyValue('--tba-t')) || 1))) || 1, dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (T.preset.floor) {                                              /* where the level stands: on the rule, or on the baseline of the numerals */
       var rule = slide.querySelector(':scope > .rule'), base = cv.dataset.floor === 'baseline' ? baseline(slide) : 0;
       cv.style.height = (base || (rule ? rule.offsetTop : slide.offsetHeight)) + 'px';

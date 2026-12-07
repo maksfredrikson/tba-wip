@@ -1,7 +1,7 @@
 """Put the site's frame round a page copied from a working folder, so it is a page of this site and not a loose file.
 
 The frame is the dark bar at the top that leads back into the site and, when a next page is named, a closing bar at
-the bottom. It carries its own styles and does not depend on the page's stylesheet. Running it twice is safe.
+the bottom. It is set like a label of the halftone draft: mono capitals in white on the app's black. It carries its own styles and does not depend on the page's stylesheet. Running it twice is safe.
 
 Usage:
   python3 -I tools/frame.py PAGE.html --back ../ "All pieces" --label "04 · Brand guidelines"
@@ -9,7 +9,7 @@ Usage:
 
   --band    for a document with no margin round its content: the bar runs from edge to edge, and its content lines up
             with a column of --width whose side padding grows to --pad.
-            Without it the bar is a rounded block, which sits well inside a page that has its own padding.
+            Without it the bar is a block of its own, which sits well inside a page that has its own padding.
   --out     write the framed page somewhere else and leave PAGE.html as it is.
 """
 import argparse
@@ -36,33 +36,31 @@ s = re.sub(r'[ \t]*<meta\s+name="claude:[^>]*>\n?', '', s)
 if not re.search(r'name="robots"', s, re.I):
     s = re.sub(r'(<head[^>]*>)', r'\1\n<meta name="robots" content="noindex, nofollow">', s, count=1, flags=re.I)
 
-SANS = '"Lato", "Helvetica Neue", Helvetica, Arial, sans-serif'
+MONO = '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace'
+# The bar is set like a label of the halftone draft: mono capitals, pure white on the app's black, no second colour.
 css = '''
 #tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%%; order: -99; width: 100%%; grid-column: 1 / -1;
-  background: #1A1E23; color: #fff; font: 400 17px/1.4 %(sans)s; -webkit-font-smoothing: antialiased; }
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 %(mono)s; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
 #tba-foot { order: 99; }
 #tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: %(width)s; margin: 0 auto; padding: 0 clamp(16px, 4vw, %(pad)s); min-height: 56px;
   display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
-#tba-bar.block, #tba-foot.block { border-radius: 12px; }
 #tba-bar.block { margin-bottom: 16px; }
 #tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
-#tba-bar a, #tba-foot a { color: #fff; font: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
-#tba-bar a:hover, #tba-foot a:hover { color: #F3F7AB; }
-#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #F3F7AB; outline-offset: 3px; border-radius: 4px; }
-#tba-bar span { font: 700 13px/1.4 %(sans)s; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
-#tba-bar span b { font-weight: 700; color: #F3F7AB; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
 @media print { #tba-bar, #tba-foot { display: none; } }
-''' % {'sans': SANS, 'width': a.width, 'pad': a.pad}
+''' % {'mono': MONO, 'width': a.width, 'pad': a.pad}
 
 head = '<!-- tba-frame -->\n'
-if 'family=Lato' not in s:
-    head += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">\n'
+if 'family=IBM+Plex+Mono' not in s:
+    head += '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap">\n'
 head += '<style>' + css + '</style>\n<!-- /tba-frame -->\n'
 
 cls = '' if a.band else ' class="block"'
-m = re.match(r'\s*(\d+)\s*·\s*(.+)$', a.label)
-label = ('<b>%s</b> · %s' % (esc(m.group(1)), esc(m.group(2)))) if m else esc(a.label)
+label = esc(re.sub(r'\s*·\s*', ' / ', a.label.strip()))           # "04 · Brand guidelines" is shown as "04 / Brand guidelines"
 bar = '\n<!-- tba-frame -->\n<div id="tba-bar"%s><div><a href="%s">&larr; %s</a><span>%s</span></div></div>\n<!-- /tba-frame -->\n' % (
     cls, esc(a.back[0], quote=True), esc(a.back[1]), label)
 foot = ''

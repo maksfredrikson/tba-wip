@@ -72,7 +72,7 @@ echo "content guide"
 mkdir -p guide
 rsync -a --delete --exclude '.DS_Store' --exclude 'index.html' "$KIT/guide/" guide/
 frame guide/guide.html --out guide/index.html --band --width 1120px --pad 48px \
-  --back ../ "All pieces" --label "04 · Brand guidelines" --next ../templates/ "05 · Templates"
+  --back ../ "All pieces" --label "04 / Brand guidelines" --next ../templates/ "05 / Templates"
 rm guide/guide.html
 
 echo "halftone draft of the guide"
@@ -87,7 +87,7 @@ if [ -f "$HALFTONE" ]; then
     --say "These are other people's work, kept here as references only. They are not to be posted or reused. Each picture links to its place on the board." \
           "These are other people's work, so this copy of the draft does not carry the pictures: each box says what the picture shows and links to it on Are.na. They are not to be posted or reused."
   frame guide-halftone/index.html --band --width 1120px --pad 48px \
-    --back ../ "All pieces" --label "04 · Brand guidelines" --next ../templates/ "05 · Templates"
+    --back ../ "All pieces" --label "04 / Brand guidelines" --next ../templates/ "05 / Templates"
 else
   echo "  skipped, not found: ${HALFTONE##*/}" >&2
 fi
@@ -103,16 +103,24 @@ for d in content-kit/explorations/*/; do          # drop copies of explorations 
   case " $EXPLORATIONS " in *" $(basename "$d") "*) ;; *) rm -rf "$d" ;; esac
 done
 for f in content-kit/kit/templates/*.html; do
-  frame "$f" --back ../../../templates/ "Templates" --label "05 · Templates"
+  frame "$f" --back ../../../templates/ "Templates" --label "05 / Templates"
 done
 for f in content-kit/batches/2026-12_wrapped/work/*.html; do
-  frame "$f" --back ../../../../templates/ "Templates" --label "05 · Templates"
+  frame "$f" --back ../../../../templates/ "Templates" --label "05 / Templates"
 done
 for e in $EXPLORATIONS; do
   for f in content-kit/explorations/"$e"/*.html; do
-    frame "$f" --back ../../../templates/ "Templates" --label "05 · Templates"
+    frame "$f" --back ../../../templates/ "Templates" --label "05 / Templates"
   done
 done
+
+# The kit shows its frames small with zoom. Safari draws no text under 9 px when zoom made it that small, so on an
+# iPhone the small labels come out too big and run off their frames. The copies zoom a frame only as far as its type
+# allows and shrink it the rest of the way with a transform (see tools/scale.py).
+echo "frames shown small"
+shrunk=(content-kit)
+[ -f guide-halftone/index.html ] && shrunk+=(guide-halftone)
+python3 -I tools/scale.py "${shrunk[@]}"
 
 T="$KIT/kit/templates/preview"
 B="$KIT/batches/2026-12_wrapped/exports/v1"
