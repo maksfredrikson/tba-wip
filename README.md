@@ -4,7 +4,7 @@ A small site that gathers five pieces of work for the team to look at. It is a s
 
 The first piece, the V2 strategy, is not on this site. It is a page in the TBA Notion space (Product, "OG V2 strategy: workouts, navigation, onboarding"), open to members of the space, and the front page links to it. Keep it that way: it holds prices and plans that do not belong on a page anyone can open.
 
-Anyone with the link can open the site. Search engines are asked to skip it. Keep private links out of it.
+The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the link can open it, and the files of this repository are public on GitHub as well. Search engines are asked to skip the pages. Every push to `main` is published, so keep private links, private documents and other people's pictures out of it.
 
 ## Pages
 
