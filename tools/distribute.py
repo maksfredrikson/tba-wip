@@ -21,12 +21,16 @@ Then it numbers the sections again in their new order and rewrites every "sectio
 A block that is not there is left alone: the source may have moved it already. At the end it checks the result,
 and ends with an error if the copy is not as described, so that sync.sh stops: look at the page and at this file.
 
-Two smaller things, so the copy agrees with the site round it:
+Three smaller things, so the copy agrees with the site round it:
   - where the text names "the sky gradient page" or "the templates page", the words become a link to that page;
   - the site shows this guide as version 2, the one guide (Maksim, 7 and 8 Dec 2026: "the templates must consume
     the guideline", "It should be more definitive"). The source still opens with "Draft, not approved" and
     "Version 1 stays the guide in force until all three agree". The copy opens with "Version 2, set by Maksim" and
-    keeps the sentence that Sergey and Eddie have not seen it.
+    keeps the sentence that Sergey and Eddie have not seen it;
+  - the guide's script measures a few figures as the page loads (the size a number was fitted to, a contrast) at
+    the end of the function that used to draw the skies. With the skies gone, the source leaves that function at
+    its first line, and the figures stay as dashes ("sets at – px"). The copy leaves it early only when the sky
+    colours themselves are missing, so the figures are filled in again.
 
 The source is never changed.
 """
@@ -52,6 +56,9 @@ STANDING = [('<b>Draft, not approved.</b>', '<b>Version 2, set by Maksim.</b>'),
             (' Version 1 stays the guide in force until all three agree.', ''),
             ('<span class="gl-lb">Version 2, draft / halftone</span>', '<span class="gl-lb">Version 2 / halftone</span>'),
             ('<title>TBA Content Guideline: halftone draft</title>', '<title>TBA Content Guideline</title>')]
+
+# a line of the guide's script that stops it from filling in its measured figures: (as the source has it, as the copy has it)
+SCRIPT = [('if (!G || !box || !body) return;', 'if (!G) return;')]
 
 # the order of the sections that are moved: these two go right before "Good and not", in this order
 BEFORE_EXAMPLES = ['store', 'photographs']
@@ -201,6 +208,12 @@ def distribute(page):
         did.append('it opens as version 2')
         text_ = stated
     page = text_ + rest
+
+    # --- the figures the guide's script measures
+    for a, b in SCRIPT:
+        if a in page:
+            page = page.replace(a, b)
+            did.append('the measured figures are filled in again')
 
     # --- the list of sections at the top, in the same order
     nav = re.search(r'(<nav class="gl-nav"[^>]*>\s*)(.*?)(\s*</nav>)', page, re.S)

@@ -737,6 +737,16 @@ html[data-face="mix"] .gl-wrap :is(h1, h2):where(:not(.slide *)) { font-family: 
 .slide.op .num, .slide.op .num span { text-align: center; }
 .slide.op .tag-pill { z-index: 3; }
 .opt :is(.title, .title.plain, .second) { color: var(--black); }   /* no grey on white either */
+
+/* 10. OVERPRINT, final (Maksim, 8 Dec, after the reference): the black number, and an exact copy on top, same face and size,
+       in the light accent with a thick stroke, so the green has a margin round the black. Opacity on the copy as a whole,
+       so fill and stroke read as one ink, and the black shows through as olive. */
+.slide.op .num.ink, .slide.op .num.cover { font-family: "Archivo", sans-serif; font-style: normal; font-weight: 600; font-stretch: 100%;
+  font-variation-settings: normal; letter-spacing: -0.03em; line-height: 0.9; }
+.slide.op .num.cover { color: var(--op-accent); -webkit-text-stroke: 0.09em var(--op-accent); opacity: var(--op-veil); }
+.slide.op .stack { place-items: center stretch; }
+.slide.op .num, .slide.op .num span { text-align: left; }
+.slide.op .num.cover span { -webkit-text-stroke: 0.12em var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
 </style>
 <!-- tba-outside -->
 <style>
@@ -1317,7 +1327,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
     <div class="gl-only">
       <div class="gl-sechead"><span class="gl-lb">06</span><span class="gl-lb">For the team to choose</span></div>
       <h2>The main typeface: Archivo or Merriweather</h2>
-      <p>The guide comes in two versions, so the team can choose: the tabs at the top of the page, <b>Archivo</b> and <b>Merriweather + Archivo</b>, set every example frame and the page itself in one system or the other. The second is option D below: Merriweather Black for the big numbers, Archivo for every word, IBM Plex Mono for labels. On a gradient nothing else changes: the halftone rule holds, and colour never goes on a gradient. The light green appears only on white, and only as overprint: a frame's number in black Archivo, and the same number bigger in green Merriweather over it (frames C below). The frames in this section stay as they are, so A, B and D can be compared side by side.</p>
+      <p>The guide comes in two versions, so the team can choose: the tabs at the top of the page, <b>Archivo</b> and <b>Merriweather + Archivo</b>, set every example frame and the page itself in one system or the other. The second is option D below: Merriweather Black for the big numbers, Archivo for every word, IBM Plex Mono for labels. On a gradient nothing else changes: the halftone rule holds, and colour never goes on a gradient. The light green appears only on white, and only as overprint: a frame's number in black Archivo, and a copy of it on top in green, stroked so it runs past the black (frames C below). The frames in this section stay as they are, so A, B and D can be compared side by side.</p>
       <h3>A. Archivo, as approved on 26 Nov</h3>
       <p>Archivo 600 for the word that matters and for numerals, Archivo 400 for the rest.</p>
     </div>
@@ -1470,7 +1480,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
     </div>
     <div class="gl-only">
       <h3>C. Overprint, in place of halftone</h3>
-      <p>The other way to get tone, for frames on white, after the Are.na reference Maksim picked (block 14011654). One number, printed twice. First in black, in Archivo. Then the same number again, bigger, in Merriweather Black and the light <code>accent</code> #DFEA87, laid over it. Where the green covers the black number, the black shows through as a dimmed olive; where it lands on white it stays pale green. The green is only ever this: the frame's own number, overprinted larger. No green words, no circles, halos or panels. Never on a gradient.</p>
+      <p>The other way to get tone, for frames on white, after the Are.na reference Maksim picked (block 14011654). One number, printed twice in the same face, at the same size, in the same place. First in black. Then a copy on top in the light <code>accent</code> #DFEA87, with a thick stroke of the same green around every glyph, so the green runs past the black letters by a margin. Where the green covers the black, the black shows through as a dimmed olive. The green is only ever this: the frame's own number, copied and stroked. No green words, no circles, halos or panels. Never on a gradient. Only on the sans: the number is Archivo.</p>
       <p>Add the class <code>op</code> to a frame. It takes no gradient: overprint and the sky are two different answers to the same question, and this draft does not mix them.</p>
     </div>
     <div class="gl-frames">
@@ -1479,7 +1489,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="facts"><div><p><span>Practices</span><span>837,509</span></p><p><span>People</span><span>112,849</span></p><p><span>Breaths</span><span>35M+</span></p><p><span>Minutes</span><span>6.6M</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Made with</span><span>Love</span></p><p><span>Reference</span><span>TBA-WRAPPED</span></p></div></div>
   <div class="sticker">
     <span class="tag-pill">WRAPPED</span>
-    <div class="stack"><p class="num ink"><span data-fit="330">20</span><span data-fit="330">26</span></p><p class="num cover" aria-hidden="true"><span data-fit="500">20</span><span data-fit="500">26</span></p></div>
+    <div class="stack"><p class="num ink"><span data-fit="470">20</span><span data-fit="470">26</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">20</span><span data-fit="470">26</span></p></div>
   </div>
   <div class="foot"><span>The Breathing App</span><span>Swipe →</span></div>
 </section>
@@ -1488,7 +1498,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="facts"><div><p><span>Practices</span><span>837,509</span></p><p><span>One every</span><span>35 seconds</span></p><p><span>All year</span><span>Yes</span></p><p><span>You kept</span><span>Showing up</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Means</span><span>The world</span></p><p><span>Reference</span><span>TBA-PRACTICES-04</span></p></div></div>
   <div class="sticker">
     <span class="tag-pill">JAN – DEC</span>
-    <div class="stack"><p class="num ink"><span data-fit="330">837,</span><span data-fit="330">509</span></p><p class="num cover" aria-hidden="true"><span data-fit="500">837,</span><span data-fit="500">509</span></p></div>
+    <div class="stack"><p class="num ink"><span data-fit="470">837,</span><span data-fit="470">509</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">837,</span><span data-fit="470">509</span></p></div>
   </div>
   <div class="foot"><span>The Breathing App</span><span>04 / 2026 Wrapped</span></div>
 </section>
@@ -1497,7 +1507,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="facts"><div><p><span>Most breathed</span><span>4 : 6</span></p><p><span>Runner-up</span><span>5 : 7</span></p><p><span>Newcomer</span><span>5.5 : 5.5</span></p><p><span>Share</span><span>2 of 5</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Ranked by</span><span>You</span></p><p><span>Reference</span><span>TBA-RATIOS-07</span></p></div></div>
   <div class="sticker">
     <span class="tag-pill">TOP RATIOS</span>
-    <div class="stack"><p class="num ink"><span data-fit="330">4:6</span><span data-fit="330">5:7</span></p><p class="num cover" aria-hidden="true"><span data-fit="500">4:6</span><span data-fit="500">5:7</span></p></div>
+    <div class="stack"><p class="num ink"><span data-fit="470">4:6</span><span data-fit="470">5:7</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">4:6</span><span data-fit="470">5:7</span></p></div>
   </div>
   <div class="foot"><span>The Breathing App</span><span>07 / 2026 Wrapped</span></div>
 </section>
@@ -1942,6 +1952,8 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
     </div>
   </div>
 </section>
+
+
 
 
 <footer class="gl-wrap gl-only gl-foot">
@@ -2859,7 +2871,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
 
   /* ---------- the skies: a swatch and a verdict for each, from the colours themselves ---------- */
   function skies() {
-    var G = TG.ground, box = document.getElementById('gl-skies'), body = document.getElementById('gl-sky-rows'); if (!G || !box || !body) return;
+    var G = TG.ground, box = document.getElementById('gl-skies'), body = document.getElementById('gl-sky-rows'); if (!G) return;
     var names = Object.keys(G.ramps).filter(function (k) { return G.ramps[k].sky; }), facts = [];
     names.forEach(function (name) {
       var R = G.ramps[name], r = G.range(name), w = 1.05 / (r.max + 0.05), b = (r.min + 0.05) / 0.05;

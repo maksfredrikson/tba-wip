@@ -139,3 +139,13 @@
 /* a halftone photograph across the whole frame (event media, covers): the canvas fills the frame */
 .overlay > canvas.ht-photo.bleed { position: absolute; inset: 0; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; }
 .opt :is(.title, .title.plain, .second) { color: var(--black); }   /* no grey on white either */
+
+/* 10. OVERPRINT, final (Maksim, 8 Dec, after the reference): the black number, and an exact copy on top, same face and size,
+       in the light accent with a thick stroke, so the green has a margin round the black. Opacity on the copy as a whole,
+       so fill and stroke read as one ink, and the black shows through as olive. */
+.slide.op .num.ink, .slide.op .num.cover { font-family: "Archivo", sans-serif; font-style: normal; font-weight: 600; font-stretch: 100%;
+  font-variation-settings: normal; letter-spacing: -0.03em; line-height: 0.9; }
+.slide.op .num.cover { color: var(--op-accent); -webkit-text-stroke: 0.09em var(--op-accent); opacity: var(--op-veil); }
+.slide.op .stack { place-items: center stretch; }
+.slide.op .num, .slide.op .num span { text-align: left; }
+.slide.op .num.cover span { -webkit-text-stroke: 0.12em var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
