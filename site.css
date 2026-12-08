@@ -49,27 +49,22 @@ h3 { font: 600 20px/1.2 var(--grot); letter-spacing: -.01em; margin: 1.8em 0 .5e
 .top a { display: inline-flex; align-items: center; min-height: 44px; font: 400 13px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 
-/* front page: five pieces. Each has a head like a frame's (two labels over the rule), a picture, and its number as a screen of dots */
+/* front page: five pieces. Each has a head like a frame's (two labels over the rule) and a picture */
 .pieces { list-style: none; margin: 0; padding: 0; }
 .piece { margin: 0; max-width: none; padding: clamp(26px, 5vw, 44px) 0 clamp(26px, 5vw, 48px); }
 .piece-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 20px; flex-wrap: wrap; padding-bottom: 10px;
   border-bottom: var(--rule) solid var(--text); margin-bottom: clamp(18px, 3vw, 28px); }
 .piece-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 44px); align-items: start; }
-/* the number is a screen: solid at the foot, dots thinning to the top. Its line is 16 cells tall and a cell is a whole
-   number of px, so that the tiles meet without a seam: the size of the type follows from the cell (16 / .84 = 19.05) */
-.num { --cell: 10px; font: 600 calc(var(--cell) * 19.05)/.84 var(--grot); letter-spacing: -.03em; margin: 0 0 .14em -.05em; max-width: none; }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .num { color: transparent; background: url(img/num-screen.svg) 0 0 / var(--cell) calc(var(--cell) * 16) repeat-x; -webkit-background-clip: text; background-clip: text; }
-}
 .shot { display: block; overflow: hidden; text-decoration: none; color: inherit; }
 .shot img { display: block; width: 100%; }
 .strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
 .strip img { width: 100%; height: clamp(190px, 24vw, 270px); object-fit: cover; }
-/* a 4:5 cover beside a tall store screenshot: column widths follow the two shapes, so both show whole at one height */
-.pair { display: grid; grid-template-columns: 800fr 462fr; gap: 0; }
+/* three 4:5 frames side by side */
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 /* a piece with no picture gets a frame of its own: a sky from the model as the whole ground, type on it in white, the ball as dots */
 .sleeve { aspect-ratio: 4 / 5; display: flex; flex-direction: column; padding: clamp(16px, 2.6vw, 28px);
   background: #173654 url(sky/media/13_dusk-nautical_1857.jpg) center top / cover; }     /* its upper two thirds: no bright band under the type */
+.sleeve.dawn { background: #10405F url(sky/media/02_dawn-blue-hour_0524.jpg) center top / cover; }
 .sleeve-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: var(--rule) solid var(--text); }
 /* the ball is a flat screen, tone 60, as in the guide's frames: two grids of round dots, one shifted half a cell.
    It is 11 cells across, and the dot's radius is .309 of a cell */
@@ -128,7 +123,6 @@ footer a:hover { text-decoration: underline; }
 
 @media (max-width: 760px) {
   .piece-in { grid-template-columns: minmax(0, 1fr); }
-  .num { --cell: 6px; }
   .ball { --cell: 12px; }
   .sleeve { aspect-ratio: auto; min-height: 320px; }
   .videos { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
