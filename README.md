@@ -33,9 +33,17 @@ Maksim, 8 Dec 2026: the backgrounds and samples of the sky go on the sky gradien
 
 The same script does three smaller things to the copy. Where the text names "the sky gradient page" or "the templates page", the words become a link to that page. And the copy opens with "Version 2, set by Maksim" where the source opened with "Draft, not approved" and "Version 1 stays the guide in force until all three agree": the site shows this guide as the one guide. The sentence that Sergey and Eddie have not seen it stays. If the source changes its opening, the script finds nothing to replace and leaves it as written. Last, it repairs one line of the guide's script: with the skies gone, the source stopped filling in the figures it measures as the page loads, and the typeface table read "sets at – px". The copy fills them in again.
 
+## The front page
+
+The first screen is the sky with the title on it. The title is Merriweather Black at its largest optical size, the cut with heavy stems and thin hairlines (Maksim, 8 Dec 2026). The way down to the pieces is an arrow and nothing else.
+
+The pieces carry no bar and no number. Each is a picture, a title, its state and its buttons, and space keeps them apart. The inner pages name their piece in the top bar, without a number.
+
+The guide's card shows three frames. The third is a page set like a manual, `img/guide-manual.jpg`: `sync.sh` makes it from the kit's picture of the carousel template's instruction plate. The other two were taken by hand from the guide.
+
 ## The look
 
-The site's own pages are set in the look of the content guide: Archivo in two weights, labels in IBM Plex Mono capitals with slashes, white type on the app's black, one 4 px rule, and lines of dots. Two things keep the app's own look: the first screen of the front page, which is the sky with its serif title, and the buttons. The copied pages keep the look they were made in. Only the bar that `tools/frame.py` puts round them follows the site.
+The site's own pages are set in the look of the content guide: Archivo in two weights, labels in IBM Plex Mono capitals with slashes, white type on the app's black, one 4 px rule, and lines of dots. Two things keep the app's own look: the first screen of the front page, which is the sky with its serif title in the app's lemon, and the buttons. The copied pages keep the look they were made in. Only the bar that `tools/frame.py` puts round them follows the site.
 
 ## Refreshing it
 

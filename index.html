@@ -7,8 +7,8 @@
 <title>The Breathing App · work in progress</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@400;700&family=Merriweather:wght@300&display=swap">
-<link rel="stylesheet" href="site.css?v=8dec2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@400;700&family=Merriweather:opsz,wght@144,900&display=swap">
+<link rel="stylesheet" href="site.css?v=8dec3">
 </head>
 <body>
 
@@ -25,7 +25,7 @@
     </div>
     <div class="skyhero-foot">
       <p class="small" id="skycap">The app's sky.</p>
-      <a href="#pieces">The five pieces &darr;</a>
+      <a href="#pieces" aria-label="To the work below"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M14 4v19M6 15l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </div>
   </div>
 </header>
@@ -36,7 +36,6 @@
 <ol class="pieces" id="pieces">
 
   <li class="piece" id="strategy">
-    <div class="piece-head"><p class="label">01 / Strategy</p><p class="label">A draft to react to</p></div>
     <div class="piece-in">
       <a class="shot sleeve" href="https://app.notion.com/p/42f24c7b24f58108ae32eb6f9568ad21">
         <span class="sleeve-head"><span class="label">TBA V2 / Strategy</span><span class="label">4 Dec 2026</span></span>
@@ -60,7 +59,6 @@
   </li>
 
   <li class="piece" id="prototype">
-    <div class="piece-head"><p class="label">02 / Prototype</p><p class="label">Clickable / Desktop</p></div>
     <div class="piece-in">
       <a class="shot" href="prototype/v2/"><img src="img/prototype-v2.jpg" width="1200" height="900" alt="The prototype: a list of 29 frames on the left and a phone showing the Welcome screen, a round sky over the words Your Breathing Companion."></a>
       <div>
@@ -79,7 +77,6 @@
   </li>
 
   <li class="piece" id="sky-gradient">
-    <div class="piece-head"><p class="label">03 / Sky gradient</p><p class="label">Runs in Chrome</p></div>
     <div class="piece-in">
       <a class="shot strip" href="sky/">
         <img src="sky/media/01_night_0000.jpg" width="540" height="960" alt="" loading="lazy">
@@ -106,12 +103,11 @@
   </li>
 
   <li class="piece" id="guide">
-    <div class="piece-head"><p class="label">04 / Brand guidelines</p><p class="label">Version 2</p></div>
     <div class="piece-in">
       <a class="shot trio" href="guide/">
         <img src="img/guide-frame-4.jpg" width="512" height="640" alt="" loading="lazy">
         <img src="img/guide-frame-5.jpg" width="512" height="640" alt="" loading="lazy">
-        <img src="img/guide-frame-6.jpg" width="512" height="640" alt="Three frames from the guide: white type on a night sky, black type on a morning sky, and a band of sunset sky on paper. Each has a ball made of dots." loading="lazy">
+        <img src="img/guide-manual.jpg" width="512" height="640" alt="Three frames: white type on a night sky and black type on a morning sky, each with a ball made of dots, and a page set like a manual on white, Resonance in three steps, with three numbered line drawings of a phone and a circle that grows and shrinks." loading="lazy">
       </a>
       <div>
         <h2>The content guide</h2>
@@ -131,7 +127,6 @@
   </li>
 
   <li class="piece" id="templates">
-    <div class="piece-head"><p class="label">05 / Templates</p><p class="label">Rebuilt 8 Dec</p></div>
     <div class="piece-in">
       <a class="shot" href="templates/"><img src="content-kit/sheets/recap_carousel.jpg" width="1788" height="1107" alt="Eighteen recap frames, each on a sky of a different hour, with large figures in black or white and a ball made of dots." loading="lazy"></a>
       <div>
@@ -206,7 +201,7 @@
        horizon. 1.2 gives the low sky some room; a short window gets a smaller curve, so the type stays 45 degrees up */
     var t = type ? (horizon - (type.getBoundingClientRect().bottom - box.top) / box.height) / horizon : 1;
     curve = t > 0 && t < 1 ? Math.max(0.3, Math.min(1.2, Math.log(0.5) / Math.log(t))) : t >= 1 ? 1.2 : 0.3;
-    if (wide !== (box.width >= 620)) { wide = !wide; shown = ''; }
+    if (wide !== (box.width >= 700)) { wide = !wide; shown = ''; }       // under 700 px the long caption would push the arrow off its row
   }
   function paint(hour) {
     hour = ((hour % 24) + 24) % 24;
@@ -217,7 +212,7 @@
     if (text !== shown) {
       shown = text;
       cap.textContent = !wide ? 'The sky at ' + text + ', looking north.'
-        : 'A clear sky at ' + text + ', looking north, drawn live by piece 03.' + (still ? '' : ' One day every minute.');
+        : 'A clear sky at ' + text + ', looking north, drawn live by the sky model.' + (still ? '' : ' One day every minute.');
     }
   }
   function fail() { canvas.style.display = 'none'; cap.textContent = "The app's sky."; }

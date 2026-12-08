@@ -6,6 +6,7 @@
 #   og/sky-gradient     -> sky/           the demo, the library, sample stills and videos
 #   TBA/ASO/ContentKit  -> guide/         the content guide: only its rules, with the site's bar put round it
 #                       -> content-kit/   the kit with its templates, the recap working files, and pictures of both
+#                       -> img/           one frame of the carousel template for the front page (guide-manual.jpg)
 #
 # It never changes the sources. Pages written by hand are not touched: index.html, site.css, sky/index.html,
 # templates/index.html and guide-halftone/index.html (the guide's old address, which forwards to guide/).
@@ -104,7 +105,7 @@ python3 -I tools/outside.py guide/index.html --figure gl-ref --where "Are.na" --
 python3 -I tools/noblue.py guide/index.html
 python3 -I tools/distribute.py guide/index.html        # only the rules stay; stops here if the copy cannot be split
 frame guide/index.html --band --width 1120px --pad 48px \
-  --back ../ "All pieces" --label "04 / Brand guidelines" --next ../templates/ "05 / Templates"
+  --back ../ "All pieces" --label "Brand guidelines" --next ../templates/ "Templates"
 
 # The templates and the recap. The first set followed version 1 and had its blue ball. If the pictures of the kit's
 # templates show that blue again, nothing is copied from the kit and the old copies are removed.
@@ -119,10 +120,10 @@ else
   rsync -a --delete --exclude '.DS_Store' "$KIT/batches/2026-12_wrapped/work/" content-kit/batches/2026-12_wrapped/work/
   rm -rf content-kit/explorations
   for f in content-kit/kit/templates/*.html; do
-    frame "$f" --back ../../../templates/ "Templates" --label "05 / Templates"
+    frame "$f" --back ../../../templates/ "Templates" --label "Template"
   done
   for f in content-kit/batches/2026-12_wrapped/work/*.html; do
-    frame "$f" --back ../../../../templates/ "Templates" --label "05 / Templates"
+    frame "$f" --back ../../../../templates/ "Templates" --label "2026 recap"
   done
   shrunk+=(content-kit)
 
@@ -149,7 +150,9 @@ else
   for f in "$B"/single/*_receipt_*.png; do
     [ -f "$f" ] && jpg "$f" content-kit/sheets/recap_receipt.jpg 900
   done
-  python3 -I tools/noblue.py content-kit/sheets/*.jpg          # stops here if a picture still shows the blue
+  # the front page's card for the guide shows one frame set like a manual: the carousel's instruction plate
+  jpg "$T/carousel-4x5_09-instruction-plate.png" img/guide-manual.jpg 640
+  python3 -I tools/noblue.py content-kit/sheets/*.jpg img/guide-manual.jpg          # stops here if a picture still shows the blue
 fi
 
 # The kit shows its frames small with zoom. Safari draws no text under 9 px when zoom made it that small, so on an

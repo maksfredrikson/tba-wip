@@ -11,7 +11,7 @@
   --lemon: #F3F7AB;                                                       /* the buttons and the first screen only */
   --grot: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --serif: "Merriweather", Georgia, "Times New Roman", serif;            /* the first screen */
+  --serif: "Merriweather", Georgia, "Times New Roman", serif;            /* the first screen: Black at its largest optical size, heavy stems and thin hairlines */
   --sans: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;        /* the first screen and the buttons */
   --rule: 4px;
   /* The guide's screen is round dots at 45 degrees, 14 px from dot to dot on a frame 1080 px wide. A page is read at
@@ -44,16 +44,14 @@ h3 { font: 600 20px/1.2 var(--grot); letter-spacing: -.01em; margin: 1.8em 0 .5e
 .nb { white-space: nowrap; }
 .small { font-size: 15px; line-height: 1.45; }
 
-/* top bar of an inner page: a way back and the piece's number, over the rule */
+/* top bar of an inner page: a way back and the piece's name, over the rule */
 .top { display: flex; justify-content: space-between; align-items: center; gap: 0 20px; flex-wrap: wrap; padding: 10px 0 6px; border-bottom: var(--rule) solid var(--text); }
 .top a { display: inline-flex; align-items: center; min-height: 44px; font: 400 13px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
 .top a:hover { text-decoration: underline; }
 
-/* front page: five pieces. Each has a head like a frame's (two labels over the rule) and a picture */
-.pieces { list-style: none; margin: 0; padding: 0; }
-.piece { margin: 0; max-width: none; padding: clamp(26px, 5vw, 44px) 0 clamp(26px, 5vw, 48px); }
-.piece-head { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 20px; flex-wrap: wrap; padding-bottom: 10px;
-  border-bottom: var(--rule) solid var(--text); margin-bottom: clamp(18px, 3vw, 28px); }
+/* front page: five pieces, each a picture and what it is. Space keeps them apart: no bar over a piece and no number */
+.pieces { list-style: none; margin: 0; padding: clamp(8px, 2vw, 24px) 0 0; }
+.piece { margin: 0; max-width: none; padding: clamp(36px, 6vw, 60px) 0; }
 .piece-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 4vw, 44px); align-items: start; }
 .shot { display: block; overflow: hidden; text-decoration: none; color: inherit; }
 .shot img { display: block; width: 100%; }
@@ -161,12 +159,14 @@ footer a:hover { text-decoration: underline; }
 .skyhero .top { align-items: center; gap: 12px 20px; padding: 22px 0 0; border: 0; }
 .skyhero .label { font: 700 13px/1.4 var(--sans); letter-spacing: .08em; }
 .skyhero-text { align-self: start; padding: clamp(36px, 11vh, 110px) 0 24px; }
-.skyhero h1 { font: 300 clamp(38px, 7vw, 64px)/1.14 var(--serif); letter-spacing: -.01em; margin: 0 0 .3em; }
-.skyhero h1 b { font-weight: 300; color: var(--lemon); }
+.skyhero h1 { font: 900 clamp(38px, 7vw, 64px)/1.1 var(--serif); letter-spacing: -.01em; word-spacing: .1em; margin: 0 0 .3em; }   /* the display cut sets its words close */
+.skyhero h1 b { font-weight: 900; color: var(--lemon); }
 .skyhero .lede { font-size: clamp(18px, 2.2vw, 21px); line-height: 1.5; max-width: 40em; margin: 0; }
 .skyhero .small { font-size: 15px; line-height: 1.5; }
 .skyhero-foot { display: flex; justify-content: space-between; align-items: center; gap: 4px 20px; flex-wrap: wrap; padding: 0 0 18px; }
 .skyhero-foot p { margin: 0; white-space: nowrap; }                  /* one line, so the row keeps its height while the time runs */
-.skyhero-foot a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+/* the way down is just an arrow. Its tip lines up with the edge of the column */
+.skyhero-foot a { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; margin: 0 -6px 0 auto; }
+.skyhero-foot a svg { display: block; }
 .skyhero-foot a:hover { color: var(--lemon); }
 .skyhero :focus-visible { outline-color: var(--lemon); border-radius: 4px; }

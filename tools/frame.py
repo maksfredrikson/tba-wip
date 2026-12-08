@@ -4,8 +4,8 @@ The frame is the dark bar at the top that leads back into the site and, when a n
 the bottom. It is set like a label of the halftone draft: mono capitals in white on the app's black. It carries its own styles and does not depend on the page's stylesheet. Running it twice is safe.
 
 Usage:
-  python3 -I tools/frame.py PAGE.html --back ../ "All pieces" --label "04 · Brand guidelines"
-        [--next ../templates/ "05 · Templates"] [--out OTHER.html] [--band] [--width 1120px] [--pad 48px]
+  python3 -I tools/frame.py PAGE.html --back ../ "All pieces" --label "Brand guidelines"
+        [--next ../templates/ "Templates"] [--out OTHER.html] [--band] [--width 1120px] [--pad 48px]
 
   --band    for a document with no margin round its content: the bar runs from edge to edge, and its content lines up
             with a column of --width whose side padding grows to --pad.
@@ -60,7 +60,7 @@ if 'family=IBM+Plex+Mono' not in s:
 head += '<style>' + css + '</style>\n<!-- /tba-frame -->\n'
 
 cls = '' if a.band else ' class="block"'
-label = esc(re.sub(r'\s*·\s*', ' / ', a.label.strip()))           # "04 · Brand guidelines" is shown as "04 / Brand guidelines"
+label = esc(re.sub(r'\s*·\s*', ' / ', a.label.strip()))           # a dot between two words is shown as a slash
 bar = '\n<!-- tba-frame -->\n<div id="tba-bar"%s><div><a href="%s">&larr; %s</a><span>%s</span></div></div>\n<!-- /tba-frame -->\n' % (
     cls, esc(a.back[0], quote=True), esc(a.back[1]), label)
 foot = ''
