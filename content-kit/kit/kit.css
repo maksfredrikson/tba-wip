@@ -151,3 +151,9 @@ canvas[data-halftone] { color: var(--ink); }
 .calm .panel { background: var(--app-black); color: #fff; }
 .calm .pill { display: inline-block; border-radius: 999px; padding: .5em 1.1em; background: rgba(255,255,255,.12); font-weight: 700; white-space: nowrap; }
 .calm .pill.green { background: var(--lime); color: var(--app-black); }
+
+/* a ratio set in display type: no word spaces, the colon held 0.05em off each numeral. Type it 4<span class="colon">:</span>6.
+   In running text and labels a ratio is typed with no spaces at all: 4:6. (8 Dec 2026) */
+.colon { margin: 0 0.05em; }
+/* quotes: one per frame, at the title's size (8 Dec 2026) */
+.quotes > li:only-child .q { font-size: 72px; line-height: 1.04; letter-spacing: -0.02em; }

@@ -314,6 +314,12 @@ canvas[data-halftone] { color: var(--ink); }
 .calm .panel { background: var(--app-black); color: #fff; }
 .calm .pill { display: inline-block; border-radius: 999px; padding: .5em 1.1em; background: rgba(255,255,255,.12); font-weight: 700; white-space: nowrap; }
 .calm .pill.green { background: var(--lime); color: var(--app-black); }
+
+/* a ratio set in display type: no word spaces, the colon held 0.05em off each numeral. Type it 4<span class="colon">:</span>6.
+   In running text and labels a ratio is typed with no spaces at all: 4:6. (8 Dec 2026) */
+.colon { margin: 0 0.05em; }
+/* quotes: one per frame, at the title's size (8 Dec 2026) */
+.quotes > li:only-child .q { font-size: 72px; line-height: 1.04; letter-spacing: -0.02em; }
 </style>
 <style>
 /* ---- overlay.css ---- */
@@ -748,6 +754,8 @@ html[data-face="mix"] .gl-wrap :is(h1, h2):where(:not(.slide *)) { font-family: 
 .slide.op .num, .slide.op .num span { text-align: left; }
 .slide.op .num.cover span { -webkit-text-stroke: var(--op-stroke, 0.12em) var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
 .slide.op .stack.solo { --op-stroke: 56px; }   /* one number alone, set as large as fits (840px): the green margin stays the 2-line cover's 56px (0.12em of 470px), it does not grow with the number */
+.overlay.serif .quotes > li:only-child .q { font-size: 64px; line-height: 1.14; letter-spacing: -0.01em; }   /* one quote, Merriweather Light (8 Dec 2026) */
+.slide.op .num span.colon { display: inline; padding: 0; }   /* the ratio colon stays in the line (8 Dec 2026) */
 </style>
 <!-- tba-outside -->
 <style>
@@ -837,10 +845,10 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="top"><span class="label">TOP RATIOS 07</span><span class="label">2026</span></div>
   <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Your <b>rhythm</b> this year</h2></div>
   <div class="mid ratios">
-    <div><p class="label">MOST BREATHED</p><p class="mark">4 : 6</p></div>
+    <div><p class="label">MOST BREATHED</p><p class="mark">4<span class="colon">:</span>6</p></div>
     <div class="pair">
-      <div><p class="label">RUNNER-UP</p><p class="mark">5 : 7</p></div>
-      <div><p class="label">NEWCOMER OF THE YEAR</p><p class="mark">5.5 : 5.5</p></div>
+      <div><p class="label">RUNNER-UP</p><p class="mark">5<span class="colon">:</span>7</p></div>
+      <div><p class="label">NEWCOMER OF THE YEAR</p><p class="mark">5.5<span class="colon">:</span>5.5</p></div>
     </div>
   </div>
   <div class="bottom">
@@ -923,7 +931,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
         <p class="title wide">Minutes <b>you spent breathing</b></p>
         <p class="label s cap">NOTE / ARCHIVO 400 / 40 PX / LINE 1.2</p>
         <p class="note" style="margin-top:0">111,000 hours. Or 12.7 years of calm.</p>
-        <p class="label s cap">QUOTE / ARCHIVO 600 / 46 PX / LINE 1.1</p>
+        <p class="label s cap">QUOTE / ARCHIVO 600 / 72 PX / LINE 1.04 / ONE PER FRAME</p>
         <ul class="quotes"><li><p class="q">“Like instant magic”</p></li></ul>
         <p class="label s cap">LABEL / IBM PLEX MONO 400 / 26 PX / CAPITALS / TRACKING +4%</p>
         <p class="label">MINUTES 05 / TOGETHER</p>
@@ -1272,10 +1280,6 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="mid">
     <ul class="quotes">
       <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
-      <li><p class="q">“Even my 6 year old uses it on demand”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Resonant breathing has given me me back”</p><p class="label s">GOOGLE PLAY</p></li>
     </ul>
   </div>
   <div class="bottom">
@@ -1284,7 +1288,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="rule"></div>
   <p class="label tag">YOUR WORDS</p>
 </section>
-<aside class="gl-note gl-only"><p><b>Quotes.</b> The most text of any frame. The sources are told apart by face and size, not by grey.</p></aside>
+<aside class="gl-note gl-only"><p><b>Quotes.</b> One quote per frame, at the title's size, the store under it as a label. No names.</p></aside>
 
 <section class="slide sleeve overlay" data-name="bars, afternoon" data-ground="sky-afternoon" data-top="58" data-colour="auto" data-k="0.3">
   <div class="top"><span class="label">TIME OF DAY 08</span><span class="label">2026</span></div>
@@ -1364,7 +1368,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 </svg>
 
 <section class="slide sleeve opt" data-name="manual, instruction plate">
-  <div class="top"><span class="label">HOW TO 02</span><span class="label">5.5 : 5.5</span></div>
+  <div class="top"><span class="label">HOW TO 02</span><span class="label">5.5:5.5</span></div>
   <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Resonance<br><b>in three steps</b></h2></div>
   <div class="mid">
     <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Figure 2: open the app, breathe in as the ball grows, breathe out as it shrinks">
@@ -1483,10 +1487,6 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="mid">
     <ul class="quotes">
       <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
-      <li><p class="q">“Even my 6 year old uses it on demand”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Resonant breathing has given me me back”</p><p class="label s">GOOGLE PLAY</p></li>
     </ul>
   </div>
   <div class="bottom">
@@ -1533,10 +1533,6 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="mid">
     <ul class="quotes">
       <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
-      <li><p class="q">“Even my 6 year old uses it on demand”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Resonant breathing has given me me back”</p><p class="label s">GOOGLE PLAY</p></li>
     </ul>
   </div>
   <div class="bottom">
@@ -1583,10 +1579,6 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="mid">
     <ul class="quotes">
       <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
-      <li><p class="q">“Even my 6 year old uses it on demand”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
-      <li><p class="q">“Resonant breathing has given me me back”</p><p class="label s">GOOGLE PLAY</p></li>
     </ul>
   </div>
   <div class="bottom">
@@ -1624,10 +1616,10 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 </section>
 
 <section class="slide op" data-name="C, ratios">
-  <div class="facts"><div><p><span>Most breathed</span><span>4 : 6</span></p><p><span>Runner-up</span><span>5 : 7</span></p><p><span>Newcomer</span><span>5.5 : 5.5</span></p><p><span>Share</span><span>2 of 5</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Ranked by</span><span>You</span></p><p><span>Reference</span><span>TBA-RATIOS-07</span></p></div></div>
+  <div class="facts"><div><p><span>Most breathed</span><span>4:6</span></p><p><span>Runner-up</span><span>5:7</span></p><p><span>Newcomer</span><span>5.5:5.5</span></p><p><span>Share</span><span>2 of 5</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Ranked by</span><span>You</span></p><p><span>Reference</span><span>TBA-RATIOS-07</span></p></div></div>
   <div class="sticker">
     <span class="tag-pill">TOP RATIOS</span>
-    <div class="stack"><p class="num ink"><span data-fit="470">4:6</span><span data-fit="470">5:7</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">4:6</span><span data-fit="470">5:7</span></p></div>
+    <div class="stack"><p class="num ink"><span data-fit="470">4<span class="colon">:</span>6</span><span data-fit="470">5<span class="colon">:</span>7</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">4<span class="colon">:</span>6</span><span data-fit="470">5<span class="colon">:</span>7</span></p></div>
   </div>
   <div class="foot"><span>The Breathing App</span><span>07 / 2026 Wrapped</span></div>
 </section>
@@ -1663,7 +1655,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
       <table>
         <thead><tr><th>Rule</th><th>What it means</th></tr></thead>
         <tbody>
-          <tr><td>One clock</td><td>Time is counted in breaths, not seconds. The ball, the gradient and the type share the same breath. Its ratio is the app's: 5 : 5 or 4 : 6.</td></tr>
+          <tr><td>One clock</td><td>Time is counted in breaths, not seconds. The ball, the gradient and the type share the same breath. Its ratio is the app's: 5:5 or 4:6.</td></tr>
           <tr><td>Beats, then nuances</td><td>Not a wave. A frame is assembled in three key beats, one after the other with a little space between them: the numeral, then the title, then the rule. Each beat is fast at the start and settles. Then the nuances, small, quick and close together: labels, the note, rows, the tag. No bounce, nothing at constant speed.</td></tr>
           <tr><td>In, hold, out</td><td>Parts arrive during an inhale and are all in place at its top. They hold. They leave in the second half of an exhale, in the opposite order: the nuances first, the numeral last.</td></tr>
           <tr><td>Nothing fades</td><td>There is no see-through state anywhere. When tone has to change, the halftone does it: dots grow or shrink.</td></tr>
@@ -2952,7 +2944,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
   /* ---------- captions: what the page measured ---------- */
   function contrastText(s) {
     var is = s.dataset.is || 'white', c = s.dataset.contrast, ok = s.dataset.pass !== '0';
-    return { is: is, c: c, ok: ok, text: is + (c ? ' ' + c + ' : 1' : '') + (ok ? '' : ', too low') };
+    return { is: is, c: c, ok: ok, text: is + (c ? ' ' + c + ':1' : '') + (ok ? '' : ', too low') };
   }
   function captions() {
     var n = { white: 0, black: 0 }, low = null, fails = [], nots = 0, notFails = 0, count = 0;
@@ -2967,11 +2959,11 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
       if (mark === 'not') { nots++; if (!r.ok) notFails++; return; }
       count++; n[r.is]++;
       if (r.c && (low === null || +r.c < low.c)) low = { c: +r.c, name: name, under: s.dataset.under };
-      if (!r.ok) fails.push('"' + name + '" (' + r.is + ' ' + r.c + ' : 1 under ' + s.dataset.under + ')');
+      if (!r.ok) fails.push('"' + name + '" (' + r.is + ' ' + r.c + ':1 under ' + s.dataset.under + ')');
     });
     var rep = document.getElementById('gl-type');
     var text = 'Type check: ' + count + ' frames, white on ' + n.white + ', black on ' + n.black + '. ' +
-      (low ? 'Lowest contrast under text: ' + low.c.toFixed(1) + ' : 1, "' + low.name + '", under ' + low.under + '. ' : '') +
+      (low ? 'Lowest contrast under text: ' + low.c.toFixed(1) + ':1, "' + low.name + '", under ' + low.under + '. ' : '') +
       (fails.length ? 'Too low on ' + fails.length + ': ' + fails.join('; ') + '.' : 'Nothing is too low.') +
       (nots ? ' The ' + nots + ' frames marked NOT are left out of this count (' + notFails + ' too low, on purpose).' : '') +
       (TG.cfg.reduced && !TG.cfg.playing ? ' Motion is off because this computer asks for reduced motion; "Play" turns it on.' : '');
@@ -2998,8 +2990,8 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
       [58, 42, 32].some(function (deg) { var low = G.range(name, G.at(deg), 1); from = deg; bl = (low.min + 0.05) / 0.05; return bl >= 4.5; });
       var up = G.range(name, 0, G.at(27)), wu = 1.05 / (up.max + 0.05);                  // white, on the sky well above the horizon
       if (worst >= 4.5) how = 'Any text, anywhere.';
-      else if (pick === 'black' && bl >= 4.5) how = 'Titles and numerals anywhere. For labels at the top, frame the lower sky (data-top="' + from + '"): black ' + bl.toFixed(1) + ' : 1.';
-      else if (wu >= 4.5) { pick = 'white'; how = 'Only above the bright band: white ' + wu.toFixed(1) + ' : 1 there. Not for a frame with text near the horizon.'; }
+      else if (pick === 'black' && bl >= 4.5) how = 'Titles and numerals anywhere. For labels at the top, frame the lower sky (data-top="' + from + '"): black ' + bl.toFixed(1) + ':1.';
+      else if (wu >= 4.5) { pick = 'white'; how = 'Only above the bright band: white ' + wu.toFixed(1) + ':1 there. Not for a frame with text near the horizon.'; }
       else how = worst >= 3 ? 'Titles and numerals only. No small text on this sky.' : 'No text on this sky. Use it as a band, or inside numerals.';
       facts.push(name + ' ' + pick + ' w' + w.toFixed(1) + ' b' + b.toFixed(1) + ' bl' + bl.toFixed(1) + ' wu' + wu.toFixed(1));
       if (box) {
@@ -3009,7 +3001,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
       }
       if (body) {
         var tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + R.label + '</td><td class="n">' + R.clock + '</td><td>' + pick + '</td><td class="n">' + w.toFixed(1) + ' : 1</td><td class="n">' + b.toFixed(1) + ' : 1</td><td>' + how + '</td>';
+        tr.innerHTML = '<td>' + R.label + '</td><td class="n">' + R.clock + '</td><td>' + pick + '</td><td class="n">' + w.toFixed(1) + ':1</td><td class="n">' + b.toFixed(1) + ':1</td><td>' + how + '</td>';
         body.appendChild(tr);
       }
     });
@@ -3020,7 +3012,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
       if (frame) frame.dataset.fillContrast = ((PAPER_L + 0.05) / (r.max + 0.05)).toFixed(1);
     });
     all('[data-fill-note]').forEach(function (el) {
-      var frame = document.getElementById(el.dataset.fillNote); if (frame && frame.dataset.fillContrast) el.textContent = frame.dataset.fillContrast + ' : 1';
+      var frame = document.getElementById(el.dataset.fillNote); if (frame && frame.dataset.fillContrast) el.textContent = frame.dataset.fillContrast + ':1';
     });
     all('[data-size-of]').forEach(function (el) {                                       // the size a frame's numerals were fitted to
       var line = document.querySelector('#' + el.dataset.sizeOf + ' .hero [data-fit]'); if (line) el.textContent = Math.round(parseFloat(getComputedStyle(line).fontSize));

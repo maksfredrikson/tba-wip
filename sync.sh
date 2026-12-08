@@ -106,6 +106,9 @@ python3 -I tools/noblue.py guide/index.html
 python3 -I tools/distribute.py guide/index.html        # only the rules stay; stops here if the copy cannot be split
 frame guide/index.html --band --width 1120px --pad 48px \
   --back ../ "All pieces" --label "Brand guidelines" --next ../templates/ "Templates"
+# Has the guide lost a frame or a heading since the last commit? It is named here, to look at before pushing: the
+# guide's own self-check only sees the frames that are there (see tools/lost.py).
+git show HEAD:guide/index.html 2>/dev/null | python3 -I tools/lost.py guide/index.html || true
 
 # The templates and the recap. The first set followed version 1 and had its blue ball. If the pictures of the kit's
 # templates show that blue again, nothing is copied from the kit and the old copies are removed.

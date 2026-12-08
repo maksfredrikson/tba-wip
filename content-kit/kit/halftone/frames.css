@@ -150,3 +150,5 @@
 .slide.op .num, .slide.op .num span { text-align: left; }
 .slide.op .num.cover span { -webkit-text-stroke: var(--op-stroke, 0.12em) var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
 .slide.op .stack.solo { --op-stroke: 56px; }   /* one number alone, set as large as fits (840px): the green margin stays the 2-line cover's 56px (0.12em of 470px), it does not grow with the number */
+.overlay.serif .quotes > li:only-child .q { font-size: 64px; line-height: 1.14; letter-spacing: -0.01em; }   /* one quote, Merriweather Light (8 Dec 2026) */
+.slide.op .num span.colon { display: inline; padding: 0; }   /* the ratio colon stays in the line (8 Dec 2026) */
