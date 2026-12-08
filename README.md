@@ -27,7 +27,7 @@ Maksim, 8 Dec 2026: the backgrounds and samples of the sky go on the sky gradien
 
 - `sky/` holds the thirteen skies as backgrounds: under each still the colour of type it takes, then the table of what each sky can carry, then how the guide's frames and the model differ. This is written by hand from the guide's own figures of 8 Dec 2026. If the skies are tuned again, read the figures again.
 - `templates/` holds the templates, the recap, and the route of a piece. A layout belongs in the kit's templates, not in the guide: the page shows whatever the kit holds.
-- `guide/` holds the rules. Its last sections are the store's look, then Photographs, then "Good and not", then the list of what is not decided.
+- `guide/` holds the rules. Its last sections are the store's look, then Photographs, then "Good and not", then the list of what is not decided. It names three types of content, halftone, overprint and the manual with an infographic, and shows frames of each: Maksim asked for the manual type to be in the guide on 8 Dec 2026, so those frames are not layouts to move out.
 
 `tools/distribute.py` makes the guide's copy match, whatever the source holds. It cuts the skies and their table, the table that compares the guide's skies with the model, frames headed "C on the templates", and the section "Making a piece". It moves "The store and the app" and "Photographs" to sit right above "Good and not", numbers the sections again and rewrites every "section NN" in the text. If the source is already laid out this way, it changes nothing. It ends with an error, and `sync.sh` stops, if the copy does not come out as described. It cannot tell a new block that is not a rule: when the guide gains a section, read it and decide where it belongs.
 
@@ -39,7 +39,7 @@ The first screen is the sky with the title on it. The title is Merriweather Blac
 
 The pieces carry no bar and no number. Each is a picture, a title, its state and its buttons, and space keeps them apart. The inner pages name their piece in the top bar, without a number.
 
-The guide's card shows three frames. The third is a page set like a manual, `img/guide-manual.jpg`: `sync.sh` makes it from the kit's picture of the carousel template's instruction plate. The other two were taken by hand from the guide.
+The guide's card shows one frame of each type of content, in the guide's order: halftone, overprint, manual. `sync.sh` makes two of them from the kit: `img/guide-overprint.jpg` is the recap's cover C, and `img/guide-manual.jpg` is the carousel template's instruction plate. The halftone frame, `img/guide-frame-4.jpg`, was taken by hand from the guide.
 
 ## The look
 

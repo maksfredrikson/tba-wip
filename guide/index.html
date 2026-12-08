@@ -746,7 +746,8 @@ html[data-face="mix"] .gl-wrap :is(h1, h2):where(:not(.slide *)) { font-family: 
 .slide.op .num.cover { color: var(--op-accent); -webkit-text-stroke: 0.09em var(--op-accent); opacity: var(--op-veil); }
 .slide.op .stack { place-items: center stretch; }
 .slide.op .num, .slide.op .num span { text-align: left; }
-.slide.op .num.cover span { -webkit-text-stroke: 0.12em var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
+.slide.op .num.cover span { -webkit-text-stroke: var(--op-stroke, 0.12em) var(--op-accent); }   /* on the fitted glyphs, so em is the numeral size */
+.slide.op .stack.solo { --op-stroke: 56px; }   /* one number alone, set as large as fits (840px): the green margin stays the 2-line cover's 56px (0.12em of 470px), it does not grow with the number */
 </style>
 <!-- tba-outside -->
 <style>
@@ -790,7 +791,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <p class="gl-lede">What our pictures look like, what size they are and how they get made. For Sergey, Eddie and Maksim, and for the Claude sessions we work through.</p>
   <div class="gl-status"><p><b>Version 2, set by Maksim.</b> This version rewrites the guide around one idea: a gradient from the app's sky, type on it in one colour, black or white, and halftone where version 1 used the blue ink. Sergey and Eddie have not seen it.</p></div>
   <nav class="gl-nav" aria-label="Sections">
-    <a href="#start">Start here</a><a href="#rules">Rules</a><a href="#gradient">The gradient</a><a href="#parts">Parts</a><a href="#layout">Layout</a><a href="#choose">To choose</a><a href="#motion">Motion</a><a href="#words">Words</a><a href="#sizes">Formats and sizes</a><a href="#store">Store and app</a><a href="#photographs">Photographs</a><a href="#examples">Good and not</a><a href="#open">Not decided</a>
+    <a href="#start">Start here</a><a href="#rules">Rules</a><a href="#gradient">The gradient</a><a href="#parts">Parts</a><a href="#layout">Layout</a><a href="#manual">Manual</a><a href="#choose">To choose</a><a href="#motion">Motion</a><a href="#words">Words</a><a href="#sizes">Formats and sizes</a><a href="#store">Store and app</a><a href="#photographs">Photographs</a><a href="#examples">Good and not</a><a href="#open">Not decided</a>
   </nav>
   <div class="gl-tabs gl-switch" data-key="face" role="tablist" aria-label="The guide in Archivo, or in Merriweather for the big numbers with Archivo for the rest"><span class="gl-lb">The guide in</span><button type="button" role="tab" data-v="a">Archivo</button><button type="button" role="tab" data-v="mix">Merriweather + Archivo</button></div>
   <div class="gl-switch" data-key="play" role="group" aria-label="Motion on this page"><span class="gl-lb">Motion on this page</span><button type="button" data-v="1">Play</button><button type="button" data-v="0">Still</button></div>
@@ -858,10 +859,22 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
         <thead><tr><th>Where it appears</th><th>Look</th><th>Follow</th><th>Start from</th></tr></thead>
         <tbody>
           <tr><td>Instagram posts, carousels, stories, reel covers</td><td>Halftone</td><td>This guideline</td><td><code>carousel-4x5</code>, <code>square-1x1</code>, <code>story-9x16</code>, with the class <code>overlay</code></td></tr>
-          <tr><td>Reels and moving stories</td><td>Halftone, in motion</td><td>Section 07, a proposal</td><td>The same working file</td></tr>
+          <tr><td>Reels and moving stories</td><td>Halftone, in motion</td><td>Section 08, a proposal</td><td>The same working file</td></tr>
           <tr><td>App Store in-app events</td><td>The photograph alone</td><td>No text. Apple also asks for no gradients, so the ground of this look cannot be used here</td><td><code>event-card-16x9</code>, <code>event-detail-9x16</code></td></tr>
           <tr><td>App Store and Google Play screenshots</td><td>The app's own look</td><td>The v8 store set. Not changed by this draft</td><td><code>store-screenshot</code> for drafts, finished in Figma</td></tr>
           <tr><td>Messages inside the app</td><td>The app's own look</td><td>The app itself</td><td>No template yet</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Three types of content</h3>
+      <div class="gl-scroll">
+      <table>
+        <thead><tr><th>Type</th><th>Ground</th><th>Ink</th><th>For</th></tr></thead>
+        <tbody>
+          <tr><td>Halftone</td><td>A real sky, vertical</td><td>Black or white type, dots for the ball and photographs</td><td>Most posts, stories, covers. Sections 03 to 05</td></tr>
+          <tr><td>Overprint</td><td>White</td><td>A number in black, a green copy with a stroke on top. Sans only</td><td>Big numbers, recap covers. Section 07, C</td></tr>
+          <tr><td>Manual</td><td>White</td><td>Black only: thin line figures, numbered steps</td><td>How-tos and figures that explain. Section 06</td></tr>
         </tbody>
       </table>
       </div>
@@ -876,8 +889,8 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
           <tr><td>Grey for the second weight and for labels</td><td>Archivo 400 beside 600, in the same colour. No grey</td></tr>
           <tr><td>The ball: a flat circle in the ink</td><td>The ball: a screen of dots in the frame's colour, never solid</td></tr>
           <tr><td>The tag in the ink</td><td>The tag in the frame's colour</td></tr>
-          <tr><td>Photographs in black and white, or in the ink</td><td>Photographs printed as dots in the frame's colour. A first sketch is in section 11</td></tr>
-          <tr><td>No motion</td><td>Motion on the breath. A proposal, section 07</td></tr>
+          <tr><td>Photographs in black and white, or in the ink</td><td>Photographs printed as dots in the frame's colour. A first sketch is in section 12</td></tr>
+          <tr><td>No motion</td><td>Motion on the breath. A proposal, section 08</td></tr>
           <tr><td colspan="2"><b>Kept as they were:</b> the typeface and its sizes, mono labels, the sleeve layout, the ratio as the mark, the rules for words and pictures, formats and sizes, the store's look, and how a piece is made.</td></tr>
         </tbody>
       </table>
@@ -894,7 +907,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 
     <h3>Type</h3>
     <ol class="gl-rules">
-      <li><p data-serif="&lt;b&gt;Two typefaces, one job each.&lt;/b&gt; Merriweather Black for the big numbers, at its largest optical size. Archivo 600 for the word that matters, Archivo 400 for the rest, all in the same colour. No italics, no third face."><b>One typeface, two weights.</b> Archivo 600 for what matters, Archivo 400 for the rest, both in the same colour. No italics, no third face. A serif option is shown in section 06, for the team to choose.</p></li>
+      <li><p data-serif="&lt;b&gt;Two typefaces, one job each.&lt;/b&gt; Merriweather Black for the big numbers, at its largest optical size. Archivo 600 for the word that matters, Archivo 400 for the rest, all in the same colour. No italics, no third face."><b>One typeface, two weights.</b> Archivo 600 for what matters, Archivo 400 for the rest, both in the same colour. No italics, no third face. A serif option is shown in section 07, for the team to choose.</p></li>
       <li><p><b>Labels in mono capitals.</b> IBM Plex Mono 400, letter spacing +4%, parts separated by a slash.</p></li>
       <li><p data-serif="&lt;b&gt;Big and tight.&lt;/b&gt; On a frame 1080 px wide: numerals 200 to 520 px, titles 72 px, notes 40 px, labels 26 px, margins 60 px, one rule of 4 px. Titles have line height 1 and letter spacing −2%. Numerals, in Merriweather, have 0.98 and −3.5%."><b>Big and tight.</b> On a frame 1080 px wide: numerals 200 to 520 px, titles 72 px, notes 40 px, labels 26 px, margins 60 px, one rule of 4 px. Titles have line height 1 and letter spacing −2%. Numerals have 0.9 and −3%.</p></li>
       <li><p><b>The ratio is the mark.</b> 5:5 and 4:6 are set like catalogue numbers, and releases are numbered: TBA 014.</p></li>
@@ -1036,7 +1049,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
         <li><b>Stretch the low sky.</b> A dusk does all its changing in the last ten degrees above the horizon. <code>data-curve="4"</code> gives those degrees most of the frame and keeps the top dark for the labels. The cover does this. Left out, the curve is 1.5, the sky model's own.</li>
         <li><b>Zoom in.</b> <code>data-top="58"</code> puts the top edge of the frame 58° above the horizon, not straight overhead. On a daytime sky it leaves out the deep blue overhead, which is too dark for black labels.</li>
         <li><b>The horizon is the bottom edge.</b> The sky always runs down to the horizon at the foot of the frame. Nothing below the horizon is drawn.</li>
-        <li><b>Turn.</b> A frame may go from one sky to another, but only while no text is on it. See section 07.</li>
+        <li><b>Turn.</b> A frame may go from one sky to another, but only while no text is on it. See section 08.</li>
       </ul>
 
       <h3>The filter: smudge and grain</h3>
@@ -1321,11 +1334,118 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 06 TO CHOOSE ================================================= -->
+<!-- ================================================= 06 MANUAL ================================================= -->
+<section class="gl-sec" id="manual">
+  <div class="gl-wrap">
+    <div class="gl-only">
+      <div class="gl-sechead"><span class="gl-lb">06</span><span class="gl-lb">The third type of content</span></div>
+      <h2>Manual, with an infographic</h2>
+      <p class="gl-lede">Frames drawn like a page of an instruction manual: a figure in thin black lines, numbered callouts, arrows that measure, a <code>FIG.</code> caption. They explain one thing, such as how to breathe a ratio or what one practice is, and they break up the round geometry of the ball and the loud type.</p>
+      <div class="gl-cols">
+        <div>
+          <h3>Rules</h3>
+          <ul>
+            <li>White ground, black only. No sky, no dots, no green, so it never reads as overprint.</li>
+            <li>One figure per frame, in three line weights: 3 px for the thing, 1.5 px for measures and leaders, dashed for what moves.</li>
+            <li>Numbered callouts in circles, explained in the caption under the figure, in mono capitals.</li>
+            <li>Steps are numbered, three at most, one word or a short phrase under each.</li>
+            <li>The sleeve layout stays: label row, title in two weights, the figure in the free middle, one or two sentences, the rule and the tag. A number may take the foot.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Making one</h3>
+          <p>Add the class <code>opt</code> to a sleeve frame and draw the figure as an inline SVG with the classes <code>t</code> (line), <code>h</code> (thin), <code>d</code> (dashed), <code>c</code> (callout) and <code>k</code> (dot). The three frames below are in <code>kit/templates/carousel-4x5.html</code> as slides 05, 08 and 09.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gl-frames">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#14161A" stroke-width="1.6"/></marker></defs>
+</svg>
+
+<section class="slide sleeve opt" data-name="manual, instruction plate">
+  <div class="top"><span class="label">HOW TO 02</span><span class="label">5.5 : 5.5</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Resonance<br><b>in three steps</b></h2></div>
+  <div class="mid">
+    <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Figure 2: open the app, breathe in as the ball grows, breathe out as it shrinks">
+      <!-- 1: the phone -->
+      <rect class="t" x="40" y="70" width="200" height="300" rx="26"/>
+      <line class="h" x1="110" y1="92" x2="170" y2="92"/>
+      <circle class="t" cx="140" cy="220" r="46"/>
+      <!-- 2: in -->
+      <circle class="t" cx="480" cy="220" r="52"/><circle class="d" cx="480" cy="220" r="118"/>
+      <line class="h" x1="480" y1="162" x2="480" y2="112" marker-end="url(#ar)"/><line class="h" x1="480" y1="278" x2="480" y2="328" marker-end="url(#ar)"/>
+      <line class="h" x1="422" y1="220" x2="372" y2="220" marker-end="url(#ar)"/><line class="h" x1="538" y1="220" x2="588" y2="220" marker-end="url(#ar)"/>
+      <!-- 3: out -->
+      <circle class="d" cx="820" cy="220" r="118"/><circle class="t" cx="820" cy="220" r="52"/>
+      <line class="h" x1="820" y1="104" x2="820" y2="156" marker-end="url(#ar)"/><line class="h" x1="820" y1="336" x2="820" y2="284" marker-end="url(#ar)"/>
+      <line class="h" x1="704" y1="220" x2="756" y2="220" marker-end="url(#ar)"/><line class="h" x1="936" y1="220" x2="884" y2="220" marker-end="url(#ar)"/>
+      <!-- callouts -->
+      <circle class="c" cx="40" cy="28" r="22"/><text x="40" y="36" text-anchor="middle">1</text>
+      <circle class="c" cx="380" cy="28" r="22"/><text x="380" y="36" text-anchor="middle">2</text>
+      <circle class="c" cx="720" cy="28" r="22"/><text x="720" y="36" text-anchor="middle">3</text>
+      <text x="140" y="412" text-anchor="middle">OPEN</text><text x="480" y="412" text-anchor="middle">IN AS IT GROWS</text><text x="820" y="412" text-anchor="middle">OUT AS IT SHRINKS</text>
+    </svg>
+    <div class="figcap"><span class="label s">FIG. 2  RESONANCE BREATHING</span><span class="label s">5.5 S IN  5.5 S OUT</span></div>
+  </div>
+  <div class="bottom"><p class="note">Ten minutes. Nothing else to do.<br>The ball keeps the time for you.</p></div>
+  <div class="rule"></div>
+  <p class="label tag">FREE AT 5:5</p>
+</section>
+
+<section class="slide sleeve opt" data-name="manual, number with a figure">
+  <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Practices<br><b>you completed</b></h2></div>
+  <div class="mid">
+    <svg class="fig" viewBox="0 0 960 300" role="img" aria-label="Figure 1: one breath, 4 seconds in, 6 seconds out">
+      <line class="h" x1="0" y1="210" x2="960" y2="210"/>
+      <path class="t" d="M20 210 C 120 210, 250 40, 384 40 C 520 40, 700 210, 940 210"/>
+      <line class="d" x1="384" y1="40" x2="384" y2="210"/>
+      <line class="h" x1="20" y1="250" x2="384" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line class="h" x1="384" y1="250" x2="940" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line class="h" x1="20" y1="226" x2="20" y2="266"/><line class="h" x1="384" y1="226" x2="384" y2="266"/><line class="h" x1="940" y1="226" x2="940" y2="266"/>
+      <text x="202" y="290" text-anchor="middle">IN 4 S</text><text x="662" y="290" text-anchor="middle">OUT 6 S</text>
+      <line class="h" x1="384" y1="40" x2="470" y2="0"/><circle class="c" cx="490" cy="0" r="20"/><text x="490" y="8" text-anchor="middle">1</text>
+      <line class="h" x1="660" y1="128" x2="740" y2="80"/><circle class="c" cx="760" cy="70" r="20"/><text x="760" y="78" text-anchor="middle">2</text>
+      <circle class="k" cx="384" cy="40" r="7"/>
+    </svg>
+    <div class="figcap"><span class="label s">FIG. 1  ONE PRACTICE, ONE BREATH</span><span class="label s">1 TOP  2 EXHALE</span></div>
+  </div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">837,509</span></p>
+    <p class="note">One finished practice every 35 seconds,<br>all year long. You kept showing up.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">JAN – DEC</p>
+</section>
+
+<section class="slide sleeve opt" data-name="manual, list">
+  <div class="top"><span class="label">SHIPPED 13</span><span class="label">2026</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">New this year,<br><b>built for you</b></h2></div>
+  <div class="mid">
+    <ul class="tracks">
+      <li>New sound engine: Bright &amp; Warm</li>
+      <li>Personal Ratio</li>
+      <li>5.5 resonance breathing</li>
+      <li>Reminders</li>
+      <li>Space &amp; Air sounds</li>
+    </ul>
+  </div>
+  <div class="bottom"><p class="note">Made by a small band.<br>You were the reason for every track.</p></div>
+  <div class="rule"></div>
+  <p class="label tag">2026</p>
+</section>
+<aside class="gl-note gl-only"><p>An instruction, a number with its figure, a list. Black on white, and nothing else.</p></aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= 07 TO CHOOSE ================================================= -->
 <section class="gl-sec" id="choose">
   <div class="gl-wrap">
     <div class="gl-only">
-      <div class="gl-sechead"><span class="gl-lb">06</span><span class="gl-lb">For the team to choose</span></div>
+      <div class="gl-sechead"><span class="gl-lb">07</span><span class="gl-lb">For the team to choose</span></div>
       <h2>The main typeface: Archivo or Merriweather</h2>
       <p>The guide comes in two versions, so the team can choose: the tabs at the top of the page, <b>Archivo</b> and <b>Merriweather + Archivo</b>, set every example frame and the page itself in one system or the other. The second is option D below: Merriweather Black for the big numbers, Archivo for every word, IBM Plex Mono for labels. On a gradient nothing else changes: the halftone rule holds, and colour never goes on a gradient. The light green appears only on white, and only as overprint: a frame's number in black Archivo, and a copy of it on top in green, stroked so it runs past the black (frames C below). The frames in this section stay as they are, so A, B and D can be compared side by side.</p>
       <h3>A. Archivo, as approved on 26 Nov</h3>
@@ -1489,7 +1609,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="facts"><div><p><span>Practices</span><span>837,509</span></p><p><span>People</span><span>112,849</span></p><p><span>Breaths</span><span>35M+</span></p><p><span>Minutes</span><span>6.6M</span></p></div><div><p><span>Practice</span><span>Breathing</span></p><p><span>Year</span><span>2026</span></p><p><span>Made with</span><span>Love</span></p><p><span>Reference</span><span>TBA-WRAPPED</span></p></div></div>
   <div class="sticker">
     <span class="tag-pill">WRAPPED</span>
-    <div class="stack"><p class="num ink"><span data-fit="470">20</span><span data-fit="470">26</span></p><p class="num cover" aria-hidden="true"><span data-fit="470">20</span><span data-fit="470">26</span></p></div>
+    <div class="stack solo"><p class="num ink"><span data-fit="840">26</span></p><p class="num cover" aria-hidden="true"><span data-fit="840">26</span></p></div>
   </div>
   <div class="foot"><span>The Breathing App</span><span>Swipe →</span></div>
 </section>
@@ -1531,11 +1651,11 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 07 MOTION ================================================= -->
+<!-- ================================================= 08 MOTION ================================================= -->
 <section class="gl-sec" id="motion">
   <div class="gl-wrap">
     <div class="gl-only">
-      <div class="gl-sechead"><span class="gl-lb">07</span><span class="gl-lb">A proposal</span></div>
+      <div class="gl-sechead"><span class="gl-lb">08</span><span class="gl-lb">A proposal</span></div>
       <h2>Motion runs on the breath</h2>
       <p>The app has one movement: a breath. The proposal is that reels and moving stories have no other clock. The three frames below run on it now, in this page.</p>
       <div class="gl-switch" data-key="breath" role="group" aria-label="Length of one breath"><span class="gl-lb">One breath</span><button type="button" data-v="10">10 s, the app's pace</button><button type="button" data-v="5">5 s, for reels</button></div>
@@ -1628,10 +1748,10 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 08 WORDS ================================================= -->
+<!-- ================================================= 09 WORDS ================================================= -->
 <section class="gl-sec" id="words">
   <div class="gl-wrap gl-only">
-    <div class="gl-sechead"><span class="gl-lb">08</span><span class="gl-lb">Kept from version 1</span></div>
+    <div class="gl-sechead"><span class="gl-lb">09</span><span class="gl-lb">Kept from version 1</span></div>
     <h2>Words</h2>
     <div class="gl-cols">
       <div class="gl-do">
@@ -1659,10 +1779,10 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 09 SIZES ================================================= -->
+<!-- ================================================= 10 SIZES ================================================= -->
 <section class="gl-sec" id="sizes">
   <div class="gl-wrap gl-only">
-    <div class="gl-sechead"><span class="gl-lb">09</span><span class="gl-lb">Kept from version 1 / checked 7 Dec 2026</span></div>
+    <div class="gl-sechead"><span class="gl-lb">10</span><span class="gl-lb">Kept from version 1 / checked 7 Dec 2026</span></div>
     <h2>Formats and sizes</h2>
     <div class="gl-scroll">
     <table>
@@ -1684,10 +1804,10 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 10 STORE AND APP ================================================= -->
+<!-- ================================================= 11 STORE AND APP ================================================= -->
 <section class="gl-sec" id="store">
   <div class="gl-wrap gl-only">
-    <div class="gl-sechead"><span class="gl-lb">10</span><span class="gl-lb">Not changed by this draft</span></div>
+    <div class="gl-sechead"><span class="gl-lb">11</span><span class="gl-lb">Not changed by this draft</span></div>
     <h2>The store and the app</h2>
     <div class="gl-cols">
       <div>
@@ -1709,11 +1829,11 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 11 PHOTOGRAPHS ================================================= -->
+<!-- ================================================= 12 PHOTOGRAPHS ================================================= -->
 <section class="gl-sec" id="photographs">
   <div class="gl-wrap">
     <div class="gl-only">
-      <div class="gl-sechead"><span class="gl-lb">11</span><span class="gl-lb">Pictures</span></div>
+      <div class="gl-sechead"><span class="gl-lb">12</span><span class="gl-lb">Pictures</span></div>
       <h2>Photographs</h2>
       <div class="gl-cols">
         <div class="gl-do">
@@ -1799,11 +1919,11 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 12 GOOD AND NOT ================================================= -->
+<!-- ================================================= 13 GOOD AND NOT ================================================= -->
 <section class="gl-sec" id="examples">
   <div class="gl-wrap">
     <div class="gl-only">
-      <div class="gl-sechead"><span class="gl-lb">12</span><span class="gl-lb">Pairs</span></div>
+      <div class="gl-sechead"><span class="gl-lb">13</span><span class="gl-lb">Pairs</span></div>
       <h2>Good and not</h2>
       <p>Each pair is the same slide twice. The figure under a frame is what this page measured under its text.</p>
     </div>
@@ -1924,17 +2044,17 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   </div>
 </section>
 
-<!-- ================================================= 13 NOT DECIDED ================================================= -->
+<!-- ================================================= 14 NOT DECIDED ================================================= -->
 <section class="gl-sec" id="open">
   <div class="gl-wrap gl-only">
-    <div class="gl-sechead"><span class="gl-lb">13</span><span class="gl-lb">Open</span></div>
+    <div class="gl-sechead"><span class="gl-lb">14</span><span class="gl-lb">Open</span></div>
     <h2>Not decided yet</h2>
     <div class="gl-cols">
       <ul>
         <li><b>This draft as a whole.</b> Maksim proposes it. Sergey and Eddie have not seen it.</li>
-        <li><b>The main typeface.</b> Archivo or Merriweather, section 06.</li>
-        <li><b>The crafty second face.</b> Real photographs printed as dots, section 11. A first sketch only.</li>
-        <li><b>Motion.</b> A proposal, section 07. No video has been made.</li>
+        <li><b>The main typeface.</b> Archivo or Merriweather, section 07.</li>
+        <li><b>The crafty second face.</b> Real photographs printed as dots, section 12. A first sketch only.</li>
+        <li><b>Motion.</b> A proposal, section 08. No video has been made.</li>
         <li><b>The type's own moves.</b> “No moving shapes” is applied here to the gradient and the ball. The rule and the bars still draw in from the left. If that is too much movement, they can develop from dots.</li>
         <li><b>The sky inside the app.</b> The frames here use 13 fixed moments. Whether a post should use the sky of the hour it is published at is open.</li>
         <li><b>The filter.</b> New on 7 Dec, section 03. It stops at 0.35, so the sky always runs top to bottom. How much of it a still should carry, and whether it should breathe, are open. It is not in the sky model yet.</li>

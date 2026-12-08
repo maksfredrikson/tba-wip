@@ -6,7 +6,7 @@
 #   og/sky-gradient     -> sky/           the demo, the library, sample stills and videos
 #   TBA/ASO/ContentKit  -> guide/         the content guide: only its rules, with the site's bar put round it
 #                       -> content-kit/   the kit with its templates, the recap working files, and pictures of both
-#                       -> img/           one frame of the carousel template for the front page (guide-manual.jpg)
+#                       -> img/           two frames for the front page: the recap's overprint cover and the carousel's manual plate
 #
 # It never changes the sources. Pages written by hand are not touched: index.html, site.css, sky/index.html,
 # templates/index.html and guide-halftone/index.html (the guide's old address, which forwards to guide/).
@@ -150,9 +150,13 @@ else
   for f in "$B"/single/*_receipt_*.png; do
     [ -f "$f" ] && jpg "$f" content-kit/sheets/recap_receipt.jpg 900
   done
-  # the front page's card for the guide shows one frame set like a manual: the carousel's instruction plate
+  # The front page's card for the guide shows one frame of each type of content. Two of them come from the kit:
+  # overprint is the recap's cover C, and the manual is the carousel's instruction plate.
+  for f in "$B"/covers/*_03-C.png; do
+    [ -f "$f" ] && jpg "$f" img/guide-overprint.jpg 640
+  done
   jpg "$T/carousel-4x5_09-instruction-plate.png" img/guide-manual.jpg 640
-  python3 -I tools/noblue.py content-kit/sheets/*.jpg img/guide-manual.jpg          # stops here if a picture still shows the blue
+  python3 -I tools/noblue.py content-kit/sheets/*.jpg $(ls img/guide-overprint.jpg img/guide-manual.jpg 2>/dev/null)   # stops here if a picture still shows the blue
 fi
 
 # The kit shows its frames small with zoom. Safari draws no text under 9 px when zoom made it that small, so on an
