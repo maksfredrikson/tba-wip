@@ -687,6 +687,18 @@ html.overview .gl-panel { zoom: 0.46; }
 .opt .photo img { filter: none !important; }        /* a photograph on white is in colour, or printed as halftone: never black and white */
 .opt .display.d-xl { font-size: 150px; }
 .opt .display.d-xl { line-height: 0.86; }
+
+/* the two versions of the guide, as tabs at the top: Archivo and Merriweather (?tab=merriweather or #merriweather) */
+.gl-tabs { margin-top: 22px; }
+.gl-tabs button { font-size: 14px; padding: 0 18px; height: 40px; }
+.gl-tabs button[aria-pressed="true"] { background: #000; color: #fff; }
+/* the parts panels must fit their card: 1080 px at .4 is 432 px, under the card's 440 px minimum */
+@media (max-width: 1180px) and (min-width: 761px) { html.overview .gl-panel { --tba-t: 0.97776; zoom: 0.4091; transform: scale(0.97776); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } }
+.opt .display.d-xl { font-size: 128px; }
+.opt .display.d-xl { margin-bottom: 22px; }   /* Merriweather keeps a deep space under its letters: lift the line so that space stays in the safe area */
+
+/* the tabs on a phone: the label on its own line, the two tabs together under it */
+@media (max-width: 760px) { .gl-tabs > .gl-lb { flex-basis: 100%; margin: 0 0 6px; } }
 </style>
 <!-- tba-outside -->
 <style>
@@ -732,7 +744,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <nav class="gl-nav" aria-label="Sections">
     <a href="#start">Start here</a><a href="#rules">Rules</a><a href="#gradient">The gradient</a><a href="#parts">Parts</a><a href="#layout">Layout</a><a href="#photographs">Photographs</a><a href="#choose">To choose</a><a href="#motion">Motion</a><a href="#words">Words</a><a href="#sizes">Formats and sizes</a><a href="#examples">Good and not</a><a href="#store">Store and app</a><a href="#open">Not decided</a><a href="#making">Making a piece</a>
   </nav>
-  <div class="gl-switch" data-key="face" role="group" aria-label="Main typeface of the frames on this page"><span class="gl-lb">Numerals</span><button type="button" data-v="a">Archivo</button><button type="button" data-v="mix">Merriweather</button></div>
+  <div class="gl-tabs gl-switch" data-key="face" role="tablist" aria-label="The guide, set in one face or the other"><span class="gl-lb">The guide in</span><button type="button" role="tab" data-v="a">Archivo</button><button type="button" role="tab" data-v="serif">Merriweather</button></div>
   <div class="gl-switch" data-key="play" role="group" aria-label="Motion on this page"><span class="gl-lb">Motion on this page</span><button type="button" data-v="1">Play</button><button type="button" data-v="0">Still</button></div>
 </header>
 
@@ -834,9 +846,9 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 
     <h3>Type</h3>
     <ol class="gl-rules">
-      <li><p><b>One typeface, two weights.</b> Archivo 600 for what matters, Archivo 400 for the rest, both in the same colour. No italics, no third face. A serif option is shown in section 07, for the team to choose.</p></li>
+      <li><p data-serif="&lt;b&gt;One typeface, two weights.&lt;/b&gt; Merriweather 700 for what matters, Merriweather 300 for the rest, both in the same colour. No italics, no third face. Archivo is the other choice: the Archivo tab at the top of the page."><b>One typeface, two weights.</b> Archivo 600 for what matters, Archivo 400 for the rest, both in the same colour. No italics, no third face. A serif option is shown in section 07, for the team to choose.</p></li>
       <li><p><b>Labels in mono capitals.</b> IBM Plex Mono 400, letter spacing +4%, parts separated by a slash.</p></li>
-      <li><p><b>Big and tight.</b> On a frame 1080 px wide: numerals 200 to 520 px, titles 72 px, notes 40 px, labels 26 px, margins 60 px, one rule of 4 px. Titles have line height 1 and letter spacing −2%. Numerals have 0.9 and −3%.</p></li>
+      <li><p data-serif="&lt;b&gt;Big and tight.&lt;/b&gt; On a frame 1080 px wide: numerals 200 to 520 px, titles 62 px, notes 36 px, labels 26 px, margins 60 px, one rule of 4 px. Titles have line height 1.14 and letter spacing −1.2%. Numerals have 0.98 and −3.5%."><b>Big and tight.</b> On a frame 1080 px wide: numerals 200 to 520 px, titles 72 px, notes 40 px, labels 26 px, margins 60 px, one rule of 4 px. Titles have line height 1 and letter spacing −2%. Numerals have 0.9 and −3%.</p></li>
       <li><p><b>The ratio is the mark.</b> 5:5 and 4:6 are set like catalogue numbers, and releases are numbered: TBA 014.</p></li>
     </ol>
 
@@ -844,13 +856,13 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
       <div class="slide sleeve overlay gl-panel" data-colour="auto" data-ground="sky-night">
         <div class="top"><span class="label">TYPE</span><span class="label" data-swap="BLACK #000000">WHITE #FFFFFF</span></div>
         <div class="rule"></div>
-        <p class="label s cap first">NUMERAL / ARCHIVO 600 / 200 TO 520 PX / LINE 0.9 / TRACKING −3%</p>
+        <p class="label s cap first" data-serif="NUMERAL / MERRIWEATHER 700 / 200 TO 520 PX / LINE 0.98 / TRACKING −3.5%">NUMERAL / ARCHIVO 600 / 200 TO 520 PX / LINE 0.9 / TRACKING −3%</p>
         <p class="hero">6.6M</p>
-        <p class="label s cap">TITLE / ARCHIVO 400 AND 600 / 72 PX / LINE 1.0</p>
+        <p class="label s cap" data-serif="TITLE / MERRIWEATHER 300 AND 700 / 62 PX / LINE 1.14">TITLE / ARCHIVO 400 AND 600 / 72 PX / LINE 1.0</p>
         <p class="title wide">Minutes <b>you spent breathing</b></p>
-        <p class="label s cap">NOTE / ARCHIVO 400 / 40 PX / LINE 1.2</p>
+        <p class="label s cap" data-serif="NOTE / MERRIWEATHER 300 / 36 PX / LINE 1.32">NOTE / ARCHIVO 400 / 40 PX / LINE 1.2</p>
         <p class="note" style="margin-top:0">111,000 hours. Or 12.7 years of calm.</p>
-        <p class="label s cap">QUOTE / ARCHIVO 600 / 46 PX / LINE 1.1</p>
+        <p class="label s cap" data-serif="QUOTE / MERRIWEATHER 300 / 40 PX / LINE 1.24">QUOTE / ARCHIVO 600 / 46 PX / LINE 1.1</p>
         <ul class="quotes"><li><p class="q">“Like instant magic”</p></li></ul>
         <p class="label s cap">LABEL / IBM PLEX MONO 400 / 26 PX / CAPITALS / TRACKING +4%</p>
         <p class="label">MINUTES 05 / TOGETHER</p>
@@ -1175,7 +1187,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
       </article>
 
       <article class="gl-card">
-        <div class="slide sleeve overlay gl-panel" data-colour="auto" data-ground="sky-night">
+        <div class="slide sleeve overlay gl-panel" data-colour="auto" data-ground="paper">
           <div class="mid"><canvas class="ht-band"></canvas></div>
         </div>
         <h3>Band of dots</h3><p>A field of dots across the free middle, from edge to edge. It swells with the inhale.</p>
@@ -1384,7 +1396,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
     <div class="gl-only">
       <div class="gl-sechead"><span class="gl-lb">07</span><span class="gl-lb">For the team to choose</span></div>
       <h2>The main typeface: Archivo or Merriweather</h2>
-      <p>The <b>Numerals</b> switch at the top of the page sets the big numerals of every example frame in Archivo or in Merriweather Black (largest optical size, high contrast). Every other line stays Archivo. On a gradient nothing else changes: the halftone rule holds, and colour never goes on a gradient. The light green appears only on white, and only as overprint, exactly over Merriweather type (frames C below).</p>
+      <p>The guide comes in two versions, so the team can choose: the tabs at the top of the page, <b>Archivo</b> and <b>Merriweather</b>, set every example frame on the page in one face or the other (Merriweather Light for lines, Bold for the word that matters and for numerals; labels stay in IBM Plex Mono). On a gradient nothing else changes: the halftone rule holds, and colour never goes on a gradient. The light green appears only on white, and only as overprint, exactly over Merriweather type (frames C below). The frames in this section stay as they are, so A, B and D can be compared side by side.</p>
       <h3>A. Archivo, as approved on 26 Nov</h3>
       <p>Archivo 600 for the word that matters and for numerals, Archivo 400 for the rest.</p>
     </div>
@@ -2884,6 +2896,8 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
   var TG = window.TG, root = document.documentElement, PAPER_L = 0.955;
   function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   function slides() { return all('section.slide.overlay'); }
+  /* paper is always light: a frame on paper prints in black, also when it holds no text to measure (a band, a ball) */
+  all('.overlay[data-ground="paper"]').forEach(function (f) { if (!f.dataset.colour || f.dataset.colour === 'auto') f.dataset.colour = 'black'; });
 
   /* ---------- a photograph as dots ---------- */
   var CELL = 20;
@@ -3070,8 +3084,12 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
     state.face = v;
     all('.overlay').forEach(function (f) {
       if (f.closest('#choose')) return;
-      f.classList.toggle('mix', v === 'mix');
+      f.classList.toggle('mix', v === 'mix'); f.classList.toggle('serif', v === 'serif');
       all('[data-fit]', f).forEach(refit);
+    });
+    all('[data-serif]').forEach(function (el) {            // text that names the face follows the tab
+      if (el.dataset.archivo === undefined) el.dataset.archivo = el.innerHTML;
+      el.innerHTML = v === 'serif' ? el.dataset.serif : el.dataset.archivo;
     });
     if (TG.overlay) { TG.overlay.measure(); TG.overlay.recolour(); }
     document.documentElement.dataset.face = v;
@@ -3084,7 +3102,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
     var key = b.parentNode.dataset.key, v = b.dataset.v; state[key] = v;
     if (key === 'play') TG.play(v === '1');
     if (key === 'breath') TG.cfg.breath = parseFloat(v);
-    if (key === 'face') face(v);
+    if (key === 'face') { face(v); try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&](tab|face)=[^&]*/g, '').replace(/^&/, '?') + (v === 'serif' ? '#merriweather' : '#archivo')); } catch (e) {} }
     press(); TG.refresh();
   });
 
@@ -3094,7 +3112,9 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-pair]'), function 
     all('aside.gl-note').forEach(function (note) { var fig = note.previousElementSibling; if (fig && fig.classList.contains('kit-fig')) fig.appendChild(note); });   /* each note goes under its frame */
     skies();
     scores.forEach(drawScore);
-    var f0 = new URLSearchParams(location.search).get('face'); if (f0 === 'serif' || f0 === 'mix') face(f0);
+    /* open on a tab: ?tab=merriweather or #merriweather (also ?face=serif). ?tab=archivo or nothing: Archivo */
+    var qs = new URLSearchParams(location.search), f0 = (qs.get('tab') || qs.get('face') || location.hash.slice(1) || '').toLowerCase();
+    if (f0 === 'merriweather' || f0 === 'serif') face('serif'); else if (f0 === 'mix') face('mix');
     press(); captions();
   });
 })();

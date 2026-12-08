@@ -14,7 +14,7 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
 | `sky/` | Sky gradient: demo, stills, video, snippet | Page written by hand. Demo, library and media copied from the sky gradient folder |
 | `guide/` | The content guide, version 1, the one in force | Copied from the content kit, with the site's bar put round it |
-| `guide-halftone/` | The halftone draft of version 2 of the guide. A proposal, not approved | Copied from the kit's exploration `2026-12_halftone-guideline` as it stood when `sync.sh` last ran. The eight reference pictures by other people are left out: a description and a link stand in their place |
+| `guide-halftone/` | The halftone draft of version 2 of the guide. A proposal, not approved. It has two tabs for the typeface, which a link can open: `#archivo` and `#merriweather` | Copied from the kit's exploration `2026-12_halftone-guideline` as it stood when `sync.sh` last ran. The eight reference pictures by other people are left out: a description and a link stand in their place |
 | `templates/` | Templates and the first batch | Page written by hand. `content-kit/` holds the copied templates, working files, explorations and contact sheets |
 
 ## The look
