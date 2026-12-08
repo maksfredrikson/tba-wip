@@ -1,0 +1,153 @@
+/* The Breathing App: content kit styles. Link this file and kit.js from every working file.
+   Values live in tokens.css. Rules and examples: ../guide/guide.html */
+
+/* Archivo and IBM Plex Mono load from Google Fonts until their files are added to kit/fonts/
+   (then replace this line with @font-face rules like the ones below). */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400&family=Merriweather:wght@700;900&display=block");
+@import url("tokens.css");
+
+@font-face { font-family: "Lato"; font-weight: 300; src: url("fonts/Lato-Light.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 400; src: url("fonts/Lato-Regular.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 700; src: url("fonts/Lato-Bold.ttf"); }
+@font-face { font-family: "Lato"; font-weight: 900; src: url("fonts/Lato-Black.ttf"); }
+@font-face { font-family: "Merriweather"; font-weight: 300; src: url("fonts/Merriweather-Light.ttf"); }
+@font-face { font-family: "Merriweather"; font-weight: 400; src: url("fonts/Merriweather-Regular.ttf"); }
+
+/* ---------- page modes (set by kit.js) ----------
+   file.html            overview: every slide at half size, numbered, with the self-check report
+   file.html?slide=3    one slide at exact pixel size (this is what render.sh photographs)
+   file.html?sheet=1    contact sheet */
+html, body { margin: 0; background: #D9D8D2; }
+html.single, html.single body { width: var(--w); height: var(--h); overflow: hidden; background: var(--paper); }
+html.single .slide:not(.is-current) { display: none; }
+html.overview body { display: flex; flex-wrap: wrap; gap: 28px; padding: 28px; align-items: flex-start; }
+html.overview .slide { zoom: .5; }
+html.sheet body { display: grid; grid-template-columns: repeat(6, calc(var(--w) * .25)); gap: 24px; padding: 24px; width: max-content; }
+html.sheet .slide { --tba-t: 0.6111; zoom: 0.4091; transform: scale(0.6111); transform-origin: 0 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.kit-fig { margin: 0; }
+.kit-fig figcaption { font: 13px/1.5 Menlo, monospace; color: #55575C; margin-top: 6px; }
+.kit-fig.has-issue figcaption { color: #B3261E; }
+#kit-report { flex-basis: 100%; font: 13px/1.6 Menlo, monospace; color: #14161A; background: #fff; padding: 14px 18px; margin: 0; white-space: pre-wrap; }
+html.single #kit-report, html.sheet #kit-report { display: none; }
+
+/* ---------- the frame ---------- */
+.slide {
+  width: var(--w); height: var(--h);
+  position: relative; overflow: hidden; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  padding: var(--m);
+  background: var(--paper); color: var(--black);
+  font-family: var(--font-display); font-weight: 400;
+  -webkit-font-smoothing: antialiased; font-kerning: normal; text-rendering: geometricPrecision;
+  isolation: isolate;
+}
+.slide *, .slide *::before, .slide *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.slide ul, .slide ol { list-style: none; }
+.slide b, .slide strong { font-weight: 600; }
+.slide:not(.calm) i, .slide:not(.calm) em { font-style: normal; }   /* loud: no italics, ever */
+.slide.warm { background: var(--paper-warm); }
+.slide.story { padding: 250px var(--m) 340px; }        /* keeps type clear of the Instagram interface */
+.story.sleeve { --d: calc(60px + var(--k, .5) * 400px); }
+
+/* ---------- LOUD: the parts ---------- */
+.label { font: 400 var(--label)/1.3 var(--font-label); letter-spacing: var(--track-label); text-transform: uppercase; white-space: nowrap; }
+.label.s { font-size: var(--label-s); }
+.label.wrap { white-space: normal; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; position: relative; z-index: 2; flex: none; }
+
+.display { font-weight: 600; line-height: 1; letter-spacing: var(--track-display); margin-left: -4px; }
+.d-xl { font-size: var(--d-xl); } .d-l { font-size: var(--d-l); } .d-m { font-size: var(--d-m); } .d-s { font-size: var(--d-s); }
+.second { font-weight: 400; color: var(--grey); }      /* the second weight: regular, grey */
+.text { font-size: var(--text); line-height: 1.2; }
+.grey { color: var(--grey); } .ink { color: var(--ink); } .on-ink { color: var(--white); }
+
+.rule { height: var(--rule); background: currentColor; flex: none; }
+.ball { border-radius: 50%; background: var(--ink); flex: none; }
+.spacer { flex: 1; min-height: 0; }
+.bleed { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bleed.back { z-index: -1; }                           /* a picture or halftone behind the type */
+.over { position: relative; z-index: 1; }
+
+/* photographs: real people, natural light; printed in black or in the one ink */
+.photo { position: relative; overflow: hidden; flex: none; background: var(--black); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo.bw img { filter: grayscale(1) contrast(1.15); }
+.photo.one-ink { background: var(--ink); isolation: isolate; }
+.photo.one-ink img { filter: grayscale(1) contrast(1.1) brightness(.9); mix-blend-mode: screen; }   /* lights stay a pale blue, never paper white */
+.photo.bleed { position: absolute; }
+
+/* halftone field: <canvas class="bleed" data-halftone data-stops="0:1, .4:.5, .65:.08, 1:.14"> drawn by kit.js */
+canvas[data-halftone] { color: var(--ink); }
+
+/* ---------- LOUD: the sleeve layout ----------
+   label row / title beside the ball / free middle / number, note, rows / rule / tag
+   The ball grows with --k (0 to 1). With data-motif on <body>, kit.js sets --k per slide so the
+   ball swells toward the middle of a carousel and settles by the end: one breath. */
+.sleeve { --d: calc(48px + var(--k, .5) * 312px); }
+.sleeve .head { position: relative; margin-top: 30px; min-height: var(--d); flex: none; }
+.sleeve .head .ball { position: absolute; right: 0; top: 0; width: var(--d); height: var(--d); }
+.sleeve .title { font-size: 72px; line-height: 1; letter-spacing: var(--track-display); font-weight: 400; color: var(--grey); max-width: calc(100% - var(--d) - 40px); margin-left: -3px; text-wrap: balance; }
+.sleeve .title b { color: var(--black); }
+.sleeve .title.plain { color: var(--black); }
+.sleeve .title.on-ink { color: var(--white); }
+.sleeve .mid { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 28px 0; }
+.sleeve .bottom { flex: none; }
+.sleeve .hero { font-weight: 600; line-height: .9; letter-spacing: -0.03em; font-size: 320px; margin-left: -0.02em; }
+.sleeve .hero span { display: block; }
+.sleeve .sub { font-size: 56px; line-height: 1.1; letter-spacing: var(--track-display); color: var(--grey); }
+.sleeve .sub b { color: var(--black); }
+.sleeve .note { font-size: var(--text); line-height: 1.2; margin-top: 28px; text-wrap: balance; }
+.sleeve .note + .note { margin-top: 20px; }
+.sleeve .rows { margin-top: 28px; }
+.sleeve > .rule { margin-top: 36px; }
+.sleeve .tag { margin-top: 22px; color: var(--ink); flex: none; }
+
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.rows .row { color: var(--grey); }
+.rows .row span:last-child { color: var(--black); }
+
+/* bars: <div class="bar" style="--v:41"> label, bar, value </div> */
+.bar { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; gap: 20px; height: 46px; }
+.bar i { display: block; height: 22px; background: var(--black); width: calc(var(--v) * 2%); }
+.bar .label:last-child { text-align: right; }
+
+/* ranked list: <ol class="rank"><li><span class="n">1</span><span class="v">Amsterdam</span></li> */
+.rank li { display: flex; align-items: baseline; gap: 36px; font-size: 104px; line-height: 1.08; letter-spacing: var(--track-display); }
+.rank .n { font-weight: 400; color: var(--grey); width: .62em; flex: none; }
+.rank .v { font-weight: 600; }
+.rank.sm li { font-size: 56px; line-height: 1.3; gap: 28px; }
+
+/* track list: one item per line between hairlines */
+.tracks li { font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; padding: 15px 0 14px; border-top: 2px solid var(--black); }
+.tracks li:last-child { border-bottom: 2px solid var(--black); }
+
+/* quotes: words first, the source as a label; no names */
+.quotes li + li { margin-top: 30px; }
+.quotes .q { font-size: 46px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+.quotes .label { color: var(--grey); margin-top: 6px; }
+
+/* ratios: the ratio is the mark */
+.mark { font-weight: 600; line-height: .9; letter-spacing: -0.03em; font-size: 300px; margin-left: -0.02em; }
+.ratios .pair { display: flex; gap: 80px; margin-top: 34px; }
+.ratios .pair .mark { font-size: 124px; line-height: 1; margin-top: 4px; }
+.ratios .label { color: var(--grey); }
+
+/* receipt */
+.receipt .rh { text-align: left; }
+.receipt dl { margin-top: 16px; }
+.receipt .row { font-size: 32px; line-height: 1; padding: 11px 0 10px; border-top: 2px dashed var(--black); align-items: baseline; }
+.receipt .row:last-child { border-bottom: 2px dashed var(--black); }
+.receipt .row.label { font-size: var(--label); padding: 14px 0 12px; }
+.receipt dd { font-weight: 600; text-align: right; white-space: nowrap; }
+
+/* ---------- CALM: store and in-app ---------- */
+.calm { background: var(--sky); color: var(--white); font-family: var(--font-sans); padding: 0; }
+.calm .headline { font-family: var(--font-serif); font-weight: 300; line-height: 1.22; letter-spacing: -0.01em; }
+.calm .headline b { font-weight: 700; }
+.calm .headline .lemon { color: var(--lemon); }
+.calm .body { font-family: var(--font-sans); font-weight: 400; line-height: 1.35; }
+.calm .orb { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 120px rgba(255,255,255,.35); }
+.calm .orbit { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.28); }
+.calm .panel { background: var(--app-black); color: #fff; }
+.calm .pill { display: inline-block; border-radius: 999px; padding: .5em 1.1em; background: rgba(255,255,255,.12); font-weight: 700; white-space: nowrap; }
+.calm .pill.green { background: var(--lime); color: var(--app-black); }

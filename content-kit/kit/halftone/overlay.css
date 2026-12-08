@@ -1,0 +1,97 @@
+/* The Breathing App: type overlay. Styles and parts.
+   EXPLORATION (7 Dec 2026). Not part of kit.css or the guide. Link it after kit.css.
+
+   Type that lies on a gradient in one colour, black or white. Halftone does what colour did.
+
+     <section class="slide sleeve overlay" data-colour="auto" data-ground="night"> ...the sleeve as usual... </section>
+
+   data-colour   black | white | auto     auto: overlay.js measures the gradient under the text and picks
+   data-ground   a stand-in gradient drawn by ground.js. Leave it out when the real background comes from elsewhere
+   Nothing here uses grey, a second colour, opacity or a blend mode, so a frame can also be exported
+   with no background at all and laid over video. */
+
+/* Archivo again, this time with its width axis (62 to 125). Only the Breathe move uses it. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&display=block");
+
+/* ---------- 1. colour: one per frame ---------- */
+.overlay { --on: #FFFFFF; --off: #000000; --cell: 20px; color: var(--on); background: #0F1B2E; }
+.overlay[data-colour="black"] { --on: #000000; --off: #FFFFFF; background: #DCE6EE; }
+.overlay[data-is="white"] { --on: #FFFFFF; --off: #000000; background: #0F1B2E; }
+.overlay[data-is="black"] { --on: #000000; --off: #FFFFFF; background: #DCE6EE; }
+
+/* every part takes the frame's colour: the grey second weight and the blue ink are gone */
+.overlay :is(.title, .title b, .title.plain, .sub, .sub b, .second, .grey, .ink, .tag, .rank .n, .quotes .label, .ratios .label, .rows .row, .rows .row span:last-child) { color: inherit; }
+.overlay .ball { background: currentColor; }
+.overlay .tracks li, .overlay .receipt .row { border-color: currentColor; }
+
+/* ---------- 2. halftone: tone without colour ----------
+   One screen everywhere: round dots at 45 degrees, 20 px cell, so 14 px from dot to dot.
+   class="ht t60" turns any shape or any big type into a flat screen. --rf is the dot radius as a share of the cell:
+   .178 = 20%, .252 = 40%, .309 = 60%, .357 = 80% (the dots touch), .56 = solid. Scripts move --rf to animate a screen.
+   Only for shapes of 150 px and more: the ball, numerals from 200 px, bands. Never under or inside small text. */
+.ht {
+  --rf: .309;
+  --ht-r: calc(var(--cell, 20px) * var(--rf));
+  --ht-dot: radial-gradient(circle at 50% 50%, #000 calc(var(--ht-r) - .6px), transparent calc(var(--ht-r) + .6px));
+  -webkit-mask-image: var(--ht-dot), var(--ht-dot);
+          mask-image: var(--ht-dot), var(--ht-dot);
+  -webkit-mask-size: var(--cell, 20px) var(--cell, 20px);
+          mask-size: var(--cell, 20px) var(--cell, 20px);
+  -webkit-mask-position: 50% 50%, calc(50% + var(--cell, 20px) / 2) calc(50% + var(--cell, 20px) / 2);
+          mask-position: 50% 50%, calc(50% + var(--cell, 20px) / 2) calc(50% + var(--cell, 20px) / 2);
+  -webkit-mask-repeat: repeat;
+          mask-repeat: repeat;
+  -webkit-mask-clip: no-clip;
+          mask-clip: no-clip;
+}
+.ht.t20 { --rf: .178; } .ht.t40 { --rf: .252; } .ht.t60 { --rf: .309; } .ht.t80 { --rf: .357; }
+/* type under a screen: the box has to hold the whole glyph, tails included, or the tail below the line stays unscreened.
+   Padding and an equal negative margin: the layout does not move. */
+.overlay :is(.hero, .mark).ht { padding-bottom: 0.42em; margin-bottom: -0.42em; }
+.overlay :is(.hero, .mark) > .ht { padding-bottom: 0.26em; margin-bottom: -0.26em; }
+
+/* a line of dots: the small-scale relative of the screen. Leads the eye along a row, and is the scale of a bar. */
+.overlay { --leader: radial-gradient(circle at 50% 50%, currentColor 2.5px, transparent 3.3px); }
+.leader { display: block; height: 8px; background: var(--leader) 0 50% / 14px 8px repeat-x; }
+
+/* ---------- 3. parts ---------- */
+
+/* rows: label, a line of dots, value. Both ends in the same colour and weight; the dots do the separating. */
+.overlay .rows .row { gap: 16px; }
+.overlay .rows .row::before { content: ""; order: 1; flex: 1 1 0; min-width: 28px; height: 7px; background: var(--leader) 0 100% / 14px 7px repeat-x; clip-path: inset(0 calc(100% - 100% * var(--p, 1)) 0 0); }
+.overlay .rows .row > :first-child { order: 0; }
+.overlay .rows .row > :last-child { order: 2; }
+
+/* bars: a solid bar on a scale of dots. The scale ends at 50%, as in the kit. */
+.overlay .bar i { position: relative; width: 100%; height: 22px; background: none; }
+.overlay .bar i::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 8px; background: var(--leader) 0 50% / 14px 8px repeat-x; clip-path: inset(0 calc(100% - 100% * var(--p, 1)) 0 0); }
+.overlay .bar i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--v) * 2% * var(--p, 1)); background: currentColor; }
+
+/* numerals, four ways.
+   solid:   as in the kit.
+   screen:  <p class="hero" data-ht="screen">  solid at the foot, dots thinning to the top. overlay.js draws it on a canvas.
+   window:  <p class="hero" data-ht="window">  a solid band from edge to edge with the numerals cut out of it.
+   echo:    <span data-fit="320" data-echo="3">  the line repeated above itself in lighter screens. */
+.overlay > canvas.ht-type { position: absolute; left: 0; top: 0; pointer-events: none; }
+.overlay.ht-ready .hero[data-ht] { color: transparent; }
+.overlay :is(.hero, .mark)[data-ht], .overlay :is(.hero, .mark)[data-ht] > span { white-space: nowrap; }   /* the canvas draws each line in one piece */
+.overlay .hero[data-ht="window"] { padding: 36px 0 30px; }
+.overlay .hero .echo { pointer-events: none; }
+
+/* band: a field of dots in the free middle, full bleed. <div class="mid"><canvas class="ht-band"></canvas></div> */
+.overlay .mid:has(> canvas.ht-band) { position: relative; padding: 0; }
+.overlay canvas.ht-band { position: absolute; left: calc(-1 * var(--m)); top: 44px; width: calc(100% + 2 * var(--m)); height: calc(100% - 88px); pointer-events: none; }
+
+/* ---------- 4. the stand-in ground ---------- */
+.overlay > canvas.ground { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.overlay.has-ground::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--grain, none); background-size: 220px 220px; mix-blend-mode: soft-light; pointer-events: none; }
+
+/* ---------- 5. what the moves need (motion.js) ---------- */
+.mo-w { display: inline-block; clip-path: inset(-0.1em -0.3em -0.14em -0.3em); }     /* a word and the mask it rises behind */
+.mo-w > span { display: inline-block; will-change: transform; }
+.mo-w.still { clip-path: none; }
+
+/* ---------- 6. the overlay alone: ?bare=1 hides the ground, for export with no background ---------- */
+html.bare, html.bare body { background: transparent !important; }
+html.bare .overlay { background: transparent; }
+html.bare .overlay > canvas.ground, html.bare .overlay.has-ground::after { display: none; }

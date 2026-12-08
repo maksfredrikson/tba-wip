@@ -4,8 +4,8 @@
 # The work lives in three places on Maksim's Mac. This script copies what the site needs from them:
 #   og/prototype-home   -> prototype/     the V2 clickable and its pictures
 #   og/sky-gradient     -> sky/           the demo, the library, sample stills and videos
-#   TBA/ASO/ContentKit  -> guide/         the content guide, with the site's bar put round it
-#                       -> content-kit/   the kit and its templates and the recap working files, once they are rebuilt
+#   TBA/ASO/ContentKit  -> guide/         the content guide: only its rules, with the site's bar put round it
+#                       -> content-kit/   the kit with its templates, the recap working files, and pictures of both
 #
 # It never changes the sources. Pages written by hand are not touched: index.html, site.css, sky/index.html,
 # templates/index.html and guide-halftone/index.html (the guide's old address, which forwards to guide/).
@@ -13,6 +13,10 @@
 #
 # The site shows one guide and no blue ink. Version 1 of the guide (paper and one blue ink, #1D4FD8) and everything
 # made in it are not copied: the first set of templates, the first recap, the explorations.
+#
+# Each kind of thing has one page (tools/distribute.py): the skies as backgrounds are on sky/index.html, the
+# templates and the route of a piece on templates/index.html, and the guide keeps the rules. Both of those pages
+# are written by hand: if the guide's skies or their figures change, change the table on sky/index.html too.
 #
 # Usage: ./sync.sh     then look at the result, commit and push.
 
@@ -46,6 +50,22 @@ jpg() {
   else
     sips -s format jpeg -s formatOptions 82 "$1" --out "$2" >/dev/null
   fi
+}
+
+# sheet <working file> <picture.png>: a contact sheet of a working file's frames, made here with Chrome the way the
+# kit's render.sh makes one (six to a row, each a quarter of its size). For a template the kit has no picture of.
+sheet() {
+  local size w h n cols=6 gap=24 rows abs url
+  size="$(grep -o 'name="kit-size" content="[0-9]*x[0-9]*"' "$1" | grep -o '[0-9]*x[0-9]*' | head -1)"
+  n="$(grep -c '<section class="slide' "$1")"
+  [ -n "$size" ] && [ "$n" -gt 0 ] && [ -x "$CHROME" ] || return 1
+  w="${size%x*}"; h="${size#*x}"; rows=$(( (n + cols - 1) / cols )); [ "$n" -lt "$cols" ] && cols="$n"
+  abs="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+  url="file://$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$abs")?sheet=1"
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=9000 \
+    --window-size="$((cols * (w / 4) + (cols + 1) * gap)),$((rows * (h / 4) + (rows + 1) * gap))" \
+    --user-data-dir="${TMPDIR:-/tmp}/tba-team-site-chrome" --screenshot="$2" "$url" >/dev/null 2>&1
+  [ -s "$2" ]
 }
 
 # frame <page.html> ...: put the site's bar round a copied page, so it leads back into the site (see tools/frame.py)
@@ -82,14 +102,15 @@ python3 -I tools/outside.py guide/index.html --figure gl-ref --where "Are.na" --
         "These are other people's work, so this copy of the guide does not carry the pictures: each box says what the picture shows and links to it on Are.na. They are not to be posted or reused."
 # a frame that still paints version 1's blue ink, such as a "Not" example, is left out of the copy (see tools/noblue.py)
 python3 -I tools/noblue.py guide/index.html
+python3 -I tools/distribute.py guide/index.html        # only the rules stay; stops here if the copy cannot be split
 frame guide/index.html --band --width 1120px --pad 48px \
   --back ../ "All pieces" --label "04 / Brand guidelines" --next ../templates/ "05 / Templates"
 
-# The templates and the recap. The first set followed version 1 and has its blue ball: while the kit still carries
-# that ink, nothing is copied from it and the old copies are removed. templates/index.html says they are being rebuilt.
+# The templates and the recap. The first set followed version 1 and had its blue ball. If the pictures of the kit's
+# templates show that blue again, nothing is copied from the kit and the old copies are removed.
 shrunk=(guide)
-if grep -qiE -- '--ink:[[:space:]]*#1D4FD8' "$KIT/kit/tokens.css"; then
-  echo "content kit: not copied. The kit's templates still use the blue ink of version 1 (kit/tokens.css)." >&2
+if ! python3 -I tools/noblue.py "$KIT"/kit/templates/preview/*_contact-sheet.png; then
+  echo "content kit: not copied. The pictures of the kit's templates show the blue ink of version 1." >&2
   rm -rf content-kit
 else
   echo "content kit"
@@ -107,9 +128,19 @@ else
 
   T="$KIT/kit/templates/preview"
   B="$KIT/batches/2026-12_wrapped/exports/${RECAP_ROUND:-v2}"          # the round made with the rebuilt templates
+  made="$(mktemp -d)"
   for t in carousel-4x5 square-1x1 story-9x16 event-card-16x9 event-detail-9x16 store-screenshot; do
-    jpg "$T/${t}_contact-sheet.png" "content-kit/sheets/template_$t.jpg"
+    if [ -f "$T/${t}_contact-sheet.png" ] && [ ! "$KIT/kit/templates/$t.html" -nt "$T/${t}_contact-sheet.png" ]; then
+      jpg "$T/${t}_contact-sheet.png" "content-kit/sheets/template_$t.jpg"
+    elif sheet "$KIT/kit/templates/$t.html" "$made/$t.png"; then           # the kit's picture is missing, or older than the template
+      echo "  the kit has no current picture of $t: made one here"
+      jpg "$made/$t.png" "content-kit/sheets/template_$t.jpg"
+    else
+      echo "  NO PICTURE of the template $t: the kit has none and Chrome could not make one" >&2
+      rm -f "content-kit/sheets/template_$t.jpg"
+    fi
   done
+  rm -rf "$made"
   for f in "$B"/*/*_contact-sheet.png; do
     [ -f "$f" ] || continue
     n="$(basename "$(dirname "$f")")"                                    # carousel, covers, story
@@ -118,6 +149,7 @@ else
   for f in "$B"/single/*_receipt_*.png; do
     [ -f "$f" ] && jpg "$f" content-kit/sheets/recap_receipt.jpg 900
   done
+  python3 -I tools/noblue.py content-kit/sheets/*.jpg          # stops here if a picture still shows the blue
 fi
 
 # The kit shows its frames small with zoom. Safari draws no text under 9 px when zoom made it that small, so on an

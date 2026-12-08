@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<!-- tba-scale -->
+<script>
+/* Frames on this page are shown small partly with zoom and partly with a transform (tools/scale.py on the team site
+   says why). A transform does not change the room an element takes on the page. This gives every frame shrunk by one
+   the margins that make it take the room of its small size, and keeps them right when the page mode, the window, the
+   frames on the page or a frame's own size change. It is the first script of the page, so the room is right before any
+   other script looks at it. */
+(function () {
+  if (window.__tbaScale) return;
+  window.__tbaScale = true;
+  var NAME = '--tba-t', root = document.documentElement, own = false, working = false, due = false;
+
+  /* Registered, the factor stays on the frame it is set on. Unregistered, everything inside the frame inherits it. */
+  try { CSS.registerProperty({ name: NAME, syntax: '<number>', inherits: false, initialValue: '1' }); own = true; } catch (e) {}
+
+  var sizes = typeof ResizeObserver === 'function' ? new ResizeObserver(apply) : null;
+
+  /* Safari does not zoom the side margins of a zoomed thing that sits in a flex row. It does everywhere else, and other
+     browsers do there too. Asked once, with a small test that is not shown. */
+  var quirk = null;
+  function sideMarginsNotZoomed() {
+    if (quirk === null) {
+      var box = document.createElement('div');
+      box.style.cssText = 'position:absolute;left:0;top:0;width:300px;display:flex;align-items:flex-start;visibility:hidden;pointer-events:none';
+      box.innerHTML = '<i style="display:block;flex:none;width:100px;height:10px;zoom:0.5;margin-right:-40px"></i><i style="display:block;flex:none;width:1px;height:1px"></i>';
+      root.appendChild(box);
+      quirk = box.lastChild.getBoundingClientRect().left - box.firstChild.getBoundingClientRect().left < 20;   /* 30 if zoomed, 10 if not */
+      root.removeChild(box);
+    }
+    return quirk;
+  }
+
+  function factor(el) {
+    var z = parseFloat(getComputedStyle(el).getPropertyValue(NAME));
+    if (!(z > 0) || z === 1) return 1;
+    if (own) return z;
+    var up = el.parentElement;
+    return up && parseFloat(getComputedStyle(up).getPropertyValue(NAME)) === z ? 1 : z;
+  }
+
+  function apply() {
+    if (working) return;
+    working = true;
+    try {
+      var all = document.querySelectorAll('.slide'), plan = [], i, el, z, w, h, p, k, up;
+      for (i = 0; i < all.length; i++) {                 /* read everything first, then write: one layout, not one per frame */
+        el = all[i]; z = factor(el);
+        w = z === 1 ? 0 : el.offsetWidth; h = w ? el.offsetHeight : 0;
+        k = 1;                                           /* in the frame's own px: its zoom scales the frame and these margins alike */
+        if (w && (up = el.parentElement) && /flex/.test((up = getComputedStyle(up)).display) && !/^column/.test(up.flexDirection) && sideMarginsNotZoomed())
+          k = parseFloat(getComputedStyle(el).zoom) || 1;
+        plan.push(z === 1 ? null : [w ? ((z - 1) * w * k).toFixed(2) + 'px' : '', w ? ((z - 1) * h).toFixed(2) + 'px' : '']);
+      }
+      for (i = 0; i < all.length; i++) {
+        el = all[i]; p = plan[i];
+        if (!p) {
+          if (el.__tbaRoom !== undefined) { el.style.marginRight = ''; el.style.marginBottom = ''; el.__tbaRoom = undefined; if (sizes) sizes.unobserve(el); }
+          continue;
+        }
+        if (el.__tbaRoom === undefined && sizes) sizes.observe(el);   /* a frame as tall as its content changes height with it */
+        if (el.__tbaRoom !== p[0] + ' ' + p[1]) {                     /* write only what has changed */
+          el.style.marginRight = p[0]; el.style.marginBottom = p[1];
+          el.__tbaRoom = p[0] + ' ' + p[1];
+        }
+      }
+    } finally { working = false; }
+  }
+
+  function soon() {                                      /* once, before the next picture of the page is drawn */
+    if (due) return;
+    due = true;
+    requestAnimationFrame(function () { due = false; apply(); });
+  }
+
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i], j, n;
+        if (m.type === 'attributes') {
+          if (m.target === root) { apply(); return; }    /* the page mode: kit.js sets it and wraps the frames in one go */
+          soon();
+          continue;
+        }
+        for (j = 0; j < m.addedNodes.length; j++) {
+          n = m.addedNodes[j];
+          if (n.nodeType === 1 && (n.matches('.slide') || n.querySelector('.slide'))) { soon(); break; }
+        }
+      }
+    }).observe(root, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  }
+  window.addEventListener('resize', apply);              /* the factors change with the width of the window */
+  window.addEventListener('load', apply);
+  document.addEventListener('DOMContentLoaded', apply);
+  ['click', 'change', 'input'].forEach(function (name) { document.addEventListener(name, soon, true); });   /* a control may change what is shown */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(apply);
+  apply();
+})();
+</script>
+<!-- /tba-scale -->
+<title>Template: Instagram carousel, 4:5, 1080 x 1350</title>
+<meta name="kit-size" content="1080x1350">
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../halftone/overlay.css">
+<link rel="stylesheet" href="../halftone/frames.css">
+<!-- tba-frame -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap">
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<!-- Rebuilt on the content guideline (explorations/2026-12_halftone-guideline) on 8 Dec 2026. No blue ink.
+     A frame is one of two kinds:
+       on a sky: class "overlay", data-ground="sky-…" (a real, vertical sky from the 24-hour model), type in black or white
+                 (data-colour="auto" picks), the ball and photographs printed as dots. Never a colour on a sky.
+       on white: class "opt", black Archivo type, photographs in colour, and the light accent only as overprint:
+                 the frame's number in black Archivo with the same number bigger in green Merriweather over it.
+                 Manual-style frames on white (figures, lists) carry no green.
+     Copy this file with kit/new-batch.sh, keep the frames you need, delete the rest. Slide names are kept from version 1
+     so links to the previews keep working. Words are from the 2026 Wrapped batch, as filler. -->
+<body data-motif>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../../../templates/">&larr; Templates</a><span>05 / Templates</span></div></div>
+<!-- /tba-frame -->
+
+
+<!-- cover on a sky: the photograph printed as dots, three words at most -->
+<section class="slide sleeve overlay" data-name="cover-one-ink" data-ground="sky-night" data-colour="auto" data-k="0.25">
+  <div class="top"><span class="label">TBA 014 / AIR / NTHNL</span><span class="label">5:5</span></div>
+  <div class="head" style="min-height:0"></div>
+  <div class="mid"><canvas class="ht-photo" data-photo="flute" data-fy="0.27" aria-hidden="true"></canvas></div>
+  <div class="bottom"><p class="display d-xl">Contains flute.</p></div>
+</section>
+
+<!-- cover on white: a colour photograph, one sentence, black type only -->
+<section class="slide opt" data-name="cover-label-sleeve" style="padding-bottom:88px">
+  <div class="top"><span class="label">TBA 013-014</span><span class="label">5:5</span></div>
+  <div class="photo bw" style="width:620px;height:620px;margin:76px auto 0"><img src="../samples/nthnl-flute.jpg" alt="" style="object-position:50% 22%"></div>
+  <div class="spacer"></div>
+  <p class="display d-l">Music made to be breathed.</p>
+  <div class="rule" style="margin-top:52px"></div>
+  <div class="row" style="margin-top:30px;align-items:flex-end"><p class="label" style="line-height:44px">SPACE BY MAEJOR<br>AIR BY NTHNL</p><p class="label" style="line-height:44px">FREE AT 5:5</p></div>
+</section>
+
+<!-- a number -->
+<section class="slide sleeve overlay" data-name="number" data-ground="sky-night" data-colour="auto">
+  <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Practices<br><b>you completed</b></h2></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">837,509</span></p>
+    <p class="note">One finished practice every 35 seconds,<br>all year long. You kept showing up.</p>
+    <div class="rows">
+      <p class="row label"><span>BUSIEST WEEK</span><span>9,709</span></p>
+      <p class="row label"><span>BUSIEST DAY</span><span>3,241</span></p>
+    </div>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">JAN – DEC</p>
+</section>
+
+<!-- a ranked list (add class "sm" to the list for long entries) -->
+<section class="slide sleeve overlay" data-name="ranked-list" data-ground="sky-dawn-blue-hour" data-colour="auto">
+  <div class="top"><span class="label">TOP CITIES 03</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">Your <b>top cities</b></h2></div>
+  <div class="mid">
+    <ol class="rank">
+      <li><span class="n">1</span><span class="v">Amsterdam</span></li>
+      <li><span class="n">2</span><span class="v">Sydney</span></li>
+      <li><span class="n">3</span><span class="v">Berlin</span></li>
+      <li><span class="n">4</span><span class="v">New York</span></li>
+      <li><span class="n">5</span><span class="v">Melbourne</span></li>
+    </ol>
+  </div>
+  <div class="bottom"><p class="note">Where do you breathe?</p></div>
+  <div class="rule"></div>
+  <p class="label tag">BY PRACTITIONERS</p>
+</section>
+
+<!-- a track list, on white, like a manual page: black only -->
+<section class="slide sleeve opt" data-name="track-list">
+  <div class="top"><span class="label">SHIPPED 13</span><span class="label">2026</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">New this year,<br><b>built for you</b></h2></div>
+  <div class="mid">
+    <ul class="tracks">
+      <li>New sound engine: Bright &amp; Warm</li>
+      <li>Personal Ratio</li>
+      <li>5.5 resonance breathing</li>
+      <li>Reminders</li>
+      <li>Space &amp; Air sounds</li>
+    </ul>
+  </div>
+  <div class="bottom"><p class="note">Made by a small band.<br>You were the reason for every track.</p></div>
+  <div class="rule"></div>
+  <p class="label tag">2026</p>
+</section>
+
+<!-- quotes: the source as a label, never a name -->
+<section class="slide sleeve overlay" data-name="quotes" data-ground="sky-morning" data-colour="auto" data-k="0.2">
+  <div class="top"><span class="label">REVIEWS 12</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div><h2 class="title">What <b>you told</b> us</h2></div>
+  <div class="mid">
+    <ul class="quotes">
+      <li><p class="q">“Like instant magic”</p><p class="label s">APP STORE</p></li>
+      <li><p class="q">“Breath in. Breath out. That’s it”</p><p class="label s">GOOGLE PLAY</p></li>
+      <li><p class="q">“Exactly what is needed, nothing more”</p><p class="label s">APP STORE</p></li>
+    </ul>
+  </div>
+  <div class="bottom"><p class="note">We read these out loud. Twice.</p></div>
+  <div class="rule"></div>
+  <p class="label tag">YOUR WORDS</p>
+</section>
+
+<!-- last slide -->
+<section class="slide sleeve overlay" data-name="last" data-ground="sky-sunset" data-top="50" data-curve="3" data-colour="auto">
+  <div class="top"><span class="label">@THEBREATHINGAPP</span><span class="label">2026</span></div>
+  <div class="head"><div class="ball ht t60" data-live="tone"></div></div>
+  <div class="mid"></div>
+  <div class="bottom">
+    <h2 class="display d-l"><span class="second">Thank you for</span> breathing with us.</h2>
+    <p class="note">Same time next year?</p>
+    <p class="display d-s" style="margin-top:40px">Stay calm. Stay loud.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">SEE YOU IN 2027</p>
+</section>
+
+<!-- manual frames, on white: figures drawn like an instruction manual (thin lines, numbered callouts, dimension arrows,
+     a FIG. caption) beside black type. No green on these: overprint belongs to the cover and number frames only. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#14161A" stroke-width="1.6"/></marker></defs>
+</svg>
+<section class="slide sleeve opt" data-name="number-figure">
+  <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Practices<br><b>you completed</b></h2></div>
+  <div class="mid">
+    <svg class="fig" viewBox="0 0 960 300" role="img" aria-label="Figure 1: one breath, 4 seconds in, 6 seconds out">
+      <line class="h" x1="0" y1="210" x2="960" y2="210"/>
+      <path class="t" d="M20 210 C 120 210, 250 40, 384 40 C 520 40, 700 210, 940 210"/>
+      <line class="d" x1="384" y1="40" x2="384" y2="210"/>
+      <line class="h" x1="20" y1="250" x2="384" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line class="h" x1="384" y1="250" x2="940" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line class="h" x1="20" y1="226" x2="20" y2="266"/><line class="h" x1="384" y1="226" x2="384" y2="266"/><line class="h" x1="940" y1="226" x2="940" y2="266"/>
+      <text x="202" y="290" text-anchor="middle">IN 4 S</text><text x="662" y="290" text-anchor="middle">OUT 6 S</text>
+      <line class="h" x1="384" y1="40" x2="470" y2="0"/><circle class="c" cx="490" cy="0" r="20"/><text x="490" y="8" text-anchor="middle">1</text>
+      <line class="h" x1="660" y1="128" x2="740" y2="80"/><circle class="c" cx="760" cy="70" r="20"/><text x="760" y="78" text-anchor="middle">2</text>
+      <circle class="k" cx="384" cy="40" r="7"/>
+    </svg>
+    <div class="figcap"><span class="label s">FIG. 1  ONE PRACTICE, ONE BREATH</span><span class="label s">1 TOP  2 EXHALE</span></div>
+  </div>
+  <div class="bottom">
+    <p class="hero"><span data-fit="320">837,509</span></p>
+    <p class="note">One finished practice every 35 seconds,<br>all year long. You kept showing up.</p>
+  </div>
+  <div class="rule"></div>
+  <p class="label tag">JAN – DEC</p>
+</section>
+
+<section class="slide sleeve opt" data-name="instruction-plate">
+  <div class="top"><span class="label">HOW TO 02</span><span class="label">5.5 : 5.5</span></div>
+  <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Resonance<br><b>in three steps</b></h2></div>
+  <div class="mid">
+    <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Figure 2: open the app, breathe in as the ball grows, breathe out as it shrinks">
+      <!-- 1: the phone -->
+      <rect class="t" x="40" y="70" width="200" height="300" rx="26"/>
+      <line class="h" x1="110" y1="92" x2="170" y2="92"/>
+      <circle class="t" cx="140" cy="220" r="46"/>
+      <!-- 2: in -->
+      <circle class="t" cx="480" cy="220" r="52"/><circle class="d" cx="480" cy="220" r="118"/>
+      <line class="h" x1="480" y1="162" x2="480" y2="112" marker-end="url(#ar)"/><line class="h" x1="480" y1="278" x2="480" y2="328" marker-end="url(#ar)"/>
+      <line class="h" x1="422" y1="220" x2="372" y2="220" marker-end="url(#ar)"/><line class="h" x1="538" y1="220" x2="588" y2="220" marker-end="url(#ar)"/>
+      <!-- 3: out -->
+      <circle class="d" cx="820" cy="220" r="118"/><circle class="t" cx="820" cy="220" r="52"/>
+      <line class="h" x1="820" y1="104" x2="820" y2="156" marker-end="url(#ar)"/><line class="h" x1="820" y1="336" x2="820" y2="284" marker-end="url(#ar)"/>
+      <line class="h" x1="704" y1="220" x2="756" y2="220" marker-end="url(#ar)"/><line class="h" x1="936" y1="220" x2="884" y2="220" marker-end="url(#ar)"/>
+      <!-- callouts -->
+      <circle class="c" cx="40" cy="28" r="22"/><text x="40" y="36" text-anchor="middle">1</text>
+      <circle class="c" cx="380" cy="28" r="22"/><text x="380" y="36" text-anchor="middle">2</text>
+      <circle class="c" cx="720" cy="28" r="22"/><text x="720" y="36" text-anchor="middle">3</text>
+      <text x="140" y="412" text-anchor="middle">OPEN</text><text x="480" y="412" text-anchor="middle">IN AS IT GROWS</text><text x="820" y="412" text-anchor="middle">OUT AS IT SHRINKS</text>
+    </svg>
+    <div class="figcap"><span class="label s">FIG. 2  RESONANCE BREATHING</span><span class="label s">5.5 S IN  5.5 S OUT</span></div>
+  </div>
+  <div class="bottom"><p class="note">Ten minutes. Nothing else to do.<br>The ball keeps the time for you.</p></div>
+  <div class="rule"></div>
+  <p class="label tag">FREE AT 5:5</p>
+</section>
+
+<script src="../halftone/motion.js"></script>
+<script src="../halftone/grounds.js"></script>
+<script src="../halftone/overlay.js"></script>
+<script src="../halftone/plate-flute.js"></script>
+<script src="../halftone/frames.js"></script>
+<script src="../kit.js"></script>
+</body>
+</html>

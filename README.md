@@ -12,14 +12,26 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 |---|---|---|
 | `/` | Front page: the sky gradient fills the first screen, the five pieces follow | Written by hand: `index.html`, `site.css` |
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
-| `sky/` | Sky gradient: demo, stills, video, snippet | Page written by hand. Demo, library and media copied from the sky gradient folder |
-| `guide/` | The content guide, version 2: the halftone guideline. The only guide on the site. It has two tabs for the typeface, which a link can open: `#archivo` and `#merriweather` | Copied from the kit's file `content-guideline_halftone.html` as it stood when `sync.sh` last ran, with the site's bar put round it. The eight reference pictures by other people are left out: a description and a link stand in their place |
+| `sky/` | Sky gradient: demo, the thirteen skies as backgrounds with the type each can carry, video, snippet | Page written by hand, the table of skies included. Demo, library and media copied from the sky gradient folder |
+| `guide/` | The content guide, version 2: the halftone guideline. The only guide on the site, and it holds only rules. It has two tabs for the typeface, which a link can open: `#archivo` (Archivo throughout) and `#merriweather` (Merriweather for the big numbers, Archivo for the rest) | Copied from the kit's file `content-guideline_halftone.html` as it stood when `sync.sh` last ran, with the site's bar put round it. The eight reference pictures by other people are left out: a description and a link stand in their place |
 | `guide-halftone/` | The guide's old address, from when it was a draft. It forwards to `guide/` and keeps the tab | Written by hand |
-| `templates/` | Templates and the first batch | Page written by hand. `content-kit/` will hold the copied templates, working files and contact sheets once they are rebuilt on the guide |
+| `templates/` | The six templates, the 2026 recap made with them, and how a piece gets made | Page written by hand. `content-kit/` holds what it shows: the kit with its templates, the recap working files, and a picture of each (`content-kit/sheets/`), all copied |
 
 ## No blue ink
 
-Version 1 of the guide was paper and one blue ink (`#1D4FD8`), with a flat blue ball. Maksim replaced it with halftone, and the site does not show it any more: not the old guide, not the first set of templates, not the first recap, not the explorations. `sync.sh` keeps it that way. It copies nothing from the kit's templates while `kit/tokens.css` still carries that ink, and `tools/noblue.py` leaves out of the guide's copy any frame that paints it, such as a "Not" example. Before pushing, look at the pages: no blue ball anywhere.
+Version 1 of the guide was paper and one blue ink (`#1D4FD8`), with a flat blue ball. Maksim replaced it with halftone, and the site does not show it any more: not the old guide, not the first set of templates, not the first recap, not the explorations. `sync.sh` keeps it that way with `tools/noblue.py`, which looks at pictures and counts the pixels in that blue. It copies nothing from the kit while the pictures of the kit's templates show the ink, stops if a copied picture does, and leaves out of the guide's copy any frame that paints it, such as a "Not" example. Before pushing, look at the pages: no blue ball anywhere.
+
+## One page for each kind of thing
+
+Maksim, 8 Dec 2026: the backgrounds and samples of the sky go on the sky gradient page, the templates on the templates page, only guides stay in the guideline, and the samples of images go to the bottom, above the good and bad examples.
+
+- `sky/` holds the thirteen skies as backgrounds: under each still the colour of type it takes, then the table of what each sky can carry, then how the guide's frames and the model differ. This is written by hand from the guide's own figures of 8 Dec 2026. If the skies are tuned again, read the figures again.
+- `templates/` holds the templates, the recap, and the route of a piece. A layout belongs in the kit's templates, not in the guide: the page shows whatever the kit holds.
+- `guide/` holds the rules. Its last sections are the store's look, then Photographs, then "Good and not", then the list of what is not decided.
+
+`tools/distribute.py` makes the guide's copy match, whatever the source holds. It cuts the skies and their table, the table that compares the guide's skies with the model, frames headed "C on the templates", and the section "Making a piece". It moves "The store and the app" and "Photographs" to sit right above "Good and not", numbers the sections again and rewrites every "section NN" in the text. If the source is already laid out this way, it changes nothing. It ends with an error, and `sync.sh` stops, if the copy does not come out as described. It cannot tell a new block that is not a rule: when the guide gains a section, read it and decide where it belongs.
+
+The same script does two smaller things to the copy. Where the text names "the sky gradient page" or "the templates page", the words become a link to that page. And the copy opens with "Version 2, set by Maksim" where the source opened with "Draft, not approved" and "Version 1 stays the guide in force until all three agree": the site shows this guide as the one guide. The sentence that Sergey and Eddie have not seen it stays. If the source changes its opening, the script finds nothing to replace and leaves it as written.
 
 ## The look
 
@@ -32,6 +44,8 @@ The site's own pages are set in the look of the content guide: Archivo in two we
 ```
 
 The script copies the current state of the prototype, the sky gradient and the content kit into this folder. It does not change the sources and does not touch the pages written by hand. It ends with a check for local paths, email addresses and private links in the copies. Look at the result, then commit and push.
+
+The picture of each template is the kit's own contact sheet. If the kit has none, or its sheet is older than the template, `sync.sh` makes one itself with Chrome, the way the kit's `render.sh` does, and says so. The picture test for blue runs on it as on the others.
 
 `tools/frame.py` puts the site's top bar round a copied page, so the page leads back into the site. `sync.sh` runs it on the guide, the templates and the recap working files.
 

@@ -64,7 +64,6 @@ h3 { font: 600 20px/1.2 var(--grot); letter-spacing: -.01em; margin: 1.8em 0 .5e
 /* a piece with no picture gets a frame of its own: a sky from the model as the whole ground, type on it in white, the ball as dots */
 .sleeve { aspect-ratio: 4 / 5; display: flex; flex-direction: column; padding: clamp(16px, 2.6vw, 28px);
   background: #173654 url(sky/media/13_dusk-nautical_1857.jpg) center top / cover; }     /* its upper two thirds: no bright band under the type */
-.sleeve.dawn { background: #10405F url(sky/media/02_dawn-blue-hour_0524.jpg) center top / cover; }
 .sleeve-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: var(--rule) solid var(--text); }
 /* the ball is a flat screen, tone 60, as in the guide's frames: two grids of round dots, one shifted half a cell.
    It is 11 cells across, and the dot's radius is .309 of a cell */
@@ -93,6 +92,7 @@ figcaption a { white-space: nowrap; }
 .stills img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
 .stills span { display: block; font-size: 14px; line-height: 1.3; margin-top: 6px; }
 .stills span b { display: block; font: 400 13px/1.5 var(--mono); letter-spacing: .04em; }
+.stills span i { display: block; font: 400 12px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; }   /* the colour of type the sky takes */
 .frame { border: 0; width: 100%; height: min(78vh, 760px); background: #000; display: block; }
 .videos { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 12.8fr); gap: 20px; align-items: start; max-width: 760px; }
 
@@ -105,6 +105,7 @@ tbody tr { background: var(--dot) 0 100% / 7px 4px repeat-x; }
 td:last-child, th:last-child { padding-right: 0; }
 table.rows td:first-child { font-weight: 600; }
 @media (min-width: 761px) { table.rows td:first-child, table.rows td:nth-child(2) { white-space: nowrap; } }   /* a name and a size stay on one line */
+@media (min-width: 761px) { table.rows.free td:nth-child(2) { white-space: normal; } }                        /* unless the second column is a sentence */
 code { font: 400 .9em var(--mono); }
 pre { font: 400 14px/1.6 var(--mono); padding: 18px 0; overflow-x: auto; margin: 0 0 1.2em;
   background: var(--dot) 0 0 / 7px 4px repeat-x, var(--dot) 0 100% / 7px 4px repeat-x; }

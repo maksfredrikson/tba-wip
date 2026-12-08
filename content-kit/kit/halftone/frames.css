@@ -1,0 +1,141 @@
+/* The Breathing App content kit: the parts of the content guideline (explorations/2026-12_halftone-guideline) that frames use.
+   Copied out of the guideline's guideline.css on 8 Dec 2026 so the templates can wear the guide: the ball as a screen of
+   dots, a photograph printed as dots, the gradient as a block, Merriweather for the big numbers (class "mix"),
+   overprint on white (classes "op" and "opt"). The guideline stays the source: change it there, then copy again.
+   Link after kit.css and halftone/overlay.css. */
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,300..900&display=block");
+
+/* 1. The ball is always a screen of dots, never a solid disc: 150 px across or more. */
+.overlay.sleeve { --d: calc(150px + var(--k, 0.5) * 210px); }
+.overlay.story.sleeve { --d: calc(170px + var(--k, 0.5) * 290px); }
+
+/* 2. The gradient as a block inside a frame, and a photograph printed as dots. Both take the place of the free middle,
+      edge to edge, like the band of dots. */
+.overlay .mid:has(> canvas.gblock), .overlay .mid:has(> canvas.ht-photo) { position: relative; padding: 0; }
+.overlay canvas.gblock, .overlay canvas.ht-photo { position: absolute; left: calc(-1 * var(--m)); top: 44px; width: calc(100% + 2 * var(--m)); height: calc(100% - 88px); pointer-events: none; }
+.overlay .is-fill { color: transparent; }
+
+/* 3. OPTION, TO CHOOSE: Merriweather as the main face. Add the class "serif" to a frame.
+      Light for the line, bold for the word that matters and for the numerals. Labels stay in IBM Plex Mono.
+      Not approved: version 1 of the guide says "no serif". */
+.overlay.serif :is(.title, .hero, .mark, .note, .sub, .quotes .q) { font-family: "Merriweather", Georgia, serif; }
+.overlay.serif .title { font-weight: 300; font-size: 62px; line-height: 1.14; letter-spacing: -0.012em; }
+.overlay.serif .title b { font-weight: 700; }
+.overlay.serif .hero, .overlay.serif .mark { font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+.overlay.serif .note { font-weight: 300; font-size: 36px; line-height: 1.32; }
+.overlay.serif .quotes .q { font-weight: 300; font-size: 40px; line-height: 1.24; letter-spacing: -0.005em; }
+.overlay.serif .quotes li + li { margin-top: 26px; }
+
+/* 4. OPTION, TO CHOOSE: overprint, in place of halftone. <section class="slide op">.
+      The app's light accent ink, on white,, printed over black type: the light ink
+      covers the black exactly, and the black shows through it as a dimmed colour. After an Are.na reference Maksim
+      picked (block 14011654). Not approved. */
+.slide.op { --op-accent: #DFEA87; --op-paper: #FFFFFF; --op-black: #14161A; --op-veil: 0.8;
+  background: var(--op-paper); color: var(--op-black); padding: var(--m); display: flex; flex-direction: column; }
+.op .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; flex: none; }
+.op .facts p { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 3px 0 2px;
+  border-bottom: 1px solid rgba(20, 22, 26, 0.35); font: 400 21px/1.2 "Archivo", sans-serif; }
+.op .sticker { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 46px -14px 20px; }
+.op .stack { display: grid; }
+.op .num { grid-area: 1 / 1; margin: 0; font-family: "Archivo", sans-serif; font-style: italic; font-weight: 800; font-stretch: 62%;
+  line-height: 0.8; letter-spacing: -0.01em; }
+.op .num span { display: block; padding: 0 70px 0 34px; }
+.op .num.halo { color: var(--op-accent); -webkit-text-stroke: 64px var(--op-accent); }
+.op .num.ink { color: var(--op-black); }                                                     /* the black, printed first, exactly under the light ink */
+.op .num.cover { color: var(--op-accent); opacity: var(--op-veil); }                        /* the light ink on top: the black shows through */
+.op .tag-pill { position: absolute; right: 28px; top: 30px; z-index: 2; background: var(--op-accent); padding: 6px 18px 4px; border-radius: 8px;
+  display: grid; font: italic 800 44px/1 "Archivo", sans-serif; font-stretch: 62%; letter-spacing: 0.01em; }
+.op .tag-pill span { grid-area: 1 / 1; }
+.op .tag-pill::after { content: attr(data-t); grid-area: 1 / 1; color: var(--op-accent); opacity: var(--op-veil); }
+.op .tag-pill span { color: var(--op-black); }
+.op .foot { display: flex; justify-content: space-between; flex: none; font: 400 21px/1.2 "Archivo", sans-serif; }
+
+/* 5. OPTION, TO CHOOSE: two faces with one job each. Add the class "mix" to a frame.
+      The big numerals in Merriweather Black at its largest optical size (high contrast: thin hairlines, heavy stems);
+      every other line stays Archivo. Asked for by Maksim on 7 Dec 2026. Not approved. */
+.overlay.mix :is(.hero, .mark) { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-variation-settings: "opsz" 144;
+  letter-spacing: -0.035em; line-height: 0.92; }
+.overlay.mix .hero { padding-bottom: 0.08em; }   /* room for the descenders of a word set as the numeral */
+
+/* 6. OPTION C ON THE TEMPLATES: overprint over black and white, and figures drawn like an instruction manual.
+      <section class="slide sleeve opt">. No sky, no halftone: black on white, and the app's light accent laid over it
+      (class "op", "op disc"), covering a corner of a photograph, half a word, the edge of a number. Figures: inline SVG,
+      thin black lines, numbered callouts, dimension arrows, a "FIG." caption. */
+.opt { --op: #DFEA87; --op-veil: 0.8; }
+.slide.opt { background: #FFFFFF; }
+.opt .op { position: absolute; z-index: 5; background: var(--op); opacity: var(--op-veil); pointer-events: none; }
+.opt .photo.bw { background: #FFFFFF; }
+.opt.sleeve .tag { color: var(--black); }
+.opt .fig { display: block; width: 100%; height: auto; overflow: visible; }
+.opt .fig * { vector-effect: non-scaling-stroke; }
+.opt .fig text { font-family: var(--font-label); font-size: 22px; letter-spacing: 0.04em; fill: var(--black); }
+.opt .fig .t { fill: none; stroke: var(--black); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.opt .fig .h { fill: none; stroke: var(--black); stroke-width: 1.5; }
+.opt .fig .d { fill: none; stroke: var(--black); stroke-width: 1.5; stroke-dasharray: 6 7; }
+.opt .fig .c { fill: #FFFFFF; stroke: var(--black); stroke-width: 2; }
+.opt .fig .k { fill: var(--black); }
+.opt .figcap { display: flex; justify-content: space-between; margin-top: 14px; }
+
+
+/* 7. THE RULES FOR COLOUR (Maksim, 7 Dec 2026): never colour on a gradient: there the halftone rule holds. The light green
+      appears only on white, and only as overprint: it lies exactly over an existing piece of Merriweather type, so the
+      black shows through it as a dimmed colour. No circles, no halos, no shapes of its own.
+      The overprinted colour is the accent at 80% over black, which is what the press would give. */
+.opt :is(.hero, .display), .slide.op .num { font-family: "Merriweather", Georgia, serif; font-style: normal; font-weight: 900; font-variation-settings: "opsz" 144; font-stretch: normal; letter-spacing: -0.035em; }
+.opt :is(.hero, .display) { color: color-mix(in srgb, #DFEA87 80%, #14161A); }
+.opt .hero { padding-bottom: 0.08em; }
+.opt .display.d-xl { font-size: 168px; line-height: 0.95; }
+.slide.op .num.halo { display: none; }
+.slide.op .tag-pill { background: none; padding: 0; }
+.slide.op .tag-pill::after { opacity: 0.8; }
+.opt .photo img { filter: none !important; }        /* a photograph on white is in colour, or printed as halftone: never black and white */
+.opt .display.d-xl { font-size: 150px; }
+.opt .display.d-xl { line-height: 0.86; }
+
+/* 8. OVERPRINT, as of 9 Dec: the green prints over the sans. Black Archivo words first, then the light accent on top,
+      as Merriweather Black numerals. Over the black words the green shows as a dimmed olive, on white it stays pale. */
+.slide:is(.op, .opt) { --op-accent: #DFEA87; --op-veil: 0.85; }
+.slide:is(.op, .opt) .num.cover, .opt .hero { color: var(--op-accent); opacity: var(--op-veil); font-family: "Merriweather", Georgia, serif;
+  font-style: normal; font-weight: 900; font-variation-settings: "opsz" 144; font-stretch: normal; letter-spacing: -0.035em; }
+.slide.op .stack, .opt .stack { display: grid; align-items: center; }
+.slide.op .stack > *, .opt .stack > * { grid-area: 1 / 1; margin: 0; }
+.slide.op .num.cover { line-height: 0.86; position: relative; z-index: 2; }
+.slide.op .under { font: 600 112px/0.94 "Archivo", sans-serif; font-stretch: 100%; letter-spacing: -0.025em; color: var(--op-black); padding-left: 34px; }
+.slide.op .tag-pill { font: 400 24px/1 var(--font-label); letter-spacing: 0.04em; text-transform: uppercase; font-style: normal; color: var(--op-black); background: none; padding: 0; }
+.slide.op .tag-pill::after { content: none; }
+.opt .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--black); }
+.opt .display.d-xl { font-size: 150px; line-height: 0.92; margin-bottom: 0; }
+.opt .stack .num.cover { line-height: 0.8; position: relative; z-index: 2; }
+.opt .hero { position: relative; z-index: 2; margin-bottom: -0.5em; }
+.opt .mid { position: relative; }
+.opt .mid .num.cover { z-index: 2; }
+.opt .tracks { position: relative; z-index: 1; }
+
+/* 9. OVERPRINT, as of 8 Dec (Maksim, after the reference): one number printed twice. The black, in Archivo 600; over it,
+      the same number bigger, in Merriweather Black and the light accent at 85%, so the black shows through as olive.
+      The manual frames (.opt) carry no green at all. */
+.slide.op .stack { display: grid; place-items: center; }
+.slide.op .stack > .num { grid-area: 1 / 1; margin: 0; text-align: center; }
+.slide.op .num.ink { font-family: "Archivo", sans-serif; font-style: normal; font-weight: 600; font-stretch: 100%; font-variation-settings: normal;
+  letter-spacing: -0.03em; line-height: 0.9; color: var(--op-black); opacity: 1; }
+.slide.op .num.cover { line-height: 0.82; }
+.slide.op .num span { padding: 0; }
+.opt .hero { color: var(--black); opacity: 1; font-family: var(--font-display); font-weight: 600; font-variation-settings: normal; letter-spacing: -0.03em; margin-bottom: 0; }
+.slide.op .stack { place-items: center stretch; }
+.slide.op .num span { display: block; }
+.slide.op .num, .slide.op .num span { text-align: center; }
+.slide.op .tag-pill { z-index: 3; }
+
+/* ---------- the kit, worn by the guide: no blue, no grey anywhere a frame links this file ---------- */
+:root { --ink: var(--black); }
+.second, .grey { color: inherit; }
+.slide .tag { color: inherit; }
+.ball:not(.ht) { background: currentColor; }
+/* a photograph on white is in colour, or printed as halftone: never in one ink, never black and white */
+.photo.bw img, .photo.one-ink img { filter: none; mix-blend-mode: normal; }
+.photo.bw, .photo.one-ink { background: #FFFFFF; }
+/* a frame on white with overprint: black type, the light accent printed over it as Merriweather numerals */
+.slide.opt .num.cover { margin: 0; line-height: 0.8; }
+/* a halftone photograph across the whole frame (event media, covers): the canvas fills the frame */
+.overlay > canvas.ht-photo.bleed { position: absolute; inset: 0; width: 100%; height: 100%; left: 0; top: 0; pointer-events: none; }
+.opt :is(.title, .title.plain, .second) { color: var(--black); }   /* no grey on white either */

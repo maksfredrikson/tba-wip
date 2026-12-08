@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Keep the blue ink of version 1 out of a copied page.
 
-Usage: noblue.py PAGE.html ...
+Usage: noblue.py PAGE.html ... PICTURE.jpg ...
 
 The site does not show the blue ink of version 1 of the guide (#1D4FD8): not as a ball, not as a tag, not in a
-picture of the old look. This leaves out of the copy:
+picture of the old look. From a page, this leaves out of the copy:
   - a frame, <section class="slide ...">, that paints the ink in an inline style (a "Not" example, say), together
     with the note that follows it (<aside class="gl-note">);
   - a block that shows version 1 for comparison: a heading, a grid of pictures with a caption that starts
     "Version 1", and the small note under it.
-Then it looks at every picture the page still carries. If more than 1% of one is that blue, it says so and stops
-with an error, so that sync.sh stops too: look at the page and decide what to leave out.
+Then it looks at every picture the page still carries, and at every picture file named (a contact sheet, say). If
+more than 0.2% of one is that blue, it says so and ends with an error, so that sync.sh stops too: look at the
+picture and decide what to leave out. A flat blue ball on a contact sheet is 0.5% of it or more; the skies of the
+sky model measure 0.
 
 The source is never changed. Needs sips (macOS) for the look at the pictures.
 """
@@ -33,13 +35,17 @@ def is_ink(r, g, b):
     return b > 165 and r < 95 and g < 125 and b - r > 105
 
 
-def ink_share(kind, data, folder):
+LIMIT = 0.002
+
+
+def ink_share(kind, data, folder, src=None):
     """The share of a picture's pixels that are the blue ink, read from a small BMP copy made by sips."""
-    src = os.path.join(folder, 'p.' + ('jpg' if kind == 'jpeg' else kind))
     bmp = os.path.join(folder, 'p.bmp')
-    with open(src, 'wb') as f:
-        f.write(data)
-    subprocess.run(['sips', '-s', 'format', 'bmp', '-Z', '160', src, '--out', bmp], check=True, capture_output=True)
+    if src is None:
+        src = os.path.join(folder, 'p.' + ('jpg' if kind == 'jpeg' else kind))
+        with open(src, 'wb') as f:
+            f.write(data)
+    subprocess.run(['sips', '-s', 'format', 'bmp', '-Z', '240', src, '--out', bmp], check=True, capture_output=True)
     with open(bmp, 'rb') as f:
         raw = f.read()
     start, = struct.unpack_from('<I', raw, 10)
@@ -61,6 +67,13 @@ def ink_share(kind, data, folder):
 
 failed = False
 for path in sys.argv[1:]:
+    if path.lower().endswith(('.jpg', '.jpeg', '.png')):
+        with tempfile.TemporaryDirectory() as folder:
+            share = ink_share(None, None, folder, src=path)
+        if share > LIMIT:
+            print('  STILL BLUE: %s is %.1f%% blue ink' % (path, share * 100), file=sys.stderr)
+            failed = True
+        continue
     with open(path, encoding='utf-8') as f:
         page = f.read()
     cut = []
@@ -87,9 +100,9 @@ for path in sys.argv[1:]:
     with tempfile.TemporaryDirectory() as folder:
         for n, m in enumerate(PICTURE.finditer(out), 1):
             share = ink_share(m.group(1), base64.b64decode(m.group(2)), folder)
-            if share > 0.01:
+            if share > LIMIT:
                 alt = re.search(r'\balt="([^"]*)"', m.group(0))
-                print('  STILL BLUE in %s: picture %d is %.0f%% blue ink (%s)' % (path, n, share * 100, alt.group(1)[:70] if alt else 'no description'),
+                print('  STILL BLUE in %s: picture %d is %.1f%% blue ink (%s)' % (path, n, share * 100, alt.group(1)[:70] if alt else 'no description'),
                       file=sys.stderr)
                 failed = True
 
