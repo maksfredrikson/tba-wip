@@ -699,6 +699,11 @@ html.overview .gl-panel { zoom: 0.46; }
 
 /* the tabs on a phone: the label on its own line, the two tabs together under it */
 @media (max-width: 760px) { .gl-tabs > .gl-lb { flex-basis: 100%; margin: 0 0 6px; } }
+
+/* the Merriweather tab: the page's own type follows the tab (headings bold, running text regular); labels stay in mono */
+html[data-face="serif"] { --gl-display: "Merriweather", Georgia, serif; }
+html[data-face="serif"] .gl-wrap :is(h1, h2, h3):where(:not(.slide *)) { font-weight: 700; letter-spacing: -0.015em; }
+html[data-face="serif"] .gl-wrap :is(b, strong):where(:not(.slide *)) { font-weight: 700; }
 </style>
 <!-- tba-outside -->
 <style>
@@ -754,7 +759,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
     <div class="gl-only">
       <div class="gl-sechead"><span class="gl-lb">01</span><span class="gl-lb">Start here</span></div>
       <h2>A gradient, one colour of type, and dots.</h2>
-      <p class="gl-lede">The product is calm. Marketing has to win the first look. The gradient is the app's own sky. The type on it is loud: one grotesk, black or white, as large as the frame allows. Where version 1 used a blue ink, this draft uses halftone.</p>
+      <p class="gl-lede" data-serif="The product is calm. Marketing has to win the first look. The gradient is the app's own sky. The type on it is loud: one serif, black or white, as large as the frame allows. Where version 1 used a blue ink, this draft uses halftone.">The product is calm. Marketing has to win the first look. The gradient is the app's own sky. The type on it is loud: one grotesk, black or white, as large as the frame allows. Where version 1 used a blue ink, this draft uses halftone.</p>
     </div>
     <div class="gl-frames">
 
@@ -825,7 +830,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
         <tbody>
           <tr><td>Paper, <code>#FBFAF7</code>, behind everything</td><td>A gradient: the whole frame, a band, or inside the numerals. Paper stays only where the gradient is a band or a fill</td></tr>
           <tr><td>One ink, blue <code>#1D4FD8</code></td><td>One colour per frame, black or white. No blue</td></tr>
-          <tr><td>Grey for the second weight and for labels</td><td>Archivo 400 beside 600, in the same colour. No grey</td></tr>
+          <tr><td>Grey for the second weight and for labels</td><td data-serif="Merriweather 300 beside 700, in the same colour. No grey">Archivo 400 beside 600, in the same colour. No grey</td></tr>
           <tr><td>The ball: a flat circle in the ink</td><td>The ball: a screen of dots in the frame's colour, never solid</td></tr>
           <tr><td>The tag in the ink</td><td>The tag in the frame's colour</td></tr>
           <tr><td>Photographs in black and white, or in the ink</td><td>Photographs printed as dots in the frame's colour. A first sketch is in section 06</td></tr>
@@ -856,7 +861,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
       <div class="slide sleeve overlay gl-panel" data-colour="auto" data-ground="sky-night">
         <div class="top"><span class="label">TYPE</span><span class="label" data-swap="BLACK #000000">WHITE #FFFFFF</span></div>
         <div class="rule"></div>
-        <p class="label s cap first" data-serif="NUMERAL / MERRIWEATHER 700 / 200 TO 520 PX / LINE 0.98 / TRACKING −3.5%">NUMERAL / ARCHIVO 600 / 200 TO 520 PX / LINE 0.9 / TRACKING −3%</p>
+        <p class="label s cap first" data-serif="NUMERAL / MERRIWEATHER 700 / 200–520 PX / LINE 0.98 / TRACKING −3.5%">NUMERAL / ARCHIVO 600 / 200 TO 520 PX / LINE 0.9 / TRACKING −3%</p>
         <p class="hero">6.6M</p>
         <p class="label s cap" data-serif="TITLE / MERRIWEATHER 300 AND 700 / 62 PX / LINE 1.14">TITLE / ARCHIVO 400 AND 600 / 72 PX / LINE 1.0</p>
         <p class="title wide">Minutes <b>you spent breathing</b></p>
