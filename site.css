@@ -59,13 +59,13 @@ h3 { font: 600 20px/1.2 var(--grot); letter-spacing: -.01em; margin: 1.8em 0 .5e
 .strip img { width: 100%; height: clamp(190px, 24vw, 270px); object-fit: cover; }
 /* three 4:5 frames side by side */
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-/* a piece with no picture gets a frame of its own: a sky from the model as the whole ground, type on it in white, the ball as dots */
+/* a piece with no picture gets a frame of its own: a sky from the model as the whole ground, the ball as dots, one line in white.
+   Nothing else: no label row and no rule over it */
 .sleeve { aspect-ratio: 4 / 5; display: flex; flex-direction: column; padding: clamp(16px, 2.6vw, 28px);
   background: #173654 url(sky/media/13_dusk-nautical_1857.jpg) center top / cover; }     /* its upper two thirds: no bright band under the type */
-.sleeve-head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: var(--rule) solid var(--text); }
 /* the ball is a flat screen, tone 60, as in the guide's frames: two grids of round dots, one shifted half a cell.
    It is 11 cells across, and the dot's radius is .309 of a cell */
-.ball { --cell: 14px; display: block; width: calc(var(--cell) * 11); aspect-ratio: 1; border-radius: 50%; margin: clamp(14px, 2.4vw, 26px) 0 auto auto;
+.ball { --cell: 14px; display: block; width: calc(var(--cell) * 11); aspect-ratio: 1; border-radius: 50%; margin: 0 0 auto auto;
   background: radial-gradient(circle at 25% 25%, #fff 0 calc(var(--cell) * .294), transparent calc(var(--cell) * .324)) 0 0 / var(--cell) var(--cell),
               radial-gradient(circle at 75% 75%, #fff 0 calc(var(--cell) * .294), transparent calc(var(--cell) * .324)) 0 0 / var(--cell) var(--cell); }
 .sleeve .quote { font: 400 clamp(30px, 4.3vw, 48px)/1 var(--grot); letter-spacing: -.02em; margin: 0; max-width: none; }

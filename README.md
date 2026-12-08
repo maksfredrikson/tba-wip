@@ -39,6 +39,8 @@ The first screen is the sky with the title on it. The title is Merriweather Blac
 
 The pieces carry no bar and no number. Each is a picture, a title, its state and its buttons, and space keeps them apart. The inner pages name their piece in the top bar, without a number.
 
+The strategy has no picture of its own, so its card shows a frame made in `site.css`: a sky from the model, the ball of dots, and one line from the strategy. Nothing else goes in it. It had a label row over a rule ("TBA V2 / Strategy" and the date), and Maksim had that taken out on 8 Dec 2026.
+
 The guide's card shows one frame of each type of content, in the guide's order: halftone, overprint, manual. `sync.sh` makes two of them from the kit: `img/guide-overprint.jpg` is the recap's cover C, and `img/guide-manual.jpg` is the carousel template's instruction plate. The halftone frame, `img/guide-frame-4.jpg`, was taken by hand from the guide.
 
 ## The look
