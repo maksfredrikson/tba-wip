@@ -5,7 +5,8 @@
 
 :root {
   /* ---------- LOUD: social, campaigns, events ---------- */
-  --ink: #1D4FD8;          /* the one ink */
+  --ink: #14161A;          /* black. Version 1's blue ink is gone: no blue anywhere (content guideline, 7 to 8 Dec 2026).
+                              Kept as a name so version 1's rules (.ink, .ball, .tag) fail safe, in black */
   --paper: #FBFAF7;        /* label sleeve paper (study D) */
   --paper-warm: #F4F3EE;   /* one-ink paper (studies C and E) */
   --black: #14161A;        /* type and rules */

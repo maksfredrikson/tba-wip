@@ -126,7 +126,8 @@
 
 :root {
   /* ---------- LOUD: social, campaigns, events ---------- */
-  --ink: #1D4FD8;          /* the one ink */
+  --ink: #14161A;          /* black. Version 1's blue ink is gone: no blue anywhere (content guideline, 7 to 8 Dec 2026).
+                              Kept as a name so version 1's rules (.ink, .ball, .tag) fail safe, in black */
   --paper: #FBFAF7;        /* label sleeve paper (study D) */
   --paper-warm: #F4F3EE;   /* one-ink paper (studies C and E) */
   --black: #14161A;        /* type and rules */
@@ -759,8 +760,8 @@ html[data-face="mix"] .gl-wrap :is(h1, h2):where(:not(.slide *)) { font-family: 
 .overlay.serif .quotes > li:only-child .q { font-size: 64px; line-height: 1.14; letter-spacing: -0.01em; }   /* one quote, Merriweather Light (8 Dec 2026) */
 .slide.op .num span.colon { display: inline; padding: 0; }   /* the ratio colon stays in the line (8 Dec 2026) */
 
-/* manual, redrawn 8 Dec: a hand pen line. The drawing sits in <g class="ink"> and gets the wobble filter; "o" is dotted, for where it is going */
-.opt .fig .ink { filter: url(#wob); }
+/* manual, redrawn 8 Dec: a hand pen line. The drawing sits in <g class="pen"> and gets the wobble filter; "o" is dotted, for where it is going */
+.opt .fig .pen { filter: url(#wob); }
 .opt .fig .t { stroke-width: 3.5; }
 .opt .fig .h { stroke-width: 2; stroke-linecap: round; }
 .opt .fig .o { fill: none; stroke: var(--black); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 13; }
@@ -1367,7 +1368,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
         </div>
         <div>
           <h3>Making one</h3>
-          <p>Add the class <code>opt</code> to a sleeve frame and draw the doodle as an inline SVG with the classes <code>t</code> (the pen line), <code>h</code> (a thinner line), <code>o</code> (dotted: where it is going), <code>c</code> (a step number) and <code>k</code> (a dot). Put the drawing in <code>&lt;g class="ink"&gt;</code>, so the page's wobble filter roughens it, and keep the words outside that group. The three frames below are in <code>kit/templates/carousel-4x5.html</code> as slides 05, 08 and 09.</p>
+          <p>Add the class <code>opt</code> to a sleeve frame and draw the doodle as an inline SVG with the classes <code>t</code> (the pen line), <code>h</code> (a thinner line), <code>o</code> (dotted: where it is going), <code>c</code> (a step number) and <code>k</code> (a dot). Put the drawing in <code>&lt;g class="pen"&gt;</code>, so the page's wobble filter roughens it, and keep the words outside that group. The three frames below are in <code>kit/templates/carousel-4x5.html</code> as slides 05, 08 and 09.</p>
         </div>
       </div>
     </div>
@@ -1381,7 +1382,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Resonance<br><b>in three steps</b></h2></div>
   <div class="mid">
     <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Open the app, breathe in as the ball grows, breathe out as it shrinks">
-      <g class="ink">
+      <g class="pen">
         <!-- 1: the phone, drawn by hand -->
         <path class="t" d="M72 96 Q70 70 96 71 L186 73 Q211 73 210 98 L207 342 Q207 367 182 366 L97 365 Q72 365 73 340 Z"/>
         <path class="t" d="M120 95 Q140 91 160 95"/>
@@ -1411,7 +1412,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Practices<br><b>you completed</b></h2></div>
   <div class="mid">
     <svg class="fig" viewBox="0 0 960 300" role="img" aria-label="One breath: in for 4 seconds, out for 6">
-      <g class="ink">
+      <g class="pen">
         <path class="h" d="M10 232 Q240 236 480 231 T950 233"/>
         <path class="t" d="M20 230 C 120 230, 250 52, 384 52 C 520 52, 700 230, 940 230"/>
         <circle class="k" cx="384" cy="52" r="9"/>
