@@ -13,7 +13,7 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 | `/` | Front page: the sky gradient fills the first screen, the five pieces follow | Written by hand: `index.html`, `site.css` |
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
 | `sky/` | Sky gradient: demo, the thirteen skies as backgrounds with the type each can carry, video, snippet | Page written by hand, the table of skies included. Demo, library and media copied from the sky gradient folder |
-| `guide/` | The content guide, version 2: the halftone guideline. The only guide on the site, and it holds only rules. It has two tabs for the typeface, which a link can open: `#archivo` (Archivo throughout) and `#merriweather` (Merriweather for the big numbers, Archivo for the rest) | Copied from the kit's file `content-guideline_halftone.html` as it stood when `sync.sh` last ran, with the site's bar put round it. The eight reference pictures by other people are left out: a description and a link stand in their place |
+| `guide/` | The content guide, version 2: the halftone guideline. The only guide on the site, and it holds only rules. It opens in the two typefaces the recap is set in: Merriweather for the big numbers, Archivo for the rest. A second tab shows Archivo alone. A link can open either: `#merriweather` or `#archivo` | Copied from the kit's file `content-guideline_halftone.html` as it stood when `sync.sh` last ran, with the site's bar put round it. The eight reference pictures by other people are left out: a description and a link stand in their place |
 | `guide-halftone/` | The guide's old address, from when it was a draft. It forwards to `guide/` and keeps the tab | Written by hand |
 | `templates/` | The six templates, the 2026 recap made with them, and how a piece gets made | Page written by hand. `content-kit/` holds what it shows: the kit with its templates, the recap working files, and a picture of each (`content-kit/sheets/`), all copied |
 
@@ -31,7 +31,7 @@ Maksim, 8 Dec 2026: the backgrounds and samples of the sky go on the sky gradien
 
 `tools/distribute.py` makes the guide's copy match, whatever the source holds. It cuts the skies and their table, the table that compares the guide's skies with the model, frames headed "C on the templates", and the section "Making a piece". It moves "The store and the app" and "Photographs" to sit right above "Good and not", numbers the sections again and rewrites every "section NN" in the text. If the source is already laid out this way, it changes nothing. It ends with an error, and `sync.sh` stops, if the copy does not come out as described. It cannot tell a new block that is not a rule: when the guide gains a section, read it and decide where it belongs.
 
-The same script does three smaller things to the copy. Where the text names "the sky gradient page" or "the templates page", the words become a link to that page. And the copy opens with "Version 2, set by Maksim" where the source opened with "Draft, not approved" and "Version 1 stays the guide in force until all three agree": the site shows this guide as the one guide. The sentence that Sergey and Eddie have not seen it stays. If the source changes its opening, the script finds nothing to replace and leaves it as written. Last, it repairs one line of the guide's script: with the skies gone, the source stopped filling in the figures it measures as the page loads, and the typeface table read "sets at – px". The copy fills them in again.
+The same script does three smaller things to the copy. Where the text names "the sky gradient page" or "the templates page", the words become a link to that page. It shortens the page's title to "TBA Content Guideline". Until 16 Dec 2026 it also rewrote the opening lines, because the source called the guide a draft; the source now says itself that it is version 2 and that the team saw it on 8 Dec, so the copy leaves the opening as written. Last, it repairs one line of the guide's script: with the skies gone, the source stopped filling in the figures it measures as the page loads, and the typeface table read "sets at – px". The copy fills them in again.
 
 ## The front page
 
@@ -41,7 +41,7 @@ The pieces carry no bar and no number. Each is a picture, a title, its state and
 
 The strategy has no picture of its own, so its card shows a frame made in `site.css`: a sky from the model, the ball of dots, and one line from the strategy. Nothing else goes in it. It had a label row over a rule ("TBA V2 / Strategy" and the date), and Maksim had that taken out on 8 Dec 2026.
 
-The guide's card shows one frame of each type of content, in the guide's order: halftone, overprint, manual. `sync.sh` makes two of them from the kit: `img/guide-overprint.jpg` is the recap's cover C, and `img/guide-manual.jpg` is the carousel template's instruction plate. The halftone frame, `img/guide-frame-4.jpg`, was taken by hand from the guide.
+The guide's card shows one frame of each type of content, in the guide's order: halftone, overprint, manual. `sync.sh` draws all three from the guide itself with Chrome, each from a frame it finds by name: "whole frame, sky" (`img/guide-halftone.jpg`), "C, the mark" (`img/guide-overprint.jpg`) and "manual, instruction plate" (`img/guide-manual.jpg`). So the pictures show the guide as it is, in the typefaces it opens in. If the guide renames one of these frames, the script says it found none and the old picture stays: give `sync.sh` the new name.
 
 ## The look
 
@@ -54,6 +54,8 @@ The site's own pages are set in the look of the content guide: Archivo in two we
 ```
 
 The script copies the current state of the prototype, the sky gradient and the content kit into this folder. It does not change the sources and does not touch the pages written by hand. It ends with a check for local paths, email addresses and private links in the copies. Look at the result, then commit and push.
+
+The recap's pictures come from the latest round in the kit's `exports/` folder: the highest number that holds a carousel sheet. `RECAP_ROUND=v3 ./sync.sh` shows another round. Pictures of a piece the round does not hold are removed. The kit's own tools (`render.sh`, `render-video.cjs` and the like) are not copied: the copy is for looking at.
 
 The picture of each template is the kit's own contact sheet. If the kit has none, or its sheet is older than the template, `sync.sh` makes one itself with Chrome, the way the kit's `render.sh` does, and says so. The picture test for blue runs on it as on the others.
 

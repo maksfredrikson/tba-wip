@@ -24,9 +24,9 @@ and ends with an error if the copy is not as described, so that sync.sh stops: l
 Three smaller things, so the copy agrees with the site round it:
   - where the text names "the sky gradient page" or "the templates page", the words become a link to that page;
   - the site shows this guide as version 2, the one guide (Maksim, 7 and 8 Dec 2026: "the templates must consume
-    the guideline", "It should be more definitive"). The source still opens with "Draft, not approved" and
-    "Version 1 stays the guide in force until all three agree". The copy opens with "Version 2, set by Maksim" and
-    keeps the sentence that Sergey and Eddie have not seen it;
+    the guideline", "It should be more definitive"). Until 16 Dec 2026 the source opened with "Draft, not approved"
+    and the copy put its own words there. Since then the source says it itself ("Version 2 ... shown to Sergey and
+    Eddie on 8 Dec ... Version 1 is kept for reference"), and the copy only shortens the page's title;
   - the guide's script measures a few figures as the page loads (the size a number was fitted to, a contrast) at
     the end of the function that used to draw the skies. With the skies gone, the source leaves that function at
     its first line, and the figures stay as dashes ("sets at – px"). The copy leaves it early only when the sky
@@ -52,10 +52,7 @@ NAMED = [(r'(Section )(\d\d)(, a proposal)', 'motion')]
 # pages of the site the text names in plain words
 PAGES = [('the sky gradient page', '../sky/#moments'), ('the templates page', '../templates/')]
 # how the copy states its standing: (as the source has it, as the copy has it)
-STANDING = [('<b>Draft, not approved.</b>', '<b>Version 2, set by Maksim.</b>'),
-            (' Version 1 stays the guide in force until all three agree.', ''),
-            ('<span class="gl-lb">Version 2, draft / halftone</span>', '<span class="gl-lb">Version 2 / halftone</span>'),
-            ('<title>TBA Content Guideline: halftone draft</title>', '<title>TBA Content Guideline</title>')]
+STANDING = [('<title>TBA Content Guideline: version 2, halftone</title>', '<title>TBA Content Guideline</title>')]
 
 # a line of the guide's script that stops it from filling in its measured figures: (as the source has it, as the copy has it)
 SCRIPT = [('if (!G || !box || !body) return;', 'if (!G) return;')]
@@ -205,7 +202,7 @@ def distribute(page):
     for a, b in STANDING:
         stated = stated.replace(a, b)
     if stated != text_:
-        did.append('it opens as version 2')
+        did.append('its title is short')
         text_ = stated
     page = text_ + rest
 

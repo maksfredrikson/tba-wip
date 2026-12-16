@@ -20,7 +20,7 @@
 
 <header class="pagehead">
   <h1>A clear sky through 24 <b>hours</b></h1>
-  <p class="lede">One model of the cloudless sky for a whole day and night. Give it a time and a place, or just the sun's height, and it gives the gradient. The same model draws the live demo, the stills and video for marketing, and a form the app can use.</p>
+  <p class="lede">One model of the cloudless sky for a whole day and night, with the night's stars. Give it a time and a place, or just the sun's height, and it gives the gradient. The same model draws the live demo, the stills and video for marketing, and a form the app can use.</p>
   <div class="actions">
     <a class="btn" href="demo.html">Open the live demo</a>
     <a class="pill" href="tba-sky.js">The library, one file</a>
@@ -38,7 +38,7 @@
 
 <section id="moments">
   <h2>Thirteen moments of one day</h2>
-  <p>Stills from the model at 1080 × 1920, shown smaller here. The day is the default one: 40° north on the March equinox, with sunrise at 06:00 and sunset at 18:00. These thirteen skies are the backgrounds of marketing pictures, and each still says which colour of type its sky takes.</p>
+  <p>Stills from the model at 1080 × 1920, shown smaller here. The day is the default one: 40° north on the March equinox, with sunrise at 06:00 and sunset at 18:00. These thirteen skies are the backgrounds of marketing pictures, and each still says which colour of type its sky takes. The stills were made on 7 Dec 2026, before the model had stars, so the night here has none. The live demo has them.</p>
   <ul class="stills">
     <li><img src="media/01_night_0000.jpg" width="540" height="960" alt="" loading="lazy"><span><b>00:00</b>Night<i>White type</i></span></li>
     <li><img src="media/02_dawn-blue-hour_0524.jpg" width="540" height="960" alt="" loading="lazy"><span><b>05:24</b>Dawn, blue hour<i>White type</i></span></li>
@@ -113,7 +113,7 @@
       <figcaption>Dusk. Post size, 10 seconds, 9 MB.</figcaption>
     </figure>
   </div>
-  <p class="small">Neither video has been uploaded to a social platform yet. Platforms encode video again, which can add bands to a dark sky.</p>
+  <p class="small">Both videos were made on 7 Dec 2026, before the model had stars. Neither has been uploaded to a social platform yet. Platforms encode video again, which can add bands to a dark sky.</p>
 </section>
 
 <section id="snippet">
@@ -121,7 +121,7 @@
   <div class="cols">
     <div>
       <h3 style="margin-top:0">On a web page</h3>
-      <p>One file, <a href="tba-sky.js"><code>tba-sky.js</code></a> (200 KB), and two lines. The band under the title of the <a href="../">front page</a> is drawn this way.</p>
+      <p>One file, <a href="tba-sky.js"><code>tba-sky.js</code></a> (230 KB), and two lines. The band under the title of the <a href="../">front page</a> is drawn this way.</p>
 <pre><code>&lt;script src="tba-sky.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   var view = TBASkyGL.create(canvas);
@@ -163,6 +163,7 @@ node tools/render.cjs video --size story \
         <li>The pink belt and the blue-grey band of the Earth's shadow, opposite the sun.</li>
         <li>Dawn and dusk that differ when you look along one bearing.</li>
         <li>A night that is deep blue and lighter towards the horizon, not flat black.</li>
+        <li>Stars at night, added on 15 Dec 2026 after the team asked for them. They turn with the sky, come out brightest first at dusk, fade towards the horizon and shimmer slowly.</li>
         <li>Day length by latitude and season.</li>
       </ul>
     </div>
@@ -170,7 +171,7 @@ node tools/render.cjs video --size story \
       <h3 style="margin-top:0">Left out</h3>
       <ul>
         <li>Clouds. The model leaves room for a cloud layer, and nothing is built.</li>
-        <li>The sun's disc, stars, the moon and the Milky Way.</li>
+        <li>The sun's disc, the real constellations, planets, the moon and the Milky Way. The stars are a generated field with as many of each brightness as the real sky, not a catalogue.</li>
         <li>Light pollution and changing weather.</li>
         <li>Wide-gamut colour. The output is sRGB.</li>
       </ul>
@@ -179,6 +180,7 @@ node tools/render.cjs video --size story \
         <li>A real phone, Safari and Firefox. The demo was run in Chrome only.</li>
         <li>The Flutter code. It has not been compiled or run.</li>
         <li>The frame cost on a phone.</li>
+        <li>How the stars' shimmer feels over a minute behind real text. It was judged from single frames and from numbers.</li>
       </ul>
     </div>
   </div>

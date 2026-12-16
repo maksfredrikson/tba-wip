@@ -15,9 +15,9 @@
 .overlay canvas.gblock, .overlay canvas.ht-photo { position: absolute; left: calc(-1 * var(--m)); top: 44px; width: calc(100% + 2 * var(--m)); height: calc(100% - 88px); pointer-events: none; }
 .overlay .is-fill { color: transparent; }
 
-/* 3. OPTION, TO CHOOSE: Merriweather as the main face. Add the class "serif" to a frame.
+/* 3. Merriweather as the main face. Add the class "serif" to a frame.
       Light for the line, bold for the word that matters and for the numerals. Labels stay in IBM Plex Mono.
-      Not approved: version 1 of the guide says "no serif". */
+      Picked by nobody on the 8 Dec calls; kept for comparison (the guide's option B). */
 .overlay.serif :is(.title, .hero, .mark, .note, .sub, .quotes .q) { font-family: "Merriweather", Georgia, serif; }
 .overlay.serif .title { font-weight: 300; font-size: 62px; line-height: 1.14; letter-spacing: -0.012em; }
 .overlay.serif .title b { font-weight: 700; }
@@ -26,10 +26,10 @@
 .overlay.serif .quotes .q { font-weight: 300; font-size: 40px; line-height: 1.24; letter-spacing: -0.005em; }
 .overlay.serif .quotes li + li { margin-top: 26px; }
 
-/* 4. OPTION, TO CHOOSE: overprint, in place of halftone. <section class="slide op">.
+/* 4. Overprint, in place of halftone. <section class="slide op">.
       The app's light accent ink, on white,, printed over black type: the light ink
       covers the black exactly, and the black shows through it as a dimmed colour. After an Are.na reference Maksim
-      picked (block 14011654). Not approved. */
+      picked (block 14011654). Weighed on the 8 Dec calls: not for Wrapped. Kept for another use, not yet named. */
 .slide.op { --op-accent: #DFEA87; --op-paper: #FFFFFF; --op-black: #14161A; --op-veil: 0.8;
   background: var(--op-paper); color: var(--op-black); padding: var(--m); display: flex; flex-direction: column; }
 .op .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 34px; flex: none; }
@@ -50,11 +50,13 @@
 .op .tag-pill span { color: var(--op-black); }
 .op .foot { display: flex; justify-content: space-between; flex: none; font: 400 21px/1.2 "Archivo", sans-serif; }
 
-/* 5. OPTION, TO CHOOSE: two faces with one job each. Add the class "mix" to a frame.
+/* 5. Two faces with one job each. Add the class "mix" to a frame.
       The big numerals in Merriweather Black at its largest optical size (high contrast: thin hairlines, heavy stems);
-      every other line stays Archivo. Asked for by Maksim on 7 Dec 2026. Not approved. */
+      every other line stays Archivo. Asked for by Maksim on 7 Dec 2026. Decided for Wrapped on 8 Dec: Wrapped is set in it.
+      For other pieces the face is still open. */
 .overlay.mix :is(.hero, .mark) { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-variation-settings: "opsz" 144;
-  letter-spacing: -0.035em; line-height: 0.92; }
+  letter-spacing: -0.035em; line-height: 0.92;
+  word-spacing: 0.12em; }   /* 16 Dec: Merriweather's space is narrow (0.16em) and the tracking takes it to 0.12em; this gives 0.24em, a visible word space */
 .overlay.mix .hero { padding-bottom: 0.08em; }   /* room for the descenders of a word set as the numeral */
 
 /* 6. OPTION C ON THE TEMPLATES: overprint over black and white, and figures drawn like an instruction manual.
@@ -152,3 +154,9 @@
 .slide.op .stack.solo { --op-stroke: 56px; }   /* one number alone, set as large as fits (840px): the green margin stays the 2-line cover's 56px (0.12em of 470px), it does not grow with the number */
 .overlay.serif .quotes > li:only-child .q { font-size: 64px; line-height: 1.14; letter-spacing: -0.01em; }   /* one quote, Merriweather Light (8 Dec 2026) */
 .slide.op .num span.colon { display: inline; padding: 0; }   /* the ratio colon stays in the line (8 Dec 2026) */
+
+/* manual, redrawn 8 Dec: a hand pen line. The drawing sits in <g class="ink"> and gets the wobble filter; "o" is dotted, for where it is going */
+.opt .fig .ink { filter: url(#wob); }
+.opt .fig .t { stroke-width: 3.5; }
+.opt .fig .h { stroke-width: 2; stroke-linecap: round; }
+.opt .fig .o { fill: none; stroke: var(--black); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 13; }

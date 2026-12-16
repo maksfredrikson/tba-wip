@@ -132,7 +132,7 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
                  (data-colour="auto" picks), the ball and photographs printed as dots. Never a colour on a sky.
        on white: class "opt", black Archivo type, photographs in colour, and the light accent only as overprint:
                  the number in black Archivo, then the same number in the same font, size and place in green, with a thick green stroke.
-                 Manual-style frames on white (figures, lists) carry no green.
+                 Manual-style frames on white (small hand-drawn doodles, lists) carry no green. Redrawn on 8 Dec to be warmer and less technical.
      Copy this file with kit/new-batch.sh, keep the frames you need, delete the rest. Slide names are kept from version 1
      so links to the previews keep working. Words are from the 2026 Wrapped batch, as filler. -->
 <body data-motif>
@@ -243,25 +243,27 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
 <!-- manual frames, on white: figures drawn like an instruction manual (thin lines, numbered callouts, dimension arrows,
      a FIG. caption) beside black type. No green on these: overprint belongs to the cover and number frames only. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#14161A" stroke-width="1.6"/></marker></defs>
+  <defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#14161A" stroke-width="1.6"/></marker></defs>
 </svg>
 <section class="slide sleeve opt" data-name="number-figure">
   <div class="top"><span class="label">PRACTICES 04</span><span class="label">2026</span></div>
   <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Practices<br><b>you completed</b></h2></div>
   <div class="mid">
-    <svg class="fig" viewBox="0 0 960 300" role="img" aria-label="Figure 1: one breath, 4 seconds in, 6 seconds out">
-      <line class="h" x1="0" y1="210" x2="960" y2="210"/>
-      <path class="t" d="M20 210 C 120 210, 250 40, 384 40 C 520 40, 700 210, 940 210"/>
-      <line class="d" x1="384" y1="40" x2="384" y2="210"/>
-      <line class="h" x1="20" y1="250" x2="384" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
-      <line class="h" x1="384" y1="250" x2="940" y2="250" marker-start="url(#ar)" marker-end="url(#ar)"/>
-      <line class="h" x1="20" y1="226" x2="20" y2="266"/><line class="h" x1="384" y1="226" x2="384" y2="266"/><line class="h" x1="940" y1="226" x2="940" y2="266"/>
-      <text x="202" y="290" text-anchor="middle">IN 4 S</text><text x="662" y="290" text-anchor="middle">OUT 6 S</text>
-      <line class="h" x1="384" y1="40" x2="470" y2="0"/><circle class="c" cx="490" cy="0" r="20"/><text x="490" y="8" text-anchor="middle">1</text>
-      <line class="h" x1="660" y1="128" x2="740" y2="80"/><circle class="c" cx="760" cy="70" r="20"/><text x="760" y="78" text-anchor="middle">2</text>
-      <circle class="k" cx="384" cy="40" r="7"/>
+    <svg class="fig" viewBox="0 0 960 300" role="img" aria-label="One breath: in for 4 seconds, out for 6">
+      <g class="ink">
+        <path class="h" d="M10 232 Q240 236 480 231 T950 233"/>
+        <path class="t" d="M20 230 C 120 230, 250 52, 384 52 C 520 52, 700 230, 940 230"/>
+        <circle class="k" cx="384" cy="52" r="9"/>
+        <path class="h" d="M384 22 L384 6 M356 30 L346 18 M412 30 L422 18"/>
+        <path class="t" d="M96 168 Q146 110 212 78"/><path class="t" d="M205 89 L212 78 L199 77"/>
+        <path class="t" d="M560 66 Q664 94 756 160"/><path class="t" d="M743 159 L756 160 L751 148"/>
+        <path class="h" d="M392 60 Q424 92 454 104 M640 178 Q656 196 676 204"/>
+      </g>
+      <text x="96" y="112" text-anchor="middle">IN 4 S</text><text x="830" y="130" text-anchor="middle">OUT 6 S</text>
+      <circle class="c" cx="474" cy="112" r="20"/><text x="474" y="120" text-anchor="middle">1</text>
+      <circle class="c" cx="696" cy="210" r="20"/><text x="696" y="218" text-anchor="middle">2</text>
     </svg>
-    <div class="figcap"><span class="label s">FIG. 1  ONE PRACTICE, ONE BREATH</span><span class="label s">1 TOP  2 EXHALE</span></div>
+    <div class="figcap"><span class="label s">ONE PRACTICE, ONE BREATH</span><span class="label s">1 TOP  2 LET GO</span></div>
   </div>
   <div class="bottom">
     <p class="hero"><span data-fit="320">837,509</span></p>
@@ -275,26 +277,26 @@ html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tb
   <div class="top"><span class="label">HOW TO 02</span><span class="label">5.5:5.5</span></div>
   <div class="head" style="min-height:0"><h2 class="title" style="max-width:none">Resonance<br><b>in three steps</b></h2></div>
   <div class="mid">
-    <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Figure 2: open the app, breathe in as the ball grows, breathe out as it shrinks">
-      <!-- 1: the phone -->
-      <rect class="t" x="40" y="70" width="200" height="300" rx="26"/>
-      <line class="h" x1="110" y1="92" x2="170" y2="92"/>
-      <circle class="t" cx="140" cy="220" r="46"/>
-      <!-- 2: in -->
-      <circle class="t" cx="480" cy="220" r="52"/><circle class="d" cx="480" cy="220" r="118"/>
-      <line class="h" x1="480" y1="162" x2="480" y2="112" marker-end="url(#ar)"/><line class="h" x1="480" y1="278" x2="480" y2="328" marker-end="url(#ar)"/>
-      <line class="h" x1="422" y1="220" x2="372" y2="220" marker-end="url(#ar)"/><line class="h" x1="538" y1="220" x2="588" y2="220" marker-end="url(#ar)"/>
-      <!-- 3: out -->
-      <circle class="d" cx="820" cy="220" r="118"/><circle class="t" cx="820" cy="220" r="52"/>
-      <line class="h" x1="820" y1="104" x2="820" y2="156" marker-end="url(#ar)"/><line class="h" x1="820" y1="336" x2="820" y2="284" marker-end="url(#ar)"/>
-      <line class="h" x1="704" y1="220" x2="756" y2="220" marker-end="url(#ar)"/><line class="h" x1="936" y1="220" x2="884" y2="220" marker-end="url(#ar)"/>
-      <!-- callouts -->
+    <svg class="fig" viewBox="0 0 960 420" role="img" aria-label="Open the app, breathe in as the ball grows, breathe out as it shrinks">
+      <g class="ink">
+        <!-- 1: the phone, drawn by hand -->
+        <path class="t" d="M72 96 Q70 70 96 71 L186 73 Q211 73 210 98 L207 342 Q207 367 182 366 L97 365 Q72 365 73 340 Z"/>
+        <path class="t" d="M120 95 Q140 91 160 95"/>
+        <circle class="t" cx="140" cy="222" r="40"/>
+        <path class="h" d="M226 150 L240 136 M230 172 L250 168 M218 130 L222 112"/>
+        <!-- 2: in, the small ball grows to the dotted circle -->
+        <circle class="t" cx="480" cy="220" r="50"/><circle class="o" cx="480" cy="220" r="118"/>
+        <path class="t" d="M525 175 Q544 166 554 146"/><path class="t" d="M555 159 L554 146 L543 153"/><path class="t" d="M525 265 Q534 284 554 294"/><path class="t" d="M541 295 L554 294 L547 283"/><path class="t" d="M435 265 Q416 274 406 294"/><path class="t" d="M405 281 L406 294 L417 287"/><path class="t" d="M435 175 Q426 156 406 146"/><path class="t" d="M419 145 L406 146 L413 157"/>
+        <!-- 3: out, the big ball shrinks to the small dotted circle -->
+        <circle class="t" cx="820" cy="220" r="118"/><circle class="o" cx="820" cy="220" r="50"/>
+        <path class="t" d="M894 146 Q884 166 865 175"/><path class="t" d="M872 164 L865 175 L878 176"/><path class="t" d="M894 294 Q874 284 865 265"/><path class="t" d="M876 272 L865 265 L864 278"/><path class="t" d="M746 294 Q756 274 775 265"/><path class="t" d="M768 276 L775 265 L762 264"/><path class="t" d="M746 146 Q766 156 775 175"/><path class="t" d="M764 168 L775 175 L776 162"/>
+      </g>
       <circle class="c" cx="40" cy="28" r="22"/><text x="40" y="36" text-anchor="middle">1</text>
       <circle class="c" cx="380" cy="28" r="22"/><text x="380" y="36" text-anchor="middle">2</text>
       <circle class="c" cx="720" cy="28" r="22"/><text x="720" y="36" text-anchor="middle">3</text>
       <text x="140" y="412" text-anchor="middle">OPEN</text><text x="480" y="412" text-anchor="middle">IN AS IT GROWS</text><text x="820" y="412" text-anchor="middle">OUT AS IT SHRINKS</text>
     </svg>
-    <div class="figcap"><span class="label s">FIG. 2  RESONANCE BREATHING</span><span class="label s">5.5 S IN  5.5 S OUT</span></div>
+    <div class="figcap"><span class="label s">RESONANCE BREATHING</span><span class="label s">5.5 S IN  5.5 S OUT</span></div>
   </div>
   <div class="bottom"><p class="note">Ten minutes. Nothing else to do.<br>The ball keeps the time for you.</p></div>
   <div class="rule"></div>
