@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG experience map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+:root{
+  /* Look: the content guideline as of 8 Dec 2026 (ContentKit), which replaces version 1's blue ink and grey.
+     Pure black on pure white. Archivo 400 beside 600 in the same colour, IBM Plex Mono capitals for labels, one 4 px rule.
+     The drawing follows the guideline's third content type, "manual": white ground, black only, a round pen line with a
+     slight wobble, numbered steps in circles, step names in mono capitals, dotted for where something is going.
+     The light accent #DFEA87 appears as overprint (an exact copy of one black number laid over it with a stroke) and, since Maks asked on 16 Dec, as a neat highlight marker on the key points.
+     No panels and no tints: areas are left white, separators are lines of dots. Single theme by choice. */
+  --white:#FFFFFF; --black:#14161A; --accent:#DFEA87;
+  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  --dots:2px dotted var(--black);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--white)}
+body{margin:0;background:var(--white);color:var(--black);font:400 17px/1.5 var(--display);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1520px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
+.label{font:400 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+a{color:var(--black);text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+h1{font:600 clamp(44px,8.4vw,112px)/1 var(--display);letter-spacing:-.02em;margin:.3em 0 .22em -.03em;text-wrap:balance}
+h2{font:600 clamp(32px,4.6vw,56px)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 .5em -.02em;text-wrap:balance}
+h3{font:600 22px/1.25 var(--display);letter-spacing:-.01em;margin:0}
+h3 .second{font-weight:400}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.15em}
+li{margin-bottom:.35em}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.3;max-width:38em}
+.note{font-size:15px;max-width:76ch}
+
+header{padding:28px 0 8px}
+.toprow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;padding-top:14px;border-top:4px solid var(--black)}
+.tag{font:400 11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;margin-right:8px}
+.tag::before,.key::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--black)}
+.tag.said::before,.key.said::before{background:transparent;box-shadow:inset 0 0 0 2.5px var(--black)}
+.tag.draft::before,.key.draft::before{background:transparent;box-shadow:inset 0 0 0 1px var(--black)}
+.key.slotk::before{display:none}
+.key.loopk::before{width:26px;height:11px;vertical-align:-2px;background:radial-gradient(circle,var(--black) 1.9px,transparent 2.4px) 1px 50%/8px 100% repeat-x,var(--accent)}
+.key.markk::before{width:22px;height:11px;vertical-align:-2px;background:var(--accent)}
+.key.gatek::before{background:var(--accent);border-radius:50%;width:11px;height:11px;border:2px solid var(--black);box-shadow:inset 0 0 0 1.5px var(--accent),inset 0 0 0 2.5px var(--black);vertical-align:-2px}
+.key.routek::before{width:18px;height:4px;vertical-align:2px}
+.key.dashk::before{width:18px;height:0;background:none;border-top:2px dashed var(--black);vertical-align:3px}
+
+section{padding:52px 0 20px}
+.sec{display:flex;justify-content:space-between;gap:16px;border-top:4px solid var(--black);padding-top:12px;margin-bottom:24px}
+
+.personas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.pbtn{background:none;border:0;border-top:var(--dots);padding:12px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pbtn b{font:400 clamp(30px,3.6vw,46px)/1 var(--display);letter-spacing:-.02em}
+.pbtn .role{font:400 16px/1.3 var(--display)}
+.pbtn:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.pbtn[aria-pressed="true"]{border-top:4px solid var(--black);padding-top:10px}
+.pbtn[aria-pressed="true"] b{font-weight:600}
+.pcard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,4fr);gap:28px 36px;border-top:var(--dots);padding:20px 0 0}
+.pcard blockquote{margin:8px 0 0;font:400 21px/1.3 var(--display);letter-spacing:-.01em;max-width:28em}
+.pcard cite{display:block;font-style:normal;margin-top:12px;font:400 15px/1.5 var(--display)}
+.pcard ul{margin-top:8px;font-size:16px}
+.pcard ul.plain{list-style:none;padding:0}
+
+/* per 100: the deck's figures on one line, each with its own base */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 24px;margin:0 0 12px}
+.sitem{border-top:var(--dots);padding:14px 0 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sitem b{font:600 clamp(44px,5.6vw,84px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sitem span{font-size:15px;line-height:1.35;max-width:15em}
+.sitem .label{font-size:10.5px}
+/* overprint, as the guideline defines it: the black number, and an exact copy on top in the light accent with a stroke,
+   at 85% as a whole, so the black shows through as olive. Used once on the page, on the 63. */
+.op{position:relative;display:inline-block;align-self:flex-start}
+.op::after{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent);-webkit-text-stroke:.12em var(--accent);opacity:.85;pointer-events:none}
+.thesis{font-size:clamp(19px,2.2vw,24px);line-height:1.3;max-width:40em;margin:0 0 28px}
+/* the marker: Maks asked on 16 Dec for the key points to be highlighted as with a highlight marker, neatly.
+   One even band in the light accent behind black type, squared off, the same height on every line. */
+mark{color:inherit;background:linear-gradient(to bottom,transparent 10%,var(--accent) 10%,var(--accent) 92%,transparent 92%);padding:0 .16em;margin:0 -.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.scroll{overflow-x:auto}
+.map{min-width:1340px;background:var(--white);padding:0 0 16px;display:grid;
+  grid-template-columns:minmax(0,84fr) minmax(0,200fr) minmax(0,140fr) minmax(0,136fr) minmax(0,164fr) minmax(0,226fr) minmax(0,188fr) minmax(0,136fr) minmax(0,146fr)}
+.cell{padding:10px 10px 12px;border-bottom:var(--dots);font-size:13.5px;line-height:1.4;min-width:0;overflow-wrap:break-word}
+.cell.ph{border-left:var(--dots)}
+.cell.first{border-left:0}
+.cell.last{border-bottom:0}
+.cell ul{padding-left:1.05em}
+.cell .tag{display:block;margin:0 0 3px}
+.rowhead{padding-left:0;padding-right:4px}
+.rowhead.label{font-size:10.5px;line-height:1.6}
+.corner{border-bottom:4px solid var(--black);display:flex;align-items:flex-end}
+.stagehead{background:none;border:0;border-bottom:4px solid var(--black);border-left:var(--dots);text-align:left;padding:14px 10px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stagehead.first{border-left:0}
+.stagehead b{font:400 22px/1.1 var(--display);letter-spacing:-.01em}
+.stagehead .label{font-size:10.5px}
+.stagehead .q{font-size:13px;line-height:1.3}
+.stagehead:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.stagehead[aria-pressed="true"]{border-top:4px solid var(--black);border-left:4px solid var(--black);border-right:4px solid var(--black);padding:10px 6px 10px}
+.stagehead[aria-pressed="true"] b{font-weight:600}
+.cell.on{border-left:4px solid var(--black);border-right:4px solid var(--black);padding-left:6px;padding-right:6px}
+.cell.on.last{border-bottom:4px solid var(--black)}
+.meas .fig{font:600 34px/1 var(--display);letter-spacing:-.02em;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.meas .fig.slot{font-weight:400}
+.meas .ctx{margin-top:6px}
+.idea{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--black);padding:8px 9px;margin-top:8px;font:400 13.5px/1.36 var(--display);color:var(--black)}
+.idea:first-child{margin-top:0}
+.idea:hover{box-shadow:inset 0 0 0 1px var(--black)}
+
+/* the drawing: a manual figure. Everything inside g.ink is the pen and gets the wobble; words and step numbers stay outside it. */
+.plate{grid-column:1/-1;position:relative;border-bottom:var(--dots);container-type:inline-size}
+#diagram{display:block;width:100%;height:auto}
+/* a black step number is a link to the screens for that step. On the plate it sits where the white number circle would be,
+   sized in the plate's own units so it scales with the drawing. */
+.no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--black);color:var(--white);font:400 10px/1 var(--mono);text-decoration:none;flex:none}
+.no:hover{box-shadow:0 0 0 4px var(--accent)}
+.plate .no{position:absolute;transform:translate(-50%,-50%);width:23px;height:23px;font-size:9px;width:1.72cqw;height:1.72cqw;font-size:.67cqw}
+.scr{margin:0 0 14px}
+.scr:last-child{margin-bottom:0}
+.scrh{display:flex;align-items:center;gap:7px;margin:0 0 6px}
+.scrh .label{font-size:10.5px;line-height:1.3}
+.cell ul.links{list-style:none;padding:0;margin:0}
+.links li{margin:0 0 5px}
+.links .label{font-size:9.5px;margin-left:6px;white-space:nowrap}
+.key.nok::before{border-radius:50%;width:11px;height:11px;vertical-align:-2px}
+#diagram .ink{filter:url(#wob)}
+#diagram .div{stroke:var(--black);stroke-width:1.6;stroke-dasharray:.1 6;stroke-linecap:round;fill:none}
+#diagram .sel{fill:none;stroke:var(--black);stroke-width:4}
+#diagram .edge{fill:none;stroke:var(--black);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#diagram .edge.dash{stroke-dasharray:7 7}
+#diagram .edge.on{stroke-width:4.6}
+#diagram .edge.dash.on{stroke-dasharray:10 10}
+#diagram .edge.loop{stroke-width:5.5;stroke-dasharray:.1 12}
+#diagram .hl{fill:none;stroke:var(--accent);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+#diagram .mk{fill:none;stroke:var(--black);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#diagram .mk.t{stroke-width:4.6}
+#diagram .mk.l{stroke-width:3.8}
+#diagram .ico{fill:none;stroke:var(--black);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round}
+#diagram .ico.nb{stroke-dasharray:6 8.5;stroke-width:3.6}
+#diagram .ring{fill:none;stroke:var(--black);stroke-width:3.6}
+#diagram .hlf{fill:var(--accent);stroke:none}
+#diagram .ring2{fill:none;stroke:var(--black);stroke-width:1.6}
+#diagram .ring.nb,#diagram .ring2.nb{stroke-dasharray:5 6}
+#diagram .num{font:600 26px var(--display);fill:var(--black)}
+#diagram .sc{fill:var(--white);stroke:var(--black);stroke-width:1.8}
+#diagram .sn{font:400 9.5px var(--mono);fill:var(--black)}
+#diagram .c{font:400 13.5px var(--display);fill:var(--black)}
+#diagram .lab{font:400 11px var(--mono);letter-spacing:.04em;fill:var(--black)}
+#diagram .hit{fill:transparent;stroke:transparent;stroke-width:1}
+#diagram .node{cursor:pointer;outline:none}
+#diagram .node:hover .hit{stroke:var(--black);stroke-dasharray:.1 5;stroke-linecap:round;stroke-width:1.5}
+#diagram .node:focus-visible .hit{stroke:var(--black);stroke-width:2.5}
+
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+textarea,select{font:400 16px/1.5 var(--display);color:var(--black);background:var(--white);border:1px solid var(--black);border-radius:0;padding:12px;width:100%}
+textarea{resize:vertical}
+::placeholder{color:var(--black);opacity:1}
+.row{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--white);color:var(--black);border:4px solid var(--black);padding:0 20px;min-height:46px;font:600 16px/1 var(--display);letter-spacing:-.01em}
+.btn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.btn:disabled{border-style:dotted;cursor:default}
+.link{background:none;border:0;padding:0;min-height:44px;font:400 12px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--black);text-decoration:underline;text-underline-offset:3px}
+.link:hover{text-decoration-thickness:3px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:480px;overflow-y:auto;padding:2px}
+.msg{padding:12px 14px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.45;background:var(--white)}
+.msg.me{align-self:flex-end;border:1px solid var(--black);border-right:4px solid var(--black)}
+.msg.them{align-self:flex-start;border:1px solid var(--black);border-left:4px solid var(--black)}
+.msg small{display:block;font:400 11px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.empty{font-size:16px}
+
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:14px 0 0}
+.rules>li{counter-increment:r;border-top:var(--dots);padding:12px 0 14px;margin:0;font-size:16px;line-height:1.45}
+.rules>li::before{content:counter(r,decimal-leading-zero);font:400 12px/1.5 var(--mono);letter-spacing:.04em;display:block;margin-bottom:2px}
+.gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin:14px 0 36px;padding:0;list-style:none}
+.gloss>div{border-top:var(--dots);padding:12px 0 16px;min-width:0}
+.gloss dt{font:600 20px/1.2 var(--display);letter-spacing:-.01em;margin:2px 0 6px}
+.gloss dt .label{display:block;font-weight:400;margin-bottom:2px}
+.gloss dd{margin:0;font-size:15.5px;line-height:1.42}
+.gloss dd.where{font-size:14px;margin-top:6px}
+.src{list-style:none;padding:0;margin:0}
+.src li{border-top:var(--dots);padding:10px 0 12px;margin:0;font-size:16px;max-width:none}
+footer{padding:0 0 56px}
+footer .sec{margin-bottom:0}
+@media (max-width:1000px){
+  .personas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard,.two,.cols3{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gloss{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.cut{display:inline-block;font:400 10.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px dashed currentColor;padding:0 5px;white-space:nowrap;vertical-align:.12em}
+.cutbanner{border:2px dashed var(--black);padding:12px 16px 2px;margin:20px 0 18px;max-width:780px}
+.cutbanner p{margin:0 0 10px;max-width:none}
+b.gone .cut,.fig.gone .cut{font-size:12px;vertical-align:.4em}
+.fig.gone{font-size:20px!important}
+</style>
+<!-- tba-frame -->
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<body>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../#research">&larr; All pieces</a><span>Experience map</span></div></div>
+<!-- /tba-frame -->
+
+<div class="wrap">
+<header>
+  <div class="toprow label"><span>The Breathing App / OG experience map / 16 Dec 2026</span><span>Draft 9 / one language with the analytics deck</span></div>
+  <h1>From a reel to a habit.</h1>
+  <p class="lede">How a new customer gets from a social post to a lasting practice and a paid plan in The Breathing App. The eight stages are the ones in the <a href="../#feature-insights">analytics deck</a> (Amplitude, November 2026). Pick a persona from the Prague workshop to see their route, then test an idea on them in the chat.</p>
+<div class="cutbanner"><p class="label">Taken out of this copy / 81 analytics figures and 7 prices</p><p>Anyone with the link can open this page, so the app’s figures and planned prices stay off it, and so do the revenue and the terms of the year-end offer. Each one is marked <span class="cut">figure removed</span> where it stood. Open question for the founders: how do we share these?</p></div>
+  <div class="legend label">
+    <span class="key">Measured / Amplitude, November 2026</span>
+    <span class="key said">Said / in the workshop or a team call</span>
+    <span class="key draft">Draft / my reading, to confirm or rewrite</span>
+    <span class="key slotk">[__] / a number nobody has yet</span>
+    <span class="key"><span class="cut">figure removed</span> / taken out of this public copy</span>
+    <span class="key loopk">Dotted line under the marker / the habit loop</span>
+    <span class="key markk">Marker / a key point</span>
+    <span class="key gatek">Double ring on the marker / a paywall, a conversion step</span>
+    <span class="key routek">Thick line / the selected persona's likely route, a draft</span>
+    <span class="key dashk">Dashed drawing / not built or not decided</span>
+    <span class="key nok">Black number / opens the screens for that step</span>
+  </div>
+</header>
+
+<section aria-label="Personas">
+  <div class="sec label"><span>01 / Who</span><span>Prague workshop / 4 Jun 2026</span></div>
+  <h2>Personas</h2>
+  <div class="personas" id="personas"></div>
+  <div class="pcard" id="pcard"></div>
+</section>
+
+<section aria-label="The map">
+  <div class="sec label"><span>02 / Where</span><span>Eight stages / three loops / two gates</span></div>
+  <h2>The map</h2>
+  <p class="thesis">Three loops and two gates. A habit forms in the loops and the gates ask for money. Of 100 installs, <mark><span class="cut">figure removed</span> reach loop 2 in their first week</mark>, which makes the loop the widest gap on the map.</p>
+  <div class="strip" aria-label="Six figures per 100 people">
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 who tap Get Started finish the first breath</span><span class="label">Stage 3 / Try</span></div>
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 installs finish a practice of their own in week one</span><span class="label">Stage 5 / Practise</span></div>
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 new users are active the next month</span><span class="label">Stage 8 / Sustain</span></div>
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 people who completed a practice are active the next month</span><span class="label">The loop at work</span></div>
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 installs start a trial within 15 days</span><span class="label">Stage 4 / Convert 1</span></div>
+    <div class="sitem"><b class="gone"><span class="cut">figure removed</span></b><span>in 100 installs end up paying, since <span class="cut">figure removed</span> of trials convert</span><span class="label">Stage 4 / Convert 1</span></div>
+  </div>
+  <p class="note" style="margin-bottom:28px">Amplitude, 1 to 30 November 2026. The two next-month figures come from the July to October cohorts. Each figure names its own base, because install, new user and Get Started tap are three different counts. They are defined under One language.</p>
+  <div class="scroll"><div class="map" id="map"></div></div>
+  <p class="note" id="hint" style="margin-top:14px">A black step number opens the screens for that step, and the Screens row lists every one. Build is TestFlight 2.5.6, and Drawn is a proposal that is not built. They open on this site. The build is compared with the design system in the <a href="../onion/">onion skins</a>, and every figure has its slide in the <a href="../#feature-insights">analytics deck</a>. Select a stage or any drawing to set where the chat takes place, or a boxed idea to send it to the chat.</p>
+</section>
+
+<section aria-label="Test an idea">
+  <div class="sec label"><span>03 / What if</span><span>Chat with a persona</span></div>
+  <h2>Test an idea</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Context layer</h3>
+      <p class="note">This is everything the persona knows and feels going into the conversation. Edit it to try a different version of the person; your edits stay in this browser.</p>
+      <textarea id="ctx" rows="13" aria-label="Persona context"></textarea>
+      <div class="row">
+        <button class="link" id="resetCtx" type="button">Reset to workshop version</button>
+        <button class="link" id="copyCtx" type="button">Copy as prompt</button>
+        <span class="note" id="copyNote" role="status"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 id="chatTitle">Talk to the persona</h3>
+      <div class="row">
+        <label for="stageSel" class="label">Moment</label>
+        <select id="stageSel" style="width:auto;flex:1;min-width:200px"></select>
+        <button class="link" id="clearChat" type="button">Clear</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <textarea id="say" rows="3" placeholder="Describe what the persona sees or is offered, for example: after your first two minutes we show you this week as a row of breaths and offer three minutes tomorrow with a new sound." aria-label="Your idea or message"></textarea>
+      <div class="row">
+        <button class="btn" id="send" type="button">Show it to the persona</button>
+        <span class="note" id="chatNote" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Rules, numbers and gaps">
+  <div class="sec label"><span>04 / Ground</span><span>Workshop, team calls and Amplitude</span></div>
+  <h2>What we know</h2>
+  <div class="cols3">
+    <div><h3>Rules and findings</h3><ol class="rules" id="rules"></ol></div>
+    <div><h3>Numbers, with their base</h3><ol class="rules" id="numbers"></ol></div>
+    <div><h3>Gaps to close</h3><ol class="rules" id="gaps"></ol></div>
+  </div>
+</section>
+
+<section aria-label="One language">
+  <div class="sec label"><span>05 / Words</span><span>Shared by this map, the analytics deck and the onboarding map</span></div>
+  <h2>One language</h2>
+  <p class="note" style="margin-bottom:20px">The same eight stage names and the same words for numbers are used here, in the <a href="../#feature-insights">analytics deck</a> and in the <a href="../onboarding/">onboarding map</a>. The earlier draft of this map called the stages Scrolling, Checking, First breath, Ritual, Commitment and Practice. Those names are retired.</p>
+  <h3>Stages</h3>
+  <dl class="gloss" id="glossStages"></dl>
+  <h3>Words for numbers</h3>
+  <dl class="gloss">
+    <div><dt>Install</dt><dd>A first launch of the app, as Amplitude sees it. <span class="cut">figure removed</span> in November 2026. App Store downloads are a separate count that Amplitude does not hold.</dd></div>
+    <div><dt>Get Started tap</dt><dd>The first tracked action in onboarding. <span class="cut">figure removed</span> in November. Every rate inside Try is a share of this.</dd></div>
+    <div><dt>New user</dt><dd>A person Amplitude flags as new that month. <span class="cut">figure removed</span> in November, a larger count than installs. The <span class="cut">figure removed</span> next-month figure uses it. Counted on installs instead, it is <span class="cut">figure removed</span>.</dd></div>
+    <div><dt>Monthly active</dt><dd>Anyone with at least one event in a calendar month. <span class="cut">figure removed</span> in November.</dd></div>
+    <div><dt>Practice</dt><dd>A finished breathing session. The guided first breath in Try is counted on its own, so a person can finish it and still have no practice.</dd></div>
+    <div><dt>Trial start</dt><dd>A 7-day trial begun within 15 days of the install, as Adapty reports it. That is the <span class="cut">figure removed</span>. The onboarding map shows <span class="cut">figure removed</span> at the same gate, on another base (Get Started taps), window (one day) and event (a purchase on the onboarding paywalls). Paid means a trial that turned into a paid plan.</dd></div>
+    <div><dt>Back next month</dt><dd>Any activity in the following calendar month. Read from the July to October cohorts.</dd></div>
+    <div><dt>Tier</dt><dd>The deck sorts each monthly active once, by the most they did. Browsing <span class="cut">figure removed</span>, Engaged <span class="cut">figure removed</span>, Practised <span class="cut">figure removed</span>. Disengaged is <span class="cut">figure removed</span> of October's actives, absent in November.</dd></div>
+    <div><dt>Loop</dt><dd>A cue, a practice, progress shown, a next step, then the cue again. Drawn as a dotted line under the marker, in three places.</dd></div>
+    <div><dt>Gate</dt><dd>A paywall. Convert 1 is the trial paywall and Convert 2 is the workouts paywall. Drawn as double rings on the marker.</dd></div>
+    <div><dt>[__]</dt><dd>A number nobody has yet, either because nothing tracks it or because the feature is not built. The deck uses the same mark.</dd></div>
+    <div><dt>Measured, Said, Draft</dt><dd>Measured comes from Amplitude. Said was stated in the workshop or a team call. Draft is my reading and waits for a yes or a rewrite.</dd></div>
+  </dl>
+</section>
+
+<section aria-label="Sources">
+  <div class="sec label"><span>06 / Sources</span><span>Checked 16 Dec 2026</span></div>
+  <ul class="src">
+    <li><a href="../#feature-insights">Breathing App Feature Insights</a>, the analytics deck. Amplitude project TBA OG. The deck covers January to November 2026 and keeps November as its month for detail, which is the month used here, with retention from the July to October cohorts. Every figure tagged Measured comes from it, and its funnel slide links back to this map.</li>
+    <li><a href="../onboarding/">OG onboarding map</a>. Screens, events and per-screen numbers for stages 3 to 5. Tracking gaps are listed in the <a href="../docs/analytics/">tracking requirements</a>.</li>
+    <li>Prague workshop recording, Letenska terasa, 4 June 2026, 1 h 59 min. Transcribed by machine for this map, so names and a few passages may be misheard. Timestamps refer to it.</li>
+    <li>Team calls: Breath Coach Calibration and Onboarding (17 Aug 2026), Upsell Sound Design and Content AI (20 Nov), Prague Event Design Brainstorm (26 Nov), Longevity Workout Platform Design (4 Dec).</li>
+    <li>Maks, 16 Dec 2026: breathing in the feed as the start of the habit, and the habit loop as the thing to optimize.</li>
+    <li><a href="../docs/find-your-pace/">Find your pace: personal ratio calibration</a>. Placement decided by Maks on 16 Dec 2026: a free taste, the 7-day calibration as the Pro trial, the Resonance Test in Pro. The flow can be played screen by screen in the <a href="../screens/walk/">calibration walkthrough</a>.</li>
+    <li>Screens the step numbers lead to: the <a href="../onboarding/">OG onboarding map</a> and the <a href="../onion/">onion skins</a> for TestFlight 2.5.6, the <a href="../screens/walk/">Find your pace walkthrough</a>, the <a href="../screens/workouts/">workouts screens</a>, the <a href="../screens/cleanup/">2.5.6 cleanup</a>, <a href="../screens/recap/">Your 2026 in breaths</a> and the <a href="../website/">website preview</a>.</li>
+    <li>Structure follows the DHA Diabetes Journey example: situation, motive, a drawn path with branches and loops, challenges, concepts.</li>
+    <li>Look: the content guideline as of 8 Dec 2026 (ContentKit). The drawing follows its manual type: white ground, black only, a hand pen line, numbered steps in circles. The light accent #DFEA87 is used two ways: as overprint on one figure (taken out of this copy), and as a highlight marker on the three loops, the two gates and the key points, which Maks asked for on 16 Dec 2026. No blue and no grey.</li>
+  </ul>
+</section>
+
+<footer>
+  <div class="sec label"><span>The Breathing App / OG experience map</span><span>Look: content guideline, 8 Dec 2026 / manual / overprint / marker</span></div>
+</footer>
+</div>
+
+<script>
+/* Diagram units: the plate is 1420 wide and 640 high. COLS = gutter + eight stages; the HTML rows use the same proportions, so they line up with the drawing.
+   Stage names, numbers and questions are the analytics deck's (funnel slide). */
+const COLS=[84,200,140,136,164,226,188,136,146], VW=1420, VH=640;
+const STAGES=[
+ {id:"reach",n:"1",name:"Reach",q:"Which channel brings people in?",long:"In a social feed, before knowing the app exists",
+  situation:"In a feed on Instagram, TikTok, Shorts, Threads or Reddit. Not looking for a breathing app.",motive:"None yet. A post has about two seconds.",
+  fig:"[__]",what:"{Nothing links a post to an install yet.}",ctx:"Views, saves and follows stay inside each social app. A post that is itself a practice would be the first breath that can be counted.",
+  def:"A post is seen in a social feed, and with luck breathed along to.",where:"Deck stage 1. Onboarding map: Before the app.",
+  challenges:["Wellness content all looks the same","Calm product, forgettable marketing","No tracked link from a post to an install"],
+  ideas:["A reel that is a one-minute practice at 5:5: the ball, the sound, nobody talking. Last frame: everyone's pace is a little different, find yours","A numbered series, day 1 to day 7, so the habit starts in the feed. Day 7 hands over to the app","Punk fanzine reel with Eddie's humor, then one line on what 5:5 breathing does","Reel hook: a Stanford longevity test ranks resting HRV highly, and breathing trains it","Artist reel that uses the breathing sound as its audio, linking to the app"]},
+ {id:"store",n:"2",name:"Store",q:"Does the store page win the install?",long:"On the App Store page, sometimes by way of the website",
+  situation:"On the App Store page, sometimes by way of the website. A dozen other breathing apps are one swipe away.",motive:"Is this real, and is it for me? About ten seconds.",
+  fig:"[__]",what:"Page views and downloads sit in App Store Connect, not read yet.",ctx:"⟦F⟧ installs came out of this stage in November.",
+  def:"The website and the App Store page, up to the install.",where:"Deck stage 2. Onboarding map: Before the app.",
+  challenges:["Every breathing app is a storefront of tags: sleep, focus, calm","In-app purchases can read as a trap","The old landing page does not match the new brand"],
+  ideas:["First screenshot says free forever for 5:5, no ads, since 2017","Screenshot set per persona message: sound, teacher, data","Let people breathe one minute on the website pacer, then carry the pace they found into the app","In-app event cover in the new fanzine look"]},
+ {id:"try",n:"3",name:"Try",q:"Do they finish a first breath?",long:"First open of the app: welcome, then one guided breath with sound",
+  situation:"The app opens. Welcome, one guided breath with sound, then Breathing Basics.",motive:"Feel something in the first minute.",
+  fig:"⟦F⟧",what:"of Get Started taps finish the first breath (⟦F⟧).",ctx:"{The strongest step measured.} ⟦F⟧ begin the inhale and ⟦F⟧ go on to see the trial paywall.",
+  def:"First open: Welcome, the first guided breath, Breathing Basics.",where:"Deck stage 3. Onboarding map: Welcome, First breath, Breath done.",
+  challenges:["⟦F⟧ in 100 leave before one breath ends","People who already practise want to skip the basics","Nothing is measured in session one, which the data-minded expect"],
+  ideas:["End the first breath with one line on what it just did, before any offer","Open with the same ball and sound as the post they came from","A way past the basics for people who already practise"]},
+ {id:"convert1",n:"4",name:"Convert 1",q:"Do they start the trial?",long:"Right after the first breath: the trial switch, then the trial paywall",
+  situation:"A 7-day trial switch, then the paywall at $44.99 a year. Minutes after install.",motive:"Decide in seconds whether this is worth a card.",
+  fig:"⟦F⟧",what:"of installs start a trial within 15 days (⟦F⟧). ⟦F⟧ in the United States.",ctx:"⟦F⟧ of trials go on to pay, so {about ⟦F⟧ in 100 installs end up paying}. On the paywall itself ⟦F⟧ tap Try free and ⟦F⟧ buy.",
+  def:"The trial switch, the trial paywall and the purchase.",where:"Deck stage 4. Onboarding map: Enable trial, Paywall, Purchase.",
+  challenges:["A yearly price before any trust exists","Waiting seven days to see a result is a hard sell","The free version must stay easy to find (Eddie's condition)"],
+  ideas:["Make the trial the 7-day calibration, with the result on day 6, a day before the charge","Automatic trial with no card: do one minute today to open tomorrow","Skip the paywall here and show it after about 20 days of use","Keep the paywall but put a clear Continue free button on it"]},
+ {id:"practise",n:"5",name:"Practise",q:"Do they finish a real session?",long:"The free app in the first days: home screen, play, a practice of their own",
+  situation:"On the home screen. Plays 5:5 with sound, eyes mostly closed.",motive:"A small daily ritual, without homework.",
+  fig:"⟦F⟧",what:"of installs finish a practice in their first 7 days (⟦F⟧).",ctx:"{The widest gap on the map.} ⟦F⟧ in 100 finish the guided breath and ⟦F⟧ finish a practice of their own. Those who do average ⟦F⟧ practices a month.",
+  def:"The free app: the first practices of their own, and the daily loop.",where:"Deck stage 5. Onboarding map: Home tips, First practice.",
+  challenges:["Most people only play the sound and never look at the app","Push button, get practice, and nothing changes on day two","No picture of progress, and only ⟦F⟧ of actives have a reminder to come back","Rating scales and mood questions get dismissed"],
+  ideas:["After two minutes: you did two minutes, want three tomorrow or a new sound?","Find your pace after the second finished practice: three one-minute rounds, each a choice of two, then your pace today is about 11 seconds a breath","Show this week as a row of breaths after every practice. The Breath Bank holds the totals but ⟦F⟧ of actives open it","Offer the reminder as the next step right after a practice, at the hour they just practised","When a Pro sound falls back to a free one on a ratio change, say so and offer Pro","Background and sound that shift with the time of day"]},
+ {id:"commit",n:"6",name:"Commit",q:"Do they set a personal goal?",long:"Goal onboarding and a plan of workouts",
+  situation:"Invited to set a personal goal and given a plan of workouts. Not built yet.",motive:"Turn the ritual into progress toward something personal.",
+  fig:"[__]",what:"Not built. No screens and no events yet.",ctx:"Tracking ships in the same release as the feature.",
+  def:"A personal goal and a plan of workouts. Not built.",where:"Deck stage 6.",
+  challenges:["Goal questions can feel like a form","How to prove a result, above all for longevity"],
+  ideas:["Choose the goal by doing: three short practices, keep the one that felt right","First workout free, plan and progress paid"]},
+ {id:"convert2",n:"7",name:"Convert 2",q:"Do they pay at the workouts paywall?",long:"The workouts paywall, reached from a locked workout or the plan",
+  situation:"A locked workout or the plan opens the workouts paywall. Not built yet.",motive:"Is the plan worth more than the free ritual?",
+  fig:"[__]",what:"Not built.",ctx:"Yardstick from Convert 1: ⟦F⟧ of trial paywall views and ⟦F⟧ of plans paywall views buy.",
+  def:"The workouts paywall. Not built.",where:"Deck stage 7.",
+  challenges:["Most arrivals already said no once: ⟦F⟧ in 100 trial paywall views do not buy","Miss-a-day-and-pay challenges may confuse people (Eddie is uncomfortable with them)"],
+  ideas:["Three plans: free, supporter at ⟦P⟧ for sounds, Pro at ⟦P⟧","Refund if the goal is not reached"]},
+ {id:"sustain",n:"8",name:"Sustain",q:"Do they keep practising?",long:"Practising month after month, on Pro, as a supporter or still on free",
+  situation:"The app is part of the week, on Pro, as a supporter or still on free.",motive:"Keep it up, and pass it on.",
+  fig:"⟦F⟧",what:"of new users are active the next month (July to October cohorts).",ctx:"{⟦F⟧ for people who completed a practice} that month and ⟦F⟧ for all actives. ⟦F⟧ of reminder push opens end in a practice.",
+  def:"Practice that lasts past the first month, paying or not.",where:"Deck stage 8: reminders, calibration, year in breaths.",
+  challenges:["⟦F⟧ in 100 new users are gone the next month","Nothing after the purchase is designed yet","A member needs a reason to stay past month one"],
+  ideas:["Year in breaths card built to be posted, so one person's progress is the next person's first post","An album of the breathing sounds on Spotify, usable as reel audio","A 24-hour breathing radio: sound and sky change with the time of day","Supporter plan framed as keeping the app free and without ads for everyone","Resonance Test for people with a watch or strap: the measured version of their pace, in Pro"]}
+];
+
+/* nb = not built or not decided (dashed). ring = loop 3 drawn around the icon. */
+const NODES=[
+ {id:"feed",ph:"reach",code:"1.1",x:142,y:260,nx:106,ny:222,icon:"feed",t:"A post",c:"A reel or a sound stops the scroll.",w:76},
+ {id:"reel",ph:"reach",code:"1.2",x:236,y:260,icon:"reel",nb:1,t:"Breathe in the feed",c:"The post is a one-minute practice.",w:88},
+ {id:"web",ph:"store",code:"2.1",x:354,y:128,icon:"web",t:"Website",c:"Pattern pages and a pacer to try.",w:122,side:"over"},
+ {id:"store",ph:"store",code:"2.2",x:354,y:260,icon:"store",t:"App Store page",c:"Icon, three screenshots, rating, Get.",w:122},
+ {id:"breath",ph:"try",code:"3.1",x:492,y:260,icon:"breath",t:"First breath",c:"Welcome, then one guided breath with sound.",w:118},
+ {id:"conv1",ph:"convert1",code:"4.1",x:652,y:260,ball:"1",k:"Gate 1",t:"Trial paywall",c:"7-day trial, then $44.99 a year, minutes after install.",w:116,side:"above",tx:628},
+ {id:"drop",ph:"convert1",code:"4.2",x:652,y:440,icon:"exit",t:"Drops off",c:"[removed] in 100 installs finish no practice in week one.",w:132},
+ {id:"home",ph:"practise",code:"5.1",x:786,y:260,nx:748,ny:223,icon:"home",t:"Free 5:5",c:"Press play, eyes closed.",w:92},
+ {id:"choice",ph:"practise",code:"5.2",x:888,y:260,icon:"choice",t:"After the practice",c:"What you did, your progress, a choice of two.",w:102},
+ {id:"cue",ph:"practise",code:"5.3",x:837,y:118,icon:"cue",t:"Reminder",c:"[removed] of actives have one.",w:104},
+ {id:"sound",ph:"practise",code:"5.4",x:798,y:440,icon:"sound",t:"Sound",c:"Many people only play the sound.",w:86},
+ {id:"calib",ph:"practise",code:"5.5",x:892,y:440,icon:"calib",nb:1,t:"Find your pace",c:"Free 3-minute taste. Keeping it opens gate 1.",w:104},
+ {id:"goal",ph:"commit",code:"6.1",x:998,y:260,icon:"goal",nb:1,codeTop:1,t:"Personal goal",c:"Energy, calm, focus, sleep or health span.",w:82},
+ {id:"plan",ph:"commit",code:"6.2",x:1092,y:260,icon:"plan",nb:1,t:"Plan",c:"Workouts and weekly progress.",w:80},
+ {id:"conv2",ph:"convert2",code:"7.1",x:1206,y:260,ball:"2",nb:1,k:"Gate 2",t:"Workouts paywall",c:"Not built. Will also reach today's free users.",w:118,side:"above",tx:1206},
+ {id:"member",ph:"sustain",code:"8.1",x:1347,y:200,icon:"member",ring:1,cy:68,t:"Regular practice",c:"Most weeks, on Pro, as a supporter or free.",w:124},
+ {id:"advocate",ph:"sustain",code:"8.2",x:1343,y:424,icon:"advocate",t:"Advocate",c:"Shares a card or a reel. Brings a friend.",w:106}
+];
+
+const EDGES=[
+ {id:"feed_reel",d:"M182 260H194"},
+ {id:"loop1",d:"M236 218C236 150 142 150 142 218",loop:1,label:"Loop 1 / Tomorrow's post",lx:189,ly:146},
+ {id:"reel_store",d:"M276 260H312"},
+ {id:"reel_web",d:"M262 226C278 184 294 150 312 134",dash:1},
+ {id:"web_store",d:"M354 170V218"},
+ {id:"store_breath",d:"M394 260H450"},
+ {id:"breath_conv1",d:"M532 260H612"},
+ {id:"conv1_home",d:"M690 260H744",label:"Free",lx:703,ly:250},
+ {id:"conv1_trial",d:"M675 235L704 204V60Q704 40 724 40H1327Q1347 40 1347 60V144",label:"Trial / [removed] of installs",lx:1044,ly:31,more:[["Soon a 7-day calibration",1044,58]]},
+ {id:"conv1_drop",d:"M652 298V398"},
+ {id:"home_choice",d:"M826 260H846"},
+ {id:"loop2a",d:"M892 218C912 184 912 138 879 124",loop:1},
+ {id:"loop2b",d:"M795 124C762 138 762 184 782 218",loop:1,label:"Loop 2 / [removed] a month",lx:837,ly:62},
+ {id:"choice_goal",d:"M928 260H964"},
+ {id:"goal_plan",d:"M1038 260H1050"},
+ {id:"plan_conv2",d:"M1132 260H1168"},
+ {id:"conv2_member",d:"M1235 251C1262 244 1280 230 1296 216"},
+ {id:"conv2_free",d:"M1206 298V555Q1206 575 1186 575H752Q732 575 732 555V304Q732 284 752 284",dash:1,label:"Stays free",lx:1060,ly:566},
+ {id:"loop3",d:"M1347 154A46 46 0 1 1 1309.3 173.6",loop:1,label:"Loop 3",lx:1362,ly:130,anchor:"start"},
+ {id:"member_adv",d:"M1345 330V382"},
+ {id:"adv_feed",d:"M1383 424H1394Q1406 424 1406 436V593Q1406 608 1391 608H111Q96 608 96 593V277Q96 260 110 260",dash:1,label:"Their share is",lx:492,ly:599,more:[["someone's first post",642,599]]}
+];
+
+/* Screens built or drawn for a step, as [what opens, link, kind]. The first entry is where the step's number leads.
+   Build = TestFlight 2.5.6. Drawn = a proposal that is not built. */
+const ART={onb:"../onboarding/",walk:"../screens/walk/",work:"../screens/workouts/",clean:"../screens/cleanup/",recap:"../screens/recap/",web:"../website/"};
+const SCREENS={
+ "1.2":[["Reel that ends on Find your pace",ART.walk+"#artboard-DoorFeed","Drawn"]],
+ "2.1":[["Website",ART.web,"Preview"],["Website pacer",ART.walk+"#artboard-DoorWeb","Drawn"]],
+ "3.1":[["First breath",ART.onb+"#first-breath","Build"],["Welcome",ART.onb+"#welcome","Build"],["Breath done",ART.onb+"#breath-done","Build"]],
+ "4.1":[["Trial paywall",ART.onb+"#paywall","Build"],["Trial switch",ART.onb+"#enable-trial","Build"],["Purchase",ART.onb+"#purchase","Build"],["Keep your pace",ART.walk+"#artboard-KeepSheet","Drawn"]],
+ "5.1":[["Home and first practice",ART.onb+"#first-practice","Build"],["Home tips",ART.onb+"#home-tips","Build"],["Home, cleaned up",ART.clean+"#artboard-NewHome","Drawn"]],
+ "5.2":[["First practice done",ART.work+"#artboard-TasteDone","Drawn"],["Coach page",ART.walk+"#artboard-CoachFelt","Drawn"]],
+ "5.4":[["Sound",ART.clean+"#artboard-NewSound","Drawn"],["Menu and Settings",ART.onb+"#menu-settings","Build"],["New sounds popup",ART.clean+"#artboard-NowPopup","Build"]],
+ "5.5":[["Find your pace, playable",ART.walk+"#play-Main","Drawn"]],
+ "6.1":[["Pick a goal",ART.work+"#artboard-OnbGoal","Drawn"]],
+ "6.2":[["Your workout",ART.work+"#artboard-OnbWorkout","Drawn"],["Home with a workout",ART.work+"#artboard-HomeWorkout","Drawn"]],
+ "7.1":[["Trial offer in the app",ART.work+"#artboard-ConvSheet","Drawn"],["Trial offer in onboarding",ART.work+"#artboard-OnbTrial","Drawn"]],
+ "8.1":[["Coach page, calibrated",ART.walk+"#artboard-CoachCalibrated","Drawn"],["The 7 days of calibration",ART.walk+"#artboard-CalOnboard","Drawn"],["Resonance Test",ART.onb+"#resonance-test","Build"],["Recheck after 30 days",ART.walk+"#artboard-Recheck","Drawn"]],
+ "8.2":[["Your 2026 in breaths, summary",ART.recap+"#artboard-After7","Drawn"],["Recap and banners",ART.onb+"#promo-banners","Build"]]
+};
+
+/* Doodles in a 96 box: one round pen line, no fills. */
+const PHONE='<rect x="29" y="8" width="38" height="80" rx="7"/>';
+const ICON={
+ feed:PHONE+'<path d="M43 15h10"/><path d="M42 36l15 10-15 10z"/><path d="M37 68h22M37 76h13"/><path d="M82 62V38M76 45l6-7 6 7"/>',
+ reel:PHONE+'<path d="M43 15h10"/><circle cx="48" cy="42" r="11"/><path d="M37 68h22M37 76h13"/><path d="M82 30v36M76 37l6-7 6 7M76 59l6 7 6-7"/>',
+ web:'<rect x="9" y="18" width="78" height="60" rx="6"/><path d="M9 33h78"/><path d="M17 25.5h.1M24 25.5h.1"/><circle cx="33" cy="56" r="11"/><path d="M54 48h24M54 56h24M54 64h15"/>',
+ store:PHONE+'<rect x="36" y="18" width="14" height="14" rx="4"/><path d="M54 21h7M54 28h5"/><rect x="36" y="40" width="11" height="18" rx="2"/><rect x="50" y="40" width="11" height="18" rx="2"/><rect x="37" y="68" width="22" height="10" rx="5"/>',
+ breath:'<circle cx="48" cy="31" r="13"/><path d="M32 31a16 16 0 0 1 32 0"/><rect x="26" y="28" width="8" height="14" rx="4"/><rect x="62" y="28" width="8" height="14" rx="4"/><path d="M42 33h4M50 33h4"/><path d="M20 90c0-20 11-34 28-34s28 14 28 34"/><path d="M79 36h8M81 44h6"/>',
+ exit:'<path d="M46 12h30v72H46"/><path d="M10 48h42M39 34l14 14-14 14"/>',
+ home:PHONE+'<path d="M43 15h10"/><circle cx="48" cy="42" r="11"/><rect x="38" y="66" width="20" height="10" rx="5"/>',
+ choice:'<path d="M12 18h72v44H42L30 74V62H12z"/><rect x="19" y="32" width="26" height="15" rx="7.5"/><rect x="51" y="32" width="26" height="15" rx="7.5"/>',
+ cue:'<path d="M22 68c8-6 10-13 10-27a16 16 0 0 1 32 0c0 14 2 21 10 27z"/><path d="M41 77a7 7 0 0 0 14 0"/><path d="M48 25v-8"/><path d="M76 24q7 8 7 18M20 24q-7 8-7 18"/>',
+ sound:'<path d="M18 60V48a30 30 0 0 1 60 0v12"/><rect x="11" y="56" width="15" height="26" rx="7"/><rect x="70" y="56" width="15" height="26" rx="7"/>',
+ calib:'<rect x="27" y="25" width="42" height="46" rx="12"/><path d="M35 25l3-15h20l3 15M35 71l3 15h20l3-15"/><path d="M33 49h8l4-10 6 18 4-8h8"/>',
+ goal:'<path d="M30 88V10"/><path d="M30 13h42l-10 14 10 14H30"/><path d="M18 88h24"/>',
+ plan:'<rect x="16" y="16" width="64" height="68" rx="6"/><path d="M16 33h64M32 9v13M64 9v13"/><path d="M26 48l5 5 8-9M48 49h22M26 66l5 5 8-9M48 67h22"/>',
+ member:'<circle cx="48" cy="31" r="13"/><path d="M43 27h.1M53 27h.1"/><path d="M42 34q6 5 12 0"/><path d="M20 90c0-20 11-34 28-34s28 14 28 34"/>',
+ advocate:'<circle cx="36" cy="36" r="12"/><path d="M10 90c0-19 10-31 26-31s26 12 26 31"/><circle cx="68" cy="26" r="9"/><path d="M64 45c14-2 24 9 24 25"/>'
+};
+
+const PERSONAS=[
+ {id:"mary",name:"Mary",role:"The everyday breather",conf:"said",status:"Named / said",
+  quote:"Currently we have ⟦F⟧ using free version. They don't need advanced ratios. It's mostly Mary.",cite:"Workshop, 1:36. Named again at 1:55 as the person the first release is for.",
+  wants:["Resonance breathing that just works","Sound she loves, eyes closed","No ads, no homework"],
+  pays:["A small supporter plan (⟦P⟧) for new sounds and visuals","Probably not personal ratios, data or workouts"],
+  nums:["⟦F⟧ of monthly actives have no subscription. The workshop said about ⟦F⟧.","⟦F⟧ of Play taps start Resonance."],
+  route:["feed_reel","reel_store","store_breath","breath_conv1","conv1_home","home_choice","choice_goal","goal_plan","plan_conv2","conv2_free"],
+  m:{reach:["draft","Stops for a sound or a funny line, not for science. Would breathe along with a reel that asks nothing of her."],
+     store:["draft","Looks for free, no ads and a decent rating. Skips the website. Leaves if it looks like a subscription trap."],
+     try:["draft","Enjoys the first breath, sound on."],
+     convert1:["draft","The trial switch and a yearly price this early feel pushy. She looks for the way out."],
+     practise:["said","Uses free 5:5 daily and is already hooked on it. The team bets that more sounds and visuals are what she would pay for."],
+     commit:["said","The team expects personalization and workouts to matter little to her. A sleep goal might be the exception."],
+     convert2:["draft","Says no to a Pro plan for workouts. A supporter option at ⟦P⟧ could be a yes."],
+     sustain:["said","If she pays, it is the supporter plan at ⟦P⟧, for sounds and visuals."]}},
+ {id:"rob",name:"Rob",role:"The practitioner and teacher",conf:"draft",status:"Named / part draft",
+  quote:"We optimize MVP 2 for those teachers, practitioners to get most value and be able to realize this workshop with Eddie even when he's not around.",cite:"Workshop, 1:56. The audio is unclear here, so the profile is partly my reading.",
+  wants:["Eddie's sequences as structured practice","A tool to practice between workshops and to give to students","Depth without gimmicks"],
+  pays:["Workouts, if they carry the value of a 280-euro workshop weekend","Pro, when the content is credible"],
+  nums:["Yang and Yin, the other preset rhythms, get ⟦F⟧ of Play taps together.","Workouts are not built, so his release has no number yet: [__]."],
+  route:["feed_reel","reel_web","web_store","store_breath","breath_conv1","conv1_home","home_choice","choice_goal","goal_plan","plan_conv2","conv2_member","member_adv","adv_feed"],
+  m:{reach:["draft","Follows Eddie or yoga accounts. Responds to the teacher and the method more than to a visual style."],
+     store:["draft","Reads the pattern pages, then checks who made it. Created by Eddie Stern, since 2017 is the line that lands."],
+     try:["draft","Knows how to breathe already and wants to skip the basics."],
+     convert1:["draft","Wants to see what is inside before starting a trial."],
+     practise:["draft","Goes past 5:5 quickly to other ratios and longer sessions. Hits the Pro limits early."],
+     commit:["said","The workouts release is aimed at him: the workshop with Eddie, available when Eddie is not around."],
+     convert2:["draft","Pays if the workouts carry what a 280-euro workshop weekend does."],
+     sustain:["draft","Practices between workshops and hands the app to students. The likeliest advocate."]}},
+ {id:"brian",name:"Brian",role:"The data-driven optimizer",conf:"draft",status:"Named / part draft",
+  quote:"And then finally this one will be for the Brian, because it will have all the data and conversation and stuff, so it already will feel like magic.",cite:"Workshop, 1:57. The biohacker framing is my reading of 1:36.",
+  wants:["Proof on his own numbers: HRV, resting heart rate","A personal ratio and a resonance test","Practice that adapts to his state"],
+  pays:["Pro for calibration, resonance test and adaptive practice","Longevity or health-span programs with measurable goals"],
+  nums:["Personal Ratio is ⟦F⟧ of Play taps, and ⟦F⟧ of actives saved a personal ratio.","Resonance test: ⟦F⟧ people saw it and ⟦F⟧ finished, 13 to 16 December."],
+  route:["feed_reel","reel_web","web_store","store_breath","breath_conv1","conv1_trial"],
+  m:{reach:["draft","Stops for a number: HRV, resting heart rate, a named study or longevity test."],
+     store:["draft","Checks the citations, then looks for Apple Watch, HRV and personal ratio in the screenshots."],
+     try:["draft","Wants a measurement in session one. A first breath with no data feels thin."],
+     convert1:["draft","Starts the trial to reach the personal ratio and the resonance test. Cancels within the week if no data shows up."],
+     practise:["draft","Takes Find your pace as soon as he sees it, then wants the measured version. The Resonance Test is the rung built for him."],
+     commit:["said","The personalization release (data plus conversation) is the one meant to feel like magic to him. A health-span goal fits."],
+     convert2:["draft","Already inside the trial from gate 1. This paywall matters only if he let it lapse."],
+     sustain:["draft","Stays while the numbers move. Shares a chart sooner than a reel."]}},
+ {id:"p4",name:"Persona 4",role:"Not named in the recording",conf:"draft",status:"Not named / a guess",
+  quote:"Whether you're pregnant, whether you have diabetes, hypertension... health stories, life situations.",cite:"Workshop, 0:49 to 0:51. This is my guess at the fourth persona; only three names are spoken on the audio.",
+  wants:["Help with a specific problem: sleep, anxiety, blood pressure, blood sugar","Safe guidance that respects the condition","To be led, without having to name feelings"],
+  pays:["A goal-based plan that speaks to the condition","Only after trust: no medical promises"],
+  nums:["[__] Goal, age and channel are not collected, so this person cannot be found in Amplitude."],
+  route:["feed_reel","reel_store","store_breath","breath_conv1","conv1_home","home_choice","choice_goal","goal_plan","plan_conv2"],
+  m:{reach:["draft","Stops when a post names the problem: can't sleep, racing heart, blood pressure."],
+     store:["draft","Searches the problem, not the product. Wants to know it is safe for the condition."],
+     try:["draft","Needs reassurance and one simple instruction."],
+     convert1:["draft","A paywall before any relief is felt ends the session."],
+     practise:["draft","Wants to be told what the practice just did for the body, in plain words."],
+     commit:["draft","Goal onboarding is where this person finally feels seen. The team chose to avoid medical framing for now."],
+     convert2:["draft","Pays only once trust exists. A free first workout or a refund promise lowers the risk."],
+     sustain:["draft","Stays if the plan keeps speaking to the condition. Tells the people who share it."]}}
+];
+const CTX={"mary": "You are Mary. You found The Breathing App through a reel. You are not into biohacking, wearables or advanced techniques and you do not care about ratios or numbers. What you want is a few calm minutes a day: press play, close your eyes, breathe with a sound you like. You already pay for a couple of subscriptions and resent every new one. You are warm toward small independent apps with no ads and would chip in a dollar or so a month to support one you use daily, especially for nicer sounds. A yearly price shown before you have used the app feels pushy. Questions about your mood or ratings of your sleep annoy you.", "rob": "You are Rob. You practice yoga and breathing seriously and may teach. You know who Eddie Stern is, or would recognize the lineage quickly. You have paid around 280 euros for a weekend workshop and you value structured sequences from a real teacher. You are skeptical of wellness apps, mascots, streaks and gamified pressure. You want to practice properly between workshops and to recommend something trustworthy to students. You will pay for real programs (energizing, calming, focusing, sleep) with sound reasoning behind them, and you notice immediately when something is unsafe or shallow.", "brian": "You are Brian. You wear an Apple Watch or a chest strap, track HRV and resting heart rate, and listen to longevity podcasts. You came because a post claimed breathing is the simplest way to train HRV. You want evidence on your own data, a personal resonance ratio, and a practice that adapts to your state. You pay for tools that are precise and honest about what they measure, and you drop anything vague or mystical. You dislike waiting days for a baseline before seeing anything. A subscription is fine if the app shows you something about yourself in the first session.", "p4": "You are someone who came to The Breathing App because of a specific health or life situation, for example poor sleep, anxiety, high blood pressure or type 2 diabetes. A doctor, a friend or a post suggested slow breathing. You are not sure what you feel or what you need and you want to be guided. You are cautious about apps that make medical claims and about paying before you know it is safe for you. Simple language, a clear first step and honest evidence build your trust. Being asked to rate your mood or fill in forms puts you off."};
+PERSONAS.forEach(p=>p.ctx=CTX[p.id]);
+
+const RULES=[
+ ["said","Lead with a practice. Do not open by asking how people feel. (1:11)"],
+ ["said","After a practice, say what they just did and offer the next step as a choice of two. (1:07, 1:18)"],
+ ["said","Never ask people to rate anything. Their next choice is the answer. (1:15, 1:17)"],
+ ["said","Everything is an offering: here is what we can give you, would you like to try it? (1:19)"],
+ ["said","The answer is always a practice, even when the practice is no breathing today. (0:36)"],
+ ["said","The free version must always stay easy to find. (4 Dec call)"],
+ ["said","No medical or prescriptive framing for now. (1:14)"],
+ ["said","People need a picture of their progress and a way to build a habit, so the loop is the thing to optimize. (Maks, 16 Dec)"],
+ ["said","The habit can start in the feed, when the post is itself a practice. (Maks, 16 Dec)"],
+ ["said","Calibration is one flow, Find your pace: a free 3-minute taste from day 2 or 3, the 7-day calibration as the Pro trial, the Resonance Test in Pro. (Maks, 16 Dec)"]
+];
+const NUMBERS=[
+ ["measured","⟦F⟧ people were active in November 2026. ⟦F⟧ of them, ⟦F⟧, completed a practice."],
+ ["measured","Back next month: ⟦F⟧ of people who completed a practice, ⟦F⟧ of all actives, ⟦F⟧ of new users. Practice is what separates the three."],
+ ["measured","⟦F⟧ of monthly actives have no subscription and ⟦F⟧, or ⟦F⟧, hold a paid one. The workshop's figure was about ⟦F⟧ on free."],
+ ["measured","Reminders: ⟦F⟧ of actives saved one. ⟦F⟧ of reminder push opens end in a completed practice within the hour."],
+ ["measured","The Breath Bank, the sheet with a person's totals and history, was opened by ⟦F⟧ of actives."],
+ ["measured","⟦F⟧ breathing minutes in November, ⟦F⟧ per active person. The May deck said 7.5M a year."],
+ ["said","The current paywall only reaches new users. Revenue per month: ⟦F⟧ (4 Dec call)"],
+ ["said","Year-end offer: its terms are taken out of this copy ⟦P⟧ (4 Dec call)"],
+ ["measured","Amplitude has not shown more than ⟦F⟧ monthly actives in any month of 2026. The May one-pager says ⟦F⟧, and the source of that figure is not found."]
+];
+const GAPS=[
+ "Stages 1 and 2 have no numbers. Nothing links a post to an install, and App Store Connect is not read yet.",
+ "Loop 1 is an idea from 16 Dec, not a tested format. It gets a number once a post can be counted as a practice.",
+ "Amplitude cannot tell the personas apart: no goal, channel or persona is collected. Every thick route is an assumption.",
+ "There is no practice start event and no Welcome impression, so two rates are missing: true completion and the first screen.",
+ "Find your pace is decided but not built or tested. Still open: whether a free user may breathe the found pace once, and the band of paces Eddie allows.",
+ "Who is the fourth persona? Only Mary, Rob and Brian are named in the recording, and the personas were defined on the wall before it started.",
+ "Rob and Brian's profiles lean on two unclear sentences. A photo of the workshop wall would settle them.",
+ "The research behind the progress and habit finding is not linked here yet."
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/⟦F⟧/g,'<span class="cut">figure removed</span>').replace(/⟦P⟧/g,'<span class="cut">price removed</span>');
+const TAGN={measured:"Measured",said:"Said",draft:"Draft"};
+/* {braces} in a stage text are its key point and get the marker */
+const mark=s=>esc(s).replace(/\{(.+?)\}/g,"<mark>$1</mark>");
+const tag=k=>`<span class="tag ${k}">${TAGN[k]}</span>`;
+let state={persona:"mary",stage:"practise",ctx:{},chats:{}};
+let sample=null,busy=false;
+const P=()=>PERSONAS.find(p=>p.id===state.persona);
+const S=()=>STAGES.find(s=>s.id===state.stage);
+const ctxOf=p=>state.ctx[p.id]??p.ctx;
+const chatKey=()=>state.persona+"@"+state.stage;
+function save(){try{localStorage.setItem("og-xmap-v2",JSON.stringify(state))}catch(e){}}
+
+/* text measuring for the drawing's captions */
+const mctx=document.createElement("canvas").getContext("2d");
+const FAM='Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif';
+const FC="400 13.5px "+FAM, FM='400 11px "IBM Plex Mono","SF Mono",Menlo,monospace';
+/* ls is letter-spacing in px, for the mono capitals */
+function wrap(t,w,font,ls){mctx.font=font;const W=x=>mctx.measureText(x).width+(ls||0)*x.length;const out=[];let line="";for(const wd of t.split(" ")){const tr=line?line+" "+wd:wd;if(!line||W(tr)<=w)line=tr;else{out.push(line);line=wd}}if(line)out.push(line);return out}
+const caps=(t,w)=>wrap(t.toUpperCase(),w,FM,.44);
+
+function renderPersonas(){
+  $("personas").innerHTML=PERSONAS.map((p,i)=>`<button class="pbtn" type="button" data-p="${p.id}" aria-pressed="${p.id===state.persona}"><span class="label">P${i+1} / ${esc(p.status)}</span><b>${esc(p.name)}</b><span class="role">${esc(p.role)}</span></button>`).join("");
+  const p=P();
+  $("pcard").innerHTML=`<div><p class="label">In the team's words</p><blockquote>${esc(p.quote)}<cite>${tag(p.conf)}${esc(p.cite)}</cite></blockquote></div>
+  <div><p class="label">Wants</p><ul>${p.wants.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+  <div><p class="label">Likely pays for</p><ul>${p.pays.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
+  <div><p class="label">In the numbers</p><ul class="plain">${p.nums.map(w=>`<li>${tag("measured")}<br>${esc(w)}</li>`).join("")}</ul></div>`;
+}
+
+/* a step number in a circle, the way the guideline's manual frames number their steps */
+/* a step with screens gets a black number that is a link; it is drawn as an HTML link over the plate, so it is collected here */
+let CHIPS=[];
+const no=(n,x,y)=>SCREENS[n.code]?(CHIPS.push({code:n.code,t:n.t,x,y,url:SCREENS[n.code][0][1]}),""):stepNo(n.code,x,y);
+const stepNo=(code,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r||12}" class="sc"/><text x="${x}" y="${y+3.3}" class="sn" text-anchor="middle">${code}</text>`;
+/* the pen part of a step: its doodle, or a paywall's double ring. It goes inside g.ink and gets the wobble. */
+function nodeInk(n){
+  if(n.ball)return `<circle cx="${n.x}" cy="${n.y}" r="30" class="hlf"/><circle cx="${n.x}" cy="${n.y}" r="30" class="ring${n.nb?" nb":""}"/><circle cx="${n.x}" cy="${n.y}" r="23" class="ring2${n.nb?" nb":""}"/>`;
+  return `<g transform="translate(${n.x-32} ${n.y-32}) scale(.6667)" class="ico${n.nb?" nb":""}">${ICON[n.icon]}</g>`;
+}
+/* the words of a step: its number in a circle, its name in mono capitals, one plain line under it */
+function nodeText(n){
+  const rows=(n.k?[["lab",n.k.toUpperCase()]]:[]).concat(caps(n.t,n.w).map(l=>["lab",l]),(n.c?wrap(n.c,n.w,FC):[]).map(l=>["c",l]));
+  const adv=i=>rows[i][0]==="c"?15.5:rows[i+1]&&rows[i+1][0]==="c"?17.5:14.5;
+  let H=0;for(let i=0;i<rows.length-1;i++)H+=adv(i);
+  let g=`<g class="node" data-s="${n.ph}" tabindex="0" role="button" aria-label="${esc(n.code+" "+n.t)}. Set the chat here."><rect class="hit" x="${n.x-50}" y="${n.y-46}" width="100" height="92"/>`;
+  const put=(x,y)=>rows.forEach((r,i)=>{g+=`<text x="${x}" y="${y.toFixed(1)}" class="${r[0]}" text-anchor="middle">${esc(r[1])}</text>`;y+=adv(i)});
+  if(n.ball){
+    g+=`<text x="${n.x}" y="${n.y+9.5}" class="num" text-anchor="middle">${n.ball}</text>`;
+    const top=n.y-46-H;mctx.font=FM;const kw=mctx.measureText(n.k.toUpperCase()).width+.44*n.k.length+10;g+=`<rect x="${(n.tx-kw/2).toFixed(1)}" y="${(top-10.5).toFixed(1)}" width="${kw.toFixed(1)}" height="14" class="hlf"/>`;put(n.tx,top);g+=no(n,n.tx,top-25);
+  }else{
+    if(n.side==="over")put(n.x,n.y-54-H);else put(n.x,n.y+(n.cy||54));
+    g+=n.nx?no(n,n.nx,n.ny):n.ring?no(n,n.x+54,n.y-51):n.codeTop?no(n,n.x,n.y-50):no(n,n.x-43,n.y-37);
+  }
+  return g+"</g>";
+}
+/* the habit loop is the one dotted line on the plate */
+const loopPath=d=>`<path d="${d}" class="edge loop" marker-end="url(#al)"/>`;
+/* the key to the loop, drawn once in the empty corner of the plate */
+const KEY={cx:160,cy:462,r:36,steps:["Cue","Practice","Progress shown","Next step"]};
+function loopKeyD(){const {cx,cy,r}=KEY;return `M${cx} ${cy-r}A${r} ${r} 0 1 1 ${(cx-r*Math.sin(.9)).toFixed(1)} ${(cy-r*Math.cos(.9)).toFixed(1)}`}
+const loopKeyInk=()=>loopPath(loopKeyD());
+function loopKeyText(){
+  const {cx,cy,r,steps}=KEY;
+  return `<text x="112" y="404" class="lab">THE HABIT LOOP</text>`+
+  stepNo(1,cx,cy-r,10)+stepNo(2,cx+r,cy,10)+stepNo(3,cx,cy+r,10)+stepNo(4,cx-r,cy,10)+
+  steps.map((t,i)=>`<text x="112" y="${532+i*16}" class="lab">${i+1} / ${t.toUpperCase()}</text>`).join("");
+}
+function diagramSvg(){
+  CHIPS=[];
+  const p=P(),route=new Set(p.route);let x=COLS[0],h="",sel="";
+  const mk=(id,s,c)=>`<marker id="${id}" viewBox="0 0 ${s} ${s}" markerUnits="userSpaceOnUse" markerWidth="${s}" markerHeight="${s}" refX="${s*.75}" refY="${s/2}" orient="auto"><path d="M${s*.25} ${s*.14}L${s*.75} ${s/2}L${s*.25} ${s*.86}" class="mk${c}"/></marker>`;
+  /* the wobble: the guideline's own filter for its doodles, so the pen line is a little unsteady */
+  h+=`<defs><filter id="wob" filterUnits="userSpaceOnUse" x="0" y="0" width="${VW}" height="${VH}"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>${mk("ab",12,"")}${mk("at",18," t")}${mk("al",20," l")}</defs>`;
+  STAGES.forEach((s,i)=>{const w=COLS[i+1];if(i)h+=`<path d="M${x} 0V${VH}" class="div"/>`;if(s.id===state.stage)sel=`<path d="M${x+2} 0V${VH}M${x+w-2} 0V${VH}" class="sel"/>`;x+=w});
+  h+=sel+`<text x="0" y="24" class="lab">THE PATH</text>`;
+  const cls=e=>"edge"+(e.dash?" dash":"");
+  /* the marker goes down first and stays clean; the pen line is drawn over it */
+  EDGES.filter(e=>e.loop).forEach(e=>h+=`<path d="${e.d}" class="hl"/>`);h+=`<path d="${loopKeyD()}" class="hl"/>`;
+  h+=`<g class="ink">`;
+  EDGES.filter(e=>!e.loop&&!route.has(e.id)).forEach(e=>h+=`<path d="${e.d}" class="${cls(e)}" marker-end="url(#ab)"/>`);
+  EDGES.filter(e=>!e.loop&&route.has(e.id)).forEach(e=>h+=`<path d="${e.d}" class="${cls(e)} on" marker-end="url(#at)"/>`);
+  EDGES.filter(e=>e.loop).forEach(e=>h+=loopPath(e.d));
+  h+=loopKeyInk();
+  NODES.forEach(n=>h+=nodeInk(n));
+  h+=`</g>`;
+  const lab=(t,x,y,a)=>`<text x="${x}" y="${y}" class="lab" text-anchor="${a||"middle"}">${esc(t.toUpperCase())}</text>`;
+  EDGES.filter(e=>e.label).forEach(e=>{h+=lab(e.label,e.lx,e.ly,e.anchor);(e.more||[]).forEach(m=>h+=lab(m[0],m[1],m[2]))});
+  h+=loopKeyText();
+  NODES.forEach(n=>h+=nodeText(n));
+  return h;
+}
+function screensCell(s){
+  const ns=NODES.filter(n=>n.ph===s.id&&SCREENS[n.code]);
+  if(!ns.length)return `<p>No screens yet.</p>`;
+  return ns.map(n=>{const L=SCREENS[n.code];return `<div class="scr"><p class="scrh"><a class="no" href="${L[0][1]}" aria-label="${esc(n.code+" "+n.t)}: open the screens">${n.code}</a><span class="label">${esc(n.t)}</span></p><ul class="links">${L.map(x=>`<li><a href="${x[1]}">${esc(x[0])}</a><span class="label">${x[2]}</span></li>`).join("")}</ul></div>`}).join("");
+}
+function renderMap(){
+  const p=P();const on=s=>s.id===state.stage?" on":"";const c=(s,i,inner,extra)=>`<div class="cell ph${i?"":" first"}${on(s)}${extra||""}">${inner}</div>`;
+  let h=`<div class="cell rowhead corner label">Stage</div>`;
+  h+=STAGES.map((s,i)=>`<button class="stagehead${i?"":" first"}" type="button" data-s="${s.id}" aria-pressed="${s.id===state.stage}"><span class="label">Stage ${s.n}</span><b>${/^convert/.test(s.id)?"<mark>"+esc(s.name)+"</mark>":esc(s.name)}</b><span class="q">${esc(s.q)}</span></button>`).join("");
+  h+=`<div class="cell rowhead label">Measured / Nov 2026</div>`+STAGES.map((s,i)=>c(s,i,`<p class="fig${s.fig==="[__]"?" slot":""}${s.fig.includes("⟦")?" gone":""}">${esc(s.fig)}</p><p>${mark(s.what)}</p><p class="ctx">${mark(s.ctx)}</p>`," meas")).join("");
+  h+=`<div class="cell rowhead label">Situation</div>`+STAGES.map((s,i)=>c(s,i,esc(s.situation))).join("");
+  h+=`<div class="cell rowhead label">Motive</div>`+STAGES.map((s,i)=>c(s,i,esc(s.motive)," mot")).join("");
+  const svg=diagramSvg();
+  h+=`<div class="plate"><svg id="diagram" viewBox="0 0 ${VW} ${VH}" role="group" aria-label="The path from a social post to a lasting habit, drawn as steps with three loops and two paywalls">${svg}</svg>`+CHIPS.map(c=>`<a class="no" href="${c.url}" style="left:${(c.x/VW*100).toFixed(3)}%;top:${(c.y/VH*100).toFixed(3)}%" title="Open the screens for ${esc(c.code+" "+c.t)}" aria-label="${esc(c.code+" "+c.t)}: open the screens">${c.code}</a>`).join("")+`</div>`;
+  h+=`<div class="cell rowhead label">Screens / built or drawn</div>`+STAGES.map((s,i)=>c(s,i,screensCell(s))).join("");
+  h+=`<div class="cell rowhead label">Challenges</div>`+STAGES.map((s,i)=>c(s,i,`<ul>${s.challenges.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`)).join("");
+  h+=`<div class="cell rowhead label">${esc(p.name)} here</div>`+STAGES.map((s,i)=>c(s,i,tag(p.m[s.id][0])+esc(p.m[s.id][1]))).join("");
+  h+=`<div class="cell rowhead label last">Concepts to test</div>`+STAGES.map((s,i)=>c(s,i,s.ideas.map((x,j)=>`<button class="idea" type="button" data-s="${s.id}" data-i="${j}">${esc(x)}</button>`).join("")," last")).join("");
+  $("map").innerHTML=h;
+}
+function renderChat(){
+  const p=P(),s=S();
+  $("chatTitle").innerHTML=`${esc(p.name)} <span class="second">at stage ${esc(s.n)} / ${esc(s.name)}</span>`;
+  $("stageSel").innerHTML=STAGES.map(x=>`<option value="${x.id}"${x.id===state.stage?" selected":""}>${esc(x.n)} / ${esc(x.name)}</option>`).join("");
+  const box=$("chat");box.textContent="";
+  const msgs=state.chats[chatKey()]||[];
+  if(!msgs.length){const e=document.createElement("p");e.className="empty";e.textContent=`No conversation yet. Describe an offer, a screen or a message, and ${p.name} answers in character with a verdict: continue, hesitate or drop.`;box.appendChild(e)}
+  msgs.forEach(m=>box.appendChild(bubble(m.role,m.content,p.name)));
+  box.scrollTop=box.scrollHeight;
+  if($("ctx").dataset.p!==p.id){$("ctx").value=ctxOf(p);$("ctx").dataset.p=p.id}
+}
+function bubble(role,text,name){const d=document.createElement("div");d.className="msg "+(role==="user"?"me":"them");const sm=document.createElement("small");sm.textContent=role==="user"?"You show":name;const sp=document.createElement("span");sp.textContent=text;d.append(sm,sp);return d}
+function renderAll(){renderPersonas();renderMap();renderChat()}
+function fill(id,items){$(id).innerHTML=items.map(x=>Array.isArray(x)?`<li>${tag(x[0])}${esc(x[1])}</li>`:`<li>${esc(x)}</li>`).join("")}
+function fillStages(){
+  const steps=s=>NODES.filter(n=>n.ph===s.id).map(n=>n.code).join(", ");
+  $("glossStages").innerHTML=STAGES.map(s=>`<div><dt><span class="label">Stage ${s.n}</span>${esc(s.name)}</dt><dd>${esc(s.def)}</dd><dd class="where">Here: ${steps(s).includes(",")?"steps":"step"} ${steps(s)}. ${esc(s.where)}</dd></div>`).join("");
+}
+
+function brief(){
+  const p=P(),s=S();
+  return `You are role-playing a prospective customer of The Breathing App, so a small team can test conversion ideas. About the app: resonance-frequency breathing guided by sound, created by yoga teacher and researcher Eddie Stern, live since 2017, no ads. Breathing at the 5:5 ratio with a basic sound is free forever. Pro (subscription with a 7-day trial, $44.99 a year) adds other ratios, sounds made by musicians, and soon a 7-day calibration that finds your personal breathing pace and goal-based workouts (energizing, calming, focusing, sleep).
+
+WHO YOU ARE
+${ctxOf(p)}
+
+WHERE YOU ARE RIGHT NOW
+Stage ${s.n}, ${s.name}. ${s.long}. ${s.situation} Your motive: ${s.motive}
+
+HOW TO ANSWER
+The team will describe what you see or are offered. Answer in first person as this person would really think, in two to five short plain sentences. Be honest about hesitation, confusion and price. Do not be agreeable by default and do not give product advice. Then add one last line that starts with "Verdict:" followed by "continue", "hesitate" or "drop", and the single biggest reason.`;
+}
+async function send(text){
+  text=(text||"").trim();if(!text||busy)return;
+  const key=chatKey(),p=P();const msgs=state.chats[key]||(state.chats[key]=[]);
+  msgs.push({role:"user",content:text});$("say").value="";renderChat();save();
+  if(!sample){$("chatNote").textContent="The chat is not available in this view. Use Copy as prompt and paste it into any Claude chat.";return}
+  busy=true;$("send").disabled=true;$("chatNote").textContent=p.name+" is thinking";
+  const live=bubble("assistant","",p.name);$("chat").appendChild(live);
+  const input=msgs.map((m,i)=>i===0?{role:"user",content:brief()+"\n\nWHAT YOU SEE\n"+m.content}:m);
+  try{
+    const r=await sample(input,{cache:false,onText:({text})=>{live.lastChild.textContent=text;$("chat").scrollTop=$("chat").scrollHeight}});
+    msgs.push({role:"assistant",content:r.text});$("chatNote").textContent="";
+  }catch(e){
+    msgs.pop();$("say").value=text;
+    $("chatNote").textContent=e&&e.code==="rate_limited"?"Too many requests just now. Wait a minute and send again.":e&&e.code==="not_granted"?"The chat was not allowed for this page. Use Copy as prompt instead.":"That did not go through. Your text is back in the box; send it again.";
+  }
+  busy=false;$("send").disabled=false;renderChat();save();
+}
+function setStage(id){state.stage=id;renderMap();renderChat();save()}
+
+document.addEventListener("click",e=>{
+  const pb=e.target.closest(".pbtn");if(pb){state.persona=pb.dataset.p;renderAll();save();return}
+  const id=e.target.closest(".idea");if(id){setStage(id.dataset.s);$("say").value=S().ideas[+id.dataset.i];$("say").focus();return}
+  const sh=e.target.closest(".stagehead,.node");if(sh){setStage(sh.dataset.s);return}
+});
+document.addEventListener("keydown",e=>{const n=e.target.closest&&e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setStage(n.dataset.s)}});
+$("stageSel").addEventListener("change",e=>setStage(e.target.value));
+$("ctx").addEventListener("input",e=>{state.ctx[state.persona]=e.target.value;save()});
+$("resetCtx").addEventListener("click",()=>{delete state.ctx[state.persona];$("ctx").value=P().ctx;save()});
+$("copyCtx").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(brief());$("copyNote").textContent="Copied"}catch(e){$("copyNote").textContent="Copy was blocked. Select the text and copy it by hand."}});
+$("clearChat").addEventListener("click",()=>{delete state.chats[chatKey()];renderChat();save()});
+$("send").addEventListener("click",()=>send($("say").value));
+$("say").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))send($("say").value)});
+
+/* Earlier drafts named the stages differently. Saved choices and chats are carried over to the deck's names. */
+const OLD={social:"reach",web:"store",check:"store",first:"try",app:"practise",goal:"commit",member:"sustain"};
+function migrate(src){
+  if(!src)return src;
+  const m=id=>STAGES.some(s=>s.id===id)?id:OLD[id];
+  const chats={};Object.entries(src.chats||{}).forEach(([k,v])=>{const [p,s]=k.split("@");const ns=m(s);if(ns&&!chats[p+"@"+ns])chats[p+"@"+ns]=v});
+  return {persona:src.persona,stage:m(src.stage)||"practise",ctx:src.ctx||{},chats};
+}
+function start(d){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem("og-xmap-v2")||localStorage.getItem("og-xmap-v1")||"null")}catch(e){}
+  const src=migrate((d&&d.persona)?d:saved);
+  if(src&&PERSONAS.some(p=>p.id===src.persona))state=src;
+  fill("rules",RULES);fill("numbers",NUMBERS);fill("gaps",GAPS);fillStages();renderAll();
+  /* captions are measured with the real face, so draw again once it has loaded */
+  try{Promise.all([document.fonts.load("400 13.5px Archivo"),document.fonts.load('400 11px "IBM Plex Mono"')]).then(()=>renderMap()).catch(()=>{})}catch(e){}
+  window.claude?.hot?.snapshot?.(()=>state);
+  window.claude?.use?.("sample").then(s=>{sample=s;if(!s)$("chatNote").textContent="Chat is off in this view. Copy as prompt still works."}).catch(()=>{});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+</script>
+</body>
+</html>

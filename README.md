@@ -1,6 +1,6 @@
 # The Breathing App: work in progress
 
-A small site that gathers five pieces of work for the team to look at. It is a snapshot. The work itself lives in other folders, and this site shows copies of it.
+A small site that gathers the team's work in progress, 21 pieces in three groups, for the team to look at. It is a snapshot. The work itself lives in other folders, and this site shows copies of it.
 
 The first piece, the V2 strategy, is not on this site. It is a page in the TBA Notion space (Product, "OG V2 strategy: workouts, navigation, onboarding"), open to members of the space, and the front page links to it. Keep it that way: it holds prices and plans that do not belong on a page anyone can open.
 
@@ -10,12 +10,24 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 
 | Address | What it is | Where it comes from |
 |---|---|---|
-| `/` | Front page: the sky gradient fills the first screen, the five pieces follow | Written by hand: `index.html`, `site.css` |
+| `/` | Front page: the sky gradient fills the first screen, then three tabs (App, Research and plans, Brand and website), the newest piece first in each | Written by hand: `index.html`, `site.css` |
+| `screens/cleanup/`, `screens/walk/`, `screens/workouts/`, `screens/recap/` | Four design canvases as pages of screens: every board as a picture, row by row, with the canvas's notes. Boards that respond to taps open on their own from `play/`, run by `screens/dc-lite.js`. `#artboard-<Name>` and `#play-<Name>` link to one board | Drawn from the Claude design canvases on 17 Dec 2026 |
+| `experience-map/` | The OG experience map. Its black step numbers open the screens on this site | Copied from its Claude page, figures taken out |
+| `onboarding/` | The 2.5.6 build step by step, with its screenshots. `#paywall` and the other step names open one step | Copied from its Claude page, figures taken out |
+| `onion/` | Onion skins: the 2.5.6 build under the rebuild, with the reskin layers | Copied from its Claude page |
+| `dotted-ball/` | Dotted ball, study 3 | Copied from its Claude page |
+| `docs/<name>/` | Six written proposals: find-your-pace, analytics, website-architecture, ds-reconciliation, ds-gap-map, new-visual-language | Exported from Claude Docs on 17 Dec 2026, figures taken out |
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
 | `sky/` | Sky gradient: demo, the thirteen skies as backgrounds with the type each can carry, video, snippet | Page written by hand, the table of skies included. Demo, library and media copied from the sky gradient folder |
 | `guide/` | The content guide, version 2: the halftone guideline. The only guide on the site, and it holds only rules. It opens in the two typefaces the recap is set in: Merriweather for the big numbers, Archivo for the rest. A second tab shows Archivo alone. A link can open either: `#merriweather` or `#archivo` | Copied from the kit's file `content-guideline_halftone.html` as it stood when `sync.sh` last ran, with the site's bar put round it. The eight reference pictures by other people are left out: a description and a link stand in their place |
 | `guide-halftone/` | The guide's old address, from when it was a draft. It forwards to `guide/` and keeps the tab | Written by hand |
 | `templates/` | The six templates, the 2026 recap made with them, and how a piece gets made | Page written by hand. `content-kit/` holds what it shows: the kit with its templates, the recap working files, and a picture of each (`content-kit/sheets/`), all copied |
+
+## Figures taken out
+
+Maks, 17 Dec 2026: publish the prototypes and documents, but not the app's figures. The copies leave out the analytics figures (users, rates, event counts, revenue), planned prices and the terms of the year-end offer. Each one is replaced where it stood by a small dashed tag, "figure removed" or "price removed", and each page that lost some says so in a dashed box at the top, so the gaps show. The front page carries the same box. It asks the founders' open question: how do we share these? The Feature Insights deck is all figures, so only its cover is here, with its one figure marked too. The live App Store price ($44.99 a year) stays, because the store shows it to anyone.
+
+Artists' photos (Maejor, NTHNL) are shown as coarse blocks in the copied screenshots, because the permission for NTHNL's photo is still open.
 
 ## No blue ink
 
@@ -37,7 +49,7 @@ The same script does three smaller things to the copy. Where the text names "the
 
 The first screen is the sky with the title on it. The title is Merriweather Black at its largest optical size, the cut with heavy stems and thin hairlines (Maksim, 8 Dec 2026). The way down to the pieces is an arrow and nothing else.
 
-The pieces carry no bar and no number. Each is a picture, a title, its state and its buttons, and space keeps them apart. The inner pages name their piece in the top bar, without a number.
+The pieces sit in three tabs, newest first in each. Without scripts the three groups show one after the other. An address can open a tab (`#app`, `#research`, `#brand`) or a piece by its id, and the tab that holds it opens. The pieces carry no bar and no number. Each is a picture, a title, its state and its buttons, and space keeps them apart. The inner pages name their piece in the top bar, without a number.
 
 The strategy has no picture of its own, so its card shows a frame made in `site.css`: a sky from the model, the ball of dots, and one line from the strategy. Nothing else goes in it. It had a label row over a rule ("TBA V2 / Strategy" and the date), and Maksim had that taken out on 8 Dec 2026.
 

@@ -170,3 +170,45 @@ footer a:hover { text-decoration: underline; }
 .skyhero-foot a svg { display: block; }
 .skyhero-foot a:hover { color: var(--lemon); }
 .skyhero :focus-visible { outline-color: var(--lemon); border-radius: 4px; }
+
+/* ---- added 17 Dec 2026: the docs, the pages of screens, figures taken out ---- */
+
+/* a doc copied from Claude Docs: a smaller title, and a rule over each part as on the other inner pages */
+.doc-head h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1; }
+.doc h2 { font-size: clamp(26px, 3.4vw, 36px); border-top: var(--rule) solid var(--text); padding-top: .55em; margin: clamp(36px, 6vw, 64px) 0 .6em; }
+.doc h3 { margin-top: 1.6em; }
+.doc table { min-width: 560px; }
+.doc li .label { display: inline; margin-right: 6px; }
+
+/* a figure taken out of a public copy is marked where it stood, so the gap shows */
+.cut { display: inline-block; font: 400 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px dashed currentColor;
+  padding: 0 6px; white-space: nowrap; vertical-align: .12em; }
+.cutbanner { border: 2px dashed var(--text); padding: 14px 18px 2px; margin: 24px 0 0; max-width: 760px; }
+.cutbanner p { font-size: 16px; line-height: 1.45; }
+.cutbanner .label { margin-bottom: 6px; }
+
+/* pages of screens: phones in a grid; a notes board or a playable board runs across the column at its own width */
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 28px 16px; align-items: start; }
+.boards figure { margin: 0; scroll-margin-top: 16px; }
+.boards figure.wide { grid-column: 1 / -1; max-width: calc(var(--w, 920) * 1px); }
+.boards figcaption { font-size: 14px; }
+.player { width: 100%; max-width: calc(var(--w) * 1px); aspect-ratio: var(--w) / var(--h); overflow: hidden; }
+.player iframe { border: 0; display: block; transform-origin: 0 0; }
+:target > a > img, :target > .player { outline: var(--rule) solid var(--text); outline-offset: 4px; }
+
+/* the front page: three tabs in mono capitals on the 4 px rule. The open one is set in reverse, white with the
+   page's black type. Without scripts all three groups show one after the other, each under its own label */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px 8px; padding: clamp(28px, 5vw, 48px) 0 0; border-bottom: var(--rule) solid var(--text); }
+.tab { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; font: 400 14px/1.3 var(--mono); letter-spacing: .04em;
+  text-transform: uppercase; text-decoration: none; color: var(--text); }
+.tab .n { font-size: 12px; }
+.tab:hover { text-decoration: underline; }
+.tab[aria-current="page"] { background: var(--text); color: var(--bg); text-decoration: none; }
+.tab:first-child { margin-left: -14px; }
+.tab[aria-current="page"]:first-child { margin-left: 0; }
+.tabpanel { border-top: 0; margin-top: 0; padding: 0; }
+.tabpanel .panelhead { padding-top: clamp(28px, 5vw, 44px); }
+html.tabbed .tabpanel .panelhead { padding-top: clamp(20px, 3vw, 28px); }
+.cutbanner.front { max-width: none; margin-top: clamp(20px, 3vw, 28px); }
+/* three phone screens side by side, cut to 4:5 from the top */
+.trio.phones img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }

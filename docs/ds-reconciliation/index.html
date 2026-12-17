@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TBA design system reconciliation plan (OG + Dx) · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#research">&larr; All pieces</a>
+  <p class="label">Doc / Design system plan</p>
+</div>
+
+<header class="pagehead doc-head">
+  <p class="label">16 Dec 2026 / written with Claude, copied 17 Dec 2026</p>
+  <h1>TBA design system reconciliation plan (OG + Dx)</h1>
+
+</header>
+
+<main class="doc">
+<p>Sources: code audit of og-tba and dia-tba (254 + 264 files), screen inventories (Dx 35 frames, OG 16 screenshots in 12 shared templates), earlier Figma gap map. Figma is no longer the reference: code is.</p>
+<h2>What we found</h2>
+<ul>
+<li>Dx <code>core/ui</code> is a fork of OG's. Tokens are nearly identical; the only same-name value difference is <strong>lemon</strong> (OG <code>#F3F7AB</code>, Dx <code>#DFEA87</code>). Dx adds letterSpacing -0.5 to almost every text style.</li>
+<li>Dx features are clean (9 literal colors, 4 ad-hoc text styles). OG features have heavy drift: white at 10% written inline 38 times, 22 raw Material buttons, 16 bottom sheets in 4 styles.</li>
+<li>Neither app has spacing, radius or translucent-surface tokens. Values are inline everywhere.</li>
+<li>The same components are hand-built in both apps: 80px pill CTA, sheet + handle, 48px header row, page dots, circles, cards.</li>
+<li>Bug: <code>AppColors.blue</code> is <code>Color(0xF1F2F4)</code> with no alpha, so it renders fully transparent.</li>
+</ul>
+<h2>Decisions (my recommendation in bold, reversible since they're tokens)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Options</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Lemon</td>
+<td>OG <code>#F3F7AB</code> / Dx and Figma <code>#DFEA87</code></td>
+<td><strong>#DFEA87</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Letter spacing</td>
+<td>none (OG) / -0.5 (Dx)</td>
+<td><strong>-0.5 on Merriweather headings only</strong>, 0 on Lato body</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Black</td>
+<td><code>#1A1E23</code> (AppColors) / pure <code>#000000</code> (15 uses)</td>
+<td><strong>#1A1E23</strong> everywhere</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hero pill radius</td>
+<td>48 (OG) / 40 (Dx)</td>
+<td><strong>pill (fully rounded)</strong>, same look as both</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Offer/daily banner</td>
+<td>dark pill r32 (OG) / glass card r12 (Dx)</td>
+<td><strong>glass card r12</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Paywall style</td>
+<td>dark + lemon CTA (OG) / light + green CTA (Dx)</td>
+<td><strong>keep per app</strong> (brand per product), shared layout</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Success statement font</td>
+<td>Lato (OG) / Merriweather (Dx)</td>
+<td><strong>Merriweather</strong> (matches headings)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Caption size</td>
+<td>3.8% (OG) / 3.5% (Dx) of screen height</td>
+<td><strong>3.8%</strong>, and drop the per-build logging</td>
+</tr>
+</tbody>
+</table></div>
+<h2>New tokens</h2>
+<ul>
+<li><strong>Spacing</strong> <code>AppSpace</code>: 2, 4, 8, 12, 16, 20, 24, 32, 40, 48. Snap 10, 17, 34, 36, 38.</li>
+<li><strong>Radius</strong> <code>AppRadius</code>: xs 4, sm 8, md 12, lg 16, pill 999. Replaces 25, 30, 40, 48, 50, 100.</li>
+<li><strong>Surfaces</strong> <code>AppColors.white10 / white20 / white50 / white70</code> and black equivalents.</li>
+<li><strong>Text</strong>: <code>h3Static</code> (Merriweather 700 24), <code>display48</code>, <code>display64</code> (Merriweather-Flex), a medium (500) Lato weight for pickers. Retire <code>regular</code> (= body) and <code>authorForIdleFragment</code> (= service).</li>
+</ul>
+<h2>Components to build or promote into core/ui</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Source today</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AppTextButtonHero (pill CTA)</td>
+<td>4 hand-built copies</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppSheet + AppHandleBar</td>
+<td><code>ReminderSheetScaffold</code>, <code>HandleBar</code> (both apps)</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppHeader (48px row)</td>
+<td>FragmentHeader, ThemeHeader, OnboardingHeader, PssResultsHeader</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppTag</td>
+<td>inline NOW tag, Dx Tag, NewBadge</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>TimerPill</td>
+<td>inline in onboarding</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>TimelineStep</td>
+<td>paywall days, Dx Commitment</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppCircle</td>
+<td>day selector, bell, tip pulse</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppPageDots</td>
+<td><code>TopIndicator</code> in both apps</td>
+<td>OG, Dx</td>
+</tr>
+<tr>
+<td>AppWheelPicker</td>
+<td>clock, pacer, time, ratio wheels</td>
+<td>OG</td>
+</tr>
+<tr>
+<td>ChoiceButton, Segmented, DayToggle, PriceChip, AvatarStack, DailyGoalBanner</td>
+<td>Dx screens</td>
+<td>Dx (then OG)</td>
+</tr>
+<tr>
+<td>SlideToConfirm, TonePicker, CoachMark</td>
+<td>OG onboarding</td>
+<td>OG</td>
+</tr>
+<tr>
+<td>AppListItem, AppToggle</td>
+<td>already in OG core/ui</td>
+<td>port to Dx</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Order of work</h2>
+<ol>
+<li>Tokens first (decisions 1–3, 8 plus spacing, radius, surfaces), shown in the preview.</li>
+<li>Promote shared components into core/ui, each with a preview page.</li>
+<li>Replace the hand-built copies in OG features with the shared ones, screen by screen, checking each in the simulator.</li>
+<li>Same for Dx, or, if we share one package, both apps at once.</li>
+</ol>
+<p>Full audit with file:line for every item: <code>og/og-tba/build/ds_audit.md</code> on the Mac. Screen inventories: in the team’s project files.</p>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#research">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>

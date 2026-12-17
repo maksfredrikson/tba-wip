@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Option 3 playable demo</title>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Merriweather:opsz,wght@18..144,900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+p,h1,h2,h3{margin:0;font-weight:inherit}
+a{color:inherit;text-decoration:none}
+button.tap,button.tg{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+button.t{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
+button.chip{appearance:none;-webkit-appearance:none;background:none;margin:0;cursor:pointer}
+.t svg{display:inline-block;vertical-align:-2px}
+.tap{display:block;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.scr{position:relative;width:390px;overflow:hidden;font-family:Archivo,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.k{--ink:#14161A;--inv:#FFFFFF;--b:#14161A;color:#14161A}
+.w{--ink:#FFFFFF;--inv:#14161A;--b:#FFFFFF;color:#FFFFFF}
+.day{background:linear-gradient(180deg,#4285b5 0.0%,#4185b6 4.2%,#4087b6 8.3%,#3f86b7 12.5%,#3f89b9 16.7%,#3f8cbd 20.8%,#428fc0 25.0%,#4794c3 29.2%,#4e99c7 33.3%,#569fca 37.5%,#60a5ce 41.7%,#6bacd2 45.8%,#76b4d7 50.0%,#83bbdb 54.2%,#8dc1df 58.3%,#97c6e2 62.5%,#9cc9e4 66.7%,#9fcae5 70.8%,#9fcae6 75.0%,#9dc9e5 79.2%,#99c7e5 83.3%,#99c7e5 87.5%,#97c7e5 91.7%,#95c6e6 95.8%,#95c6e6 100.0%)}
+.night{background:linear-gradient(180deg,#15364d 0.0%,#15374e 4.2%,#163850 8.3%,#163951 12.5%,#173b54 16.7%,#183d56 20.8%,#193f59 25.0%,#1a415c 29.2%,#1b4460 33.3%,#1d4865 37.5%,#224f6d 41.7%,#2b5979 45.8%,#3d6685 50.0%,#57758d 54.2%,#75838f 58.3%,#938d87 62.5%,#ab8e72 66.7%,#b98553 70.8%,#b87343 75.0%,#a65941 79.2%,#914741 83.3%,#7d3e42 87.5%,#6c3943 91.7%,#623743 95.8%,#5e3643 100.0%)}
+.c-space{background:linear-gradient(180deg,#114466 0.0%,#134568 4.2%,#15486b 8.3%,#194b6f 12.5%,#1e5074 16.7%,#24557a 20.8%,#2b5b80 25.0%,#336286 29.2%,#3d698d 33.3%,#487294 37.5%,#567c9a 41.7%,#6686a0 45.8%,#7890a3 50.0%,#8c99a2 54.2%,#a1a09b 58.3%,#b5a18a 62.5%,#c39b6b 66.7%,#cc8c36 70.8%,#ca7718 75.0%,#bd5d18 79.2%,#ae4d24 83.3%,#a04731 87.5%,#92463d 91.7%,#8a4644 95.8%,#874546 100.0%)}
+.c-air{background:linear-gradient(180deg,#467695 0.0%,#4a7997 4.2%,#507d9b 8.3%,#5883a0 12.5%,#628aa5 16.7%,#6e91aa 20.8%,#7a99ae 25.0%,#87a0b3 29.2%,#94a8b7 33.3%,#a0afbb 37.5%,#abb6bd 41.7%,#b7bdbf 45.8%,#c2c3be 50.0%,#ccc8bc 54.2%,#d6cbb7 58.3%,#decdae 62.5%,#e5cea4 66.7%,#e9cc98 70.8%,#ebc98e 75.0%,#ebc687 79.2%,#ebc382 83.3%,#ebc180 87.5%,#ebc17f 91.7%,#eac07f 95.8%,#eac07f 100.0%)}
+.c-warm{background:linear-gradient(180deg,#587995 0.0%,#5a7a96 4.2%,#5e7d99 8.3%,#64819c 12.5%,#6b86a0 16.7%,#738ca3 20.8%,#7c91a7 25.0%,#8596aa 29.2%,#8f9cac 33.3%,#99a1ad 37.5%,#a3a6ae 41.7%,#adaaac 45.8%,#b7aea9 50.0%,#c1b0a1 54.2%,#cbb195 58.3%,#d3af81 62.5%,#d9a96c 66.7%,#dc9e54 70.8%,#db9249 75.0%,#d6854d 79.2%,#d07d54 83.3%,#cc7958 87.5%,#c8775c 91.7%,#c5775e 95.8%,#c4775f 100.0%)}
+.c-bright{background:linear-gradient(180deg,#38769e 0.0%,#34749c 4.2%,#34759d 8.3%,#3678a1 12.5%,#397da8 16.7%,#3c85b1 20.8%,#3f8ebd 25.0%,#4896c4 29.2%,#549fc9 33.3%,#62a7ce 37.5%,#70b0d3 41.7%,#7dbad8 45.8%,#8cc2dd 50.0%,#98cae1 54.2%,#a3d1e5 58.3%,#abd0e7 62.5%,#add2e9 66.7%,#abd0e8 70.8%,#a8cfe8 75.0%,#a1cbe6 79.2%,#9bc8e5 83.3%,#98c7e5 87.5%,#96c6e5 91.7%,#95c6e5 95.8%,#94c6e6 100.0%)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");z-index:50}
+.abs{position:absolute}
+.ink{background:var(--ink)}
+.t{margin:0}
+.ball{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--b) 0 var(--dot),transparent calc(var(--dot) + 4%)) 0 0/6px 6px}
+@property --dot{syntax:'<percentage>';inherits:true;initial-value:44%}
+.ball{--dot:44%}
+.hole{-webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 51px,#000 52px);mask:radial-gradient(circle at 50% 50%,transparent 0 51px,#000 52px)}
+.chip{height:40px;padding:0 16px 0 14px;border:2px solid var(--ink);border-radius:20px;display:inline-flex;align-items:center;gap:8px;font:600 15px/1 Archivo,sans-serif;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mark{background:linear-gradient(180deg,transparent 52%,#DFEA87 52% 96%,transparent 96%);padding:0 3px;margin:0 -3px;color:#14161A;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.surface{background:#14161A;--ink:#FFFFFF;--inv:#14161A;--b:#FFFFFF;color:#FFFFFF}
+.handle{position:absolute;left:175px;top:8px;width:40px;height:4px;border-radius:2px;background:var(--ink)}
+.tg{width:64px;height:24px;border-radius:12px;background:#5F6165;position:relative;display:block}
+.tg i{position:absolute;top:2px;left:2px;width:32px;height:20px;border-radius:10px;background:#FFFFFF;transition:left 220ms cubic-bezier(.2,.8,.2,1),background-color 220ms}
+.tg.on i{left:30px;background:#DFEA87}
+.pill{height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:10px;font:600 17px/1 Archivo,sans-serif}
+.pill.fill{background:var(--ink);color:var(--inv)}
+.pill.out{border:2px solid var(--ink);color:var(--ink)}
+.u{border-bottom:2px solid currentColor;padding-bottom:2px}
+.card{position:absolute;left:77px;top:136px;width:236px;height:292px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.35);transform-origin:50% 90%}
+.card .ci{opacity:0;transition:opacity 240ms}.card.is-front .ci{opacity:1}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.seg{border-bottom:4px solid transparent;padding-bottom:6px}.seg.on{border-bottom-color:var(--ink)}
+.lab-i{font:400 11px/16px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.view{position:absolute;inset:0;overflow:hidden}
+.scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;transition:transform 480ms cubic-bezier(.2,.8,.2,1),filter 480ms}
+.scroller::-webkit-scrollbar{display:none}
+.scroller.is-under{transform:translateX(-28%)}
+.page{position:absolute;inset:0;transition:transform 480ms cubic-bezier(.2,.8,.2,1),opacity 360ms ease;will-change:transform}
+.page.bank{transform:translateX(100%)}
+.page.bank.is-on{transform:none}
+.page.art{transform:translateY(40px);opacity:0;pointer-events:none}
+.page.art.is-on{transform:none;opacity:1;pointer-events:auto}
+.catch{position:absolute;left:0;right:0;top:0;height:0}
+.catch.is-menu{height:388px}.catch.is-full{height:56px}
+.sheetw{position:absolute;left:0;right:0;top:56px;height:788px;transform:translateY(100%);transition:transform 460ms cubic-bezier(.2,.8,.2,1);will-change:transform}
+.sheetw.is-menu{transform:translateY(332px)}
+.sheetw.is-full{transform:none}
+.pane{position:absolute;left:0;top:0;width:390px;height:788px;transition:transform 420ms cubic-bezier(.2,.8,.2,1),opacity 300ms ease}
+.pane.is-on{transform:none;opacity:1}
+.pane.is-left{transform:translateX(-30%);opacity:0;pointer-events:none}
+.pane.is-right{transform:translateX(100%);opacity:1;pointer-events:none}
+.card{transition:transform 420ms cubic-bezier(.2,.8,.2,1),opacity 300ms;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.card img{pointer-events:none;-webkit-user-drag:none}
+.seg{border-bottom:4px solid transparent;padding-bottom:6px;transition:border-color 200ms}
+.seg.on{border-bottom-color:var(--ink)}
+.pi,.pa{transition:opacity 240ms,transform 240ms}
+.pa{opacity:0;transform:scale(.8)}
+.pi.is-playing{opacity:0;transform:scale(.8)}
+.pa.is-playing{opacity:1;transform:none}
+.phase{font:400 11px/16px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity 300ms;pointer-events:none}
+.phase.is-playing{opacity:1}
+.ph{position:absolute;left:0;right:0;opacity:0}
+.phase.is-playing .in{animation:ph-in 10s linear infinite}
+.phase.is-playing .out{animation:ph-out 10s linear infinite}
+@keyframes ph-in{0%,38%{opacity:1}42%,100%{opacity:0}}
+@keyframes ph-out{0%,38%{opacity:0}42%,96%{opacity:1}100%{opacity:0}}
+.ball.is-playing{animation:breathe 10s infinite}
+@keyframes breathe{0%{--dot:16%;animation-timing-function:cubic-bezier(.45,0,.55,1)}40%{--dot:62%;animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{--dot:16%}}
+@media (prefers-reduced-motion: reduce){
+.scroller,.page,.sheetw,.pane,.card,.card .ci,.seg,.pi,.pa,.phase,.tg i{transition:none}
+.ball.is-playing,.phase.is-playing .in,.phase.is-playing .out{animation:none}
+.phase.is-playing .in{opacity:1}
+}
+
+</style>
+</helmet>
+<div class="scr day k grain" style="height:844px">
+<div class="view">
+<div class="scroller {{ underCls }}" aria-label="Home">
+<div style="position:relative;height:1560px">
+<button class="abs tap " type="button" onClick="{{ openMenu }}" aria-label="Menu" style="left:8px;top:50px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+<p class="abs t" aria-label="Practice 1 of 4" style="left:0;right:0;text-align:center;pointer-events:none;top:64.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">01 / 04</p>
+<button class="abs tap " type="button" aria-label="About this practice" style="right:8px;top:50px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+<div class="abs ink" style="left:20px;width:350px;top:92px;height:2px"></div>
+<p class="abs t"  style="left:19.01px;top:104.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Resonance practice · 5:5</p>
+<h1 class="abs t"  style="left:20.00px;top:122.00px;font:900 96px/88px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Yang</h1>
+<p class="abs t"  style="left:18.83px;top:211.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">by Maejor</p>
+<div class="ball hole {{ ballCls }}" style="left:45px;top:348px;width:300px;height:300px;"></div>
+<button class="abs tap " type="button" onClick="{{ togglePlay }}" aria-label="Play" style="left:145px;top:448px;width:100px;height:100px;border-radius:50%"><span class="abs pi {{ playCls }}" style="inset:0;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 4.2v15.6L20.8 12z" fill="currentColor"/></svg></span><span class="abs pa {{ playCls }}" style="inset:0;display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z" fill="currentColor"/></svg></span></button>
+<p class="abs t phase {{ playCls }}" style="left:0;right:0;top:648px;text-align:center;height:16px"><span class="ph in">Inhale · 4</span><span class="ph out">Exhale · 6</span></p>
+<div class="abs" style="left:0;right:0;top:672px;display:flex;justify-content:center;gap:8px"><span class="chip" aria-label="Time: 1 minute"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg>1 min</span><span class="chip" aria-label="Ratio: 4 in, 6 out"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c3 0 3-5 6-5s3 10 6 10 3-5 6-5"/></svg>4:6</span><button class="chip" type="button" onClick="{{ openSound }}" aria-label="Sound: Space"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Space</button></div>
+<div class="abs ink" style="left:20px;width:350px;top:788px;height:4px"></div>
+<p class="abs t"  style="left:19.01px;top:800.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">For you</p>
+<p class="abs t"  style="right:20px;text-align:right;top:800.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Scroll ↓</p>
+<p class="abs t"  style="left:19.03px;top:848.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Breathe with artists</p>
+<p class="abs t"  style="right:20px;text-align:right;top:848.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;"><span class="mark">New</span></p>
+<button class="abs tap" type="button" onClick="{{ openArtists }}" aria-label="Breathe with artists" style="left:20px;top:844px;width:200px;height:28px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:872px;height:2px"></div>
+<div class="ball " style="left:20px;top:888px;width:126px;height:126px;"></div>
+<img src="../../assets/artist.jpg" alt="" class="abs" style="left:201px;top:888px;width:169px;height:126px;object-fit:cover;object-position:52% 0;">
+<p class="abs t"  style="left:19.25px;top:1024.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Maejor</p>
+<p class="abs t"  style="left:18.28px;top:1044.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Space</p>
+<p class="abs t"  style="left:18.80px;top:1082.00px;width:164.20px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Positive, futuristic synth</p>
+<p class="abs t"  style="left:19.20px;top:1129.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg>&nbsp;Play sample</span></p>
+<p class="abs t"  style="left:200.12px;top:1024.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">NTHNL</p>
+<p class="abs t"  style="left:201.00px;top:1044.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Air</p>
+<p class="abs t"  style="left:200.90px;top:1082.00px;width:163.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Airy flutes, sax and synth</p>
+<p class="abs t"  style="left:200.21px;top:1129.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg>&nbsp;Play sample</span></p>
+<div class="abs ink" style="left:194px;width:2px;top:872px;height:290px"></div>
+<div class="abs ink" style="left:20px;width:350px;top:1160px;height:2px"></div>
+<p class="abs t"  style="left:19.81px;top:1172.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Your 2026 in breaths</p>
+<p class="abs t"  style="right:20px;text-align:right;top:1172.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">7 cards</p>
+<p class="abs t"  style="left:18.06px;top:1196.00px;font:900 108px/100px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;font-variant-numeric:lining-nums tabular-nums">43</p>
+<p class="abs t"  style="left:200.25px;top:1200.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Mindful minutes</p>
+<p class="abs t"  style="left:200.90px;top:1222.00px;width:169.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">About 282 slow breaths in 34 sessions.</p>
+<p class="abs t"  style="left:200.32px;top:1269.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u">Open your year&nbsp;<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></p>
+<div class="abs ink" style="left:20px;width:350px;top:1304px;height:2px"></div>
+<div class="abs ink" style="left:194px;width:2px;top:1304px;height:126px"></div>
+<p class="abs t"  style="left:19.14px;top:1320.00px;font:500 10px/12px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;border:2px solid var(--ink);padding:1px 6px;display:inline-block">Early access</p>
+<p class="abs t"  style="left:18.48px;top:1345.00px;font:600 20px/24px Archivo,sans-serif;;text-wrap:pretty;">Resonance Test</p>
+<p class="abs t"  style="left:18.80px;top:1374.00px;width:164.20px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Find your pace in 15 minutes.</p>
+<p class="abs t"  style="left:200.81px;top:1320.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Your practice</p>
+<p class="abs t"  style="left:199.48px;top:1345.00px;font:600 20px/24px Archivo,sans-serif;;text-wrap:pretty;">Breath Bank</p>
+<p class="abs t"  style="left:200.27px;top:1374.00px;width:169.73px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Sessions and favourites.</p>
+<button class="abs tap" type="button" onClick="{{ openBank }}" aria-label="Breath Bank" style="left:201px;top:1306px;width:169px;height:120px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:1428px;height:2px"></div>
+<p class="abs t"  style="left:19.12px;top:1440.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Holiday offer · ends in 16d 6h</p>
+<p class="abs t"  style="left:18.48px;top:1461.00px;font:600 20px/24px Archivo,sans-serif;;text-wrap:pretty;">Lifelong change. <span class="mark">One payment.</span></p>
+<span class="abs" style="right:20px;top:1464px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<div class="abs ink" style="left:20px;width:350px;top:1500px;height:2px"></div>
+</div>
+</div>
+<div class="page bank day k {{ bankCls }}" aria-hidden="{{ bankHidden }}">
+<button class="abs tap " type="button" onClick="{{ closePage }}" aria-label="Back" style="left:8px;top:50px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="abs ink" style="left:20px;width:350px;top:92px;height:2px"></div>
+<h1 class="abs t"  style="left:18.30px;top:115.00px;font:900 48px/48px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Breath Bank</h1>
+<div class="abs ink" style="left:20px;width:350px;top:188px;height:2px"></div>
+<div class="abs ink" style="left:134px;width:2px;top:188px;height:110px"></div>
+<div class="abs ink" style="left:254px;width:2px;top:188px;height:110px"></div>
+<p class="abs t"  style="left:18.01px;top:211.00px;font:900 48px/48px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">0</p>
+<p class="abs t"  style="left:19.03px;top:264.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Breaths</p>
+<p class="abs t"  style="left:139.01px;top:211.00px;font:900 48px/48px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">0</p>
+<p class="abs t"  style="left:140.25px;top:264.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Minutes</p>
+<p class="abs t"  style="left:260.01px;top:211.00px;font:900 48px/48px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">0</p>
+<p class="abs t"  style="left:261.50px;top:264.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Sessions</p>
+<div class="abs ink" style="left:20px;width:350px;top:296px;height:2px"></div>
+<p class="abs t"  style="left:19.91px;top:315.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;"><span class="seg on">All</span></p>
+<p class="abs t"  style="left:199.54px;top:315.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Favorites</p>
+<div class="ball " style="left:147px;top:396px;width:96px;height:96px;"></div>
+<p class="abs t"  style="left:0;right:0;text-align:center;pointer-events:none;top:513.00px;font:600 20px/24px Archivo,sans-serif;;text-wrap:pretty;">No sessions yet</p>
+<p class="abs t"  style="left:0;right:0;text-align:center;pointer-events:none;top:543.00px;font:400 16px/24px Archivo,sans-serif;;text-wrap:pretty;">Complete a breathing practice<br>to start your Breath Bank.</p>
+<p class="abs t"  style="left:0;right:0;text-align:center;pointer-events:none;top:621.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u">Start a practice&nbsp;<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></p>
+<button class="abs tap " type="button" onClick="{{ closePage }}" aria-label="Start a practice" style="left:120px;width:150px;top:612px;height:36px"></button>
+</div>
+<div class="page art night w {{ artCls }}" aria-hidden="{{ artHidden }}">
+<p class="abs t"  style="left:19.12px;top:64.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">New sounds</p>
+<button class="abs tap " type="button" onClick="{{ closePage }}" aria-label="Close" style="right:8px;top:50px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="abs ink" style="left:20px;width:350px;top:92px;height:2px"></div>
+<h1 class="abs t"  style="left:18.30px;top:119.00px;width:351.70px;font:900 48px/48px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Breathe with artists</h1>
+<p class="abs t"  style="left:19.70px;top:227.00px;font:400 16px/24px Archivo,sans-serif;;text-wrap:pretty;">Two new sounds for your breath.</p>
+<div class="abs ink" style="left:20px;width:350px;top:268px;height:2px"></div>
+<div class="ball " style="left:20px;top:284px;width:126px;height:126px;"></div>
+<img src="../../assets/artist.jpg" alt="" class="abs" style="left:201px;top:284px;width:169px;height:126px;object-fit:cover;object-position:52% 0;filter:invert(1);">
+<p class="abs t"  style="left:19.25px;top:420.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Maejor</p>
+<p class="abs t"  style="left:18.28px;top:440.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Space</p>
+<p class="abs t"  style="left:18.80px;top:478.00px;width:164.20px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Positive, futuristic synth</p>
+<p class="abs t"  style="left:19.20px;top:525.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg>&nbsp;Play sample</span></p>
+<p class="abs t"  style="left:200.12px;top:420.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">NTHNL</p>
+<p class="abs t"  style="left:201.00px;top:440.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Air</p>
+<p class="abs t"  style="left:200.90px;top:478.00px;width:163.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Airy flutes, sax and synth</p>
+<p class="abs t"  style="left:200.21px;top:525.00px;font:600 15px/20px Archivo,sans-serif;;text-wrap:pretty;"><span class="u"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="currentColor"/></svg>&nbsp;Play sample</span></p>
+<div class="abs ink" style="left:194px;width:2px;top:268px;height:290px"></div>
+<div class="abs ink" style="left:20px;width:350px;top:556px;height:2px"></div>
+<p class="abs t"  style="left:18.80px;top:574.00px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Free on the 5:5 rhythm.</p>
+<button class="abs tap " type="button" onClick="{{ closePage }}" style="left:20px;width:350px;top:700px;height:56px;border-radius:28px;background:#FFFFFF;color:#14161A;display:flex;align-items:center;justify-content:center;font:600 17px/1 Archivo,sans-serif">Try on 5:5</button>
+<p class="abs t"  style="left:0;right:0;text-align:center;pointer-events:none;top:771.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Later</p>
+<button class="abs tap " type="button" onClick="{{ closePage }}" aria-label="Later" style="left:145px;width:100px;top:764px;height:36px"></button>
+</div>
+<button type="button" class="catch tap {{ catchCls }}" aria-label="Close" onClick="{{ closeSheet }}"></button>
+<div class="sheetw surface {{ sheetCls }}">
+<div class="handle"></div>
+<div class="pane {{ p.menu }}"><div class="abs ink" style="left:20px;width:350px;top:32px;height:2px"></div>
+<p class="abs t"  style="left:19.12px;top:47.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Sound</p>
+<p class="abs t"  style="left:200.12px;top:47.00px;width:143.88px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Space</p>
+<span class="abs" style="right:20px;top:49px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<button class="abs tap " type="button" onClick="{{ openSound }}" aria-label="Sound" style="left:20px;right:20px;top:34px;height:50px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:84px;height:2px"></div>
+<p class="abs t"  style="left:19.12px;top:99.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Settings</p>
+<p class="abs t"  style="left:199.54px;top:99.00px;width:144.46px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Language, account</p>
+<span class="abs" style="right:20px;top:101px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<button class="abs tap " type="button" onClick="{{ openSettings }}" aria-label="Settings" style="left:20px;right:20px;top:86px;height:50px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:136px;height:2px"></div>
+<p class="abs t"  style="left:19.12px;top:156.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Help</p>
+<div class="abs ink" style="left:20px;width:350px;top:184px;height:2px"></div>
+<div class="abs ink" style="left:194px;width:2px;top:184px;height:106px"></div>
+<p class="abs t"  style="left:19.13px;top:199.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Quick Start Tips</p>
+<button class="abs tap " type="button" aria-label="Quick Start Tips" style="left:20px;width:169px;top:186px;height:50px"></button>
+<p class="abs t"  style="left:200.12px;top:199.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Support</p>
+<button class="abs tap " type="button" onClick="{{ openSupport }}" aria-label="Support" style="left:201px;width:169px;top:186px;height:50px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:236px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:251.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Rate Us</p>
+<button class="abs tap " type="button" aria-label="Rate Us" style="left:20px;width:169px;top:238px;height:50px"></button>
+<p class="abs t"  style="left:200.88px;top:251.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">About</p>
+<button class="abs tap " type="button" aria-label="About" style="left:201px;width:169px;top:238px;height:50px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:288px;height:2px"></div>
+<p class="abs t"  style="left:18.95px;top:400.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Dx App&nbsp;<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></p>
+<p class="abs t"  style="right:20px;text-align:right;top:400.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">2.5.6 (216)</p></div>
+<div class="pane surface {{ p.settings }}"><button class="abs tap " type="button" onClick="{{ backToMenu }}" aria-label="Back" style="left:8px;top:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h2 class="abs t"  style="left:18.28px;top:80.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Settings</h2>
+
+<div class="abs ink" style="left:20px;width:350px;top:128px;height:2px"></div>
+<span class="abs" style="left:20px;top:142px;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:600 18px/1 Archivo,sans-serif">A</span>
+<p class="abs t"  style="left:77.92px;top:143.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Anonymous</p>
+<p class="abs t"  style="left:77.50px;top:168.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Subscription not active</p>
+<span class="abs" style="right:20px;top:155px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<button class="abs tap" type="button" onClick="{{ openAccount }}" aria-label="Account" style="left:20px;right:20px;top:130px;height:70px"></button>
+<div class="abs ink" style="left:20px;width:350px;top:200px;height:2px"></div>
+<p class="abs t"  style="left:19.01px;top:220.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Preferences</p>
+<div class="abs ink" style="left:20px;width:350px;top:248px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:263.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Language</p>
+<p class="abs t"  style="left:199.54px;top:263.00px;width:144.46px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">English</p>
+<span class="abs" style="right:20px;top:265px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<div class="abs ink" style="left:20px;width:350px;top:300px;height:2px"></div>
+<p class="abs t"  style="left:19.88px;top:315.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Appearance</p>
+<p class="abs t"  style="left:199.54px;top:315.00px;width:144.46px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Dusk</p>
+<span class="abs" style="right:20px;top:317px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<div class="abs ink" style="left:20px;width:350px;top:352px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:367.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Reminders</p>
+<p class="abs t"  style="left:200.17px;top:367.00px;width:143.83px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">08:00, 6 days</p>
+<span class="abs" style="right:20px;top:369px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<div class="abs ink" style="left:20px;width:350px;top:404px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:419.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Breath Coach</p>
+<span class="abs" style="right:20px;top:418px;height:24px;display:flex;align-items:center"><button type="button" class="tg {{ coachCls }}" role="switch" aria-checked="{{ coachClsOn }}" aria-label="Breath Coach" onClick="{{ flipCoach }}"><i></i></button></span>
+<div class="abs ink" style="left:20px;width:350px;top:456px;height:2px"></div>
+<p class="abs t"  style="left:19.90px;top:470.00px;width:350.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">After each practice, the coach suggests your next ratio and a reminder.</p>
+<p class="abs t"  style="left:19.60px;top:736.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Version 2.5.6 (216)</p></div>
+<div class="pane surface {{ p.account }}"><button class="abs tap " type="button" onClick="{{ backToSettings }}" aria-label="Back" style="left:8px;top:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h2 class="abs t"  style="left:20.00px;top:80.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Account</h2>
+
+<div class="abs ink" style="left:20px;width:350px;top:128px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:143.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Name</p>
+<p class="abs t"  style="left:200.88px;top:143.00px;width:169.12px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Anonymous</p>
+<div class="abs ink" style="left:20px;width:350px;top:180px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:195.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Email</p>
+<p class="abs t"  style="left:199.54px;top:195.00px;width:170.46px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Not added</p>
+<div class="abs ink" style="left:20px;width:350px;top:232px;height:2px"></div>
+<p class="abs t"  style="left:19.12px;top:247.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Subscription</p>
+<p class="abs t"  style="left:199.54px;top:247.00px;width:144.46px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">Not active</p>
+<span class="abs" style="right:20px;top:249px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+<div class="abs ink" style="left:20px;width:350px;top:284px;height:2px"></div>
+<button class="abs tap " type="button" style="left:20px;top:312px;width:169px;height:44px;border-radius:22px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:600 16px/1 Archivo,sans-serif">Log out</button>
+<div class="abs ink" style="left:20px;width:350px;top:640px;height:2px"></div>
+<span class="abs" style="left:20px;top:657px;width:18px;height:18px;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></span>
+<p class="abs t"  style="left:44.71px;top:655.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Delete account</p>
+<p class="abs t"  style="left:19.90px;top:686.00px;width:350.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">All of your data and progress will disappear forever.</p></div>
+<div class="pane surface {{ p.sound }}"><button class="abs tap " type="button" onClick="{{ backToMenu }}" aria-label="Back" style="left:8px;top:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h2 class="abs t"  style="left:18.28px;top:80.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Sound</h2>
+<p class="abs t"  style="right:20px;text-align:right;top:96.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">4 tunes</p>
+<div class="card c-space w {{ cards.space.cls }}" data-tune="space" style="transform: {{ cards.space.tf }}; z-index: {{ cards.space.z }}; opacity: {{ cards.space.op }}; transition: {{ cards.space.tr }}" onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}"><div class="abs" style="left:0;top:-136px;width:236px;height:428px"><div class="ball " style="left:58px;top:156px;width:120px;height:120px;"></div>
+<div class="ci">
+<p class="abs t"  style="left:15.25px;top:320.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Maejor · Resonance tune</p>
+<p class="abs t"  style="left:13.89px;top:337.00px;font:900 44px/40px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Space</p>
+<p class="abs t"  style="left:14.80px;top:382.00px;width:205.20px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Positive, futuristic synth</p>
+<p class="abs t"  style="left:15.42px;top:404.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">1 / 4</p>
+</div></div></div>
+<div class="card c-air k {{ cards.air.cls }}" data-tune="air" style="transform: {{ cards.air.tf }}; z-index: {{ cards.air.z }}; opacity: {{ cards.air.op }}; transition: {{ cards.air.tr }}" onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}"><div class="abs" style="left:0;top:-136px;width:236px;height:428px"><img src="../../assets/artist.jpg" alt="" class="abs" style="left:0;top:136px;width:236px;height:156px;object-fit:cover;object-position:52% 0">
+<div class="ci">
+<p class="abs t"  style="left:15.12px;top:320.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">NTHNL · Resonance tune</p>
+<p class="abs t"  style="left:16.00px;top:337.00px;font:900 44px/40px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Air</p>
+<p class="abs t"  style="left:15.90px;top:382.00px;width:204.10px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Airy flutes, sax and synth</p>
+<p class="abs t"  style="left:15.29px;top:404.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">2 / 4</p>
+</div></div></div>
+<div class="card c-warm k {{ cards.warm.cls }}" data-tune="warm" style="transform: {{ cards.warm.tf }}; z-index: {{ cards.warm.z }}; opacity: {{ cards.warm.op }}; transition: {{ cards.warm.tr }}" onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}"><div class="abs" style="left:0;top:-136px;width:236px;height:428px"><div class="ball " style="left:58px;top:156px;width:120px;height:120px;"></div>
+<div class="ci">
+<p class="abs t"  style="left:15.72px;top:320.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Tone</p>
+<p class="abs t"  style="left:16.00px;top:337.00px;font:900 44px/40px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Warm</p>
+<p class="abs t"  style="left:15.27px;top:382.00px;width:204.73px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Softer and more subdued</p>
+<p class="abs t"  style="left:15.47px;top:404.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">3 / 4</p>
+</div></div></div>
+<div class="card c-bright k {{ cards.bright.cls }}" data-tune="bright" style="transform: {{ cards.bright.tf }}; z-index: {{ cards.bright.z }}; opacity: {{ cards.bright.op }}; transition: {{ cards.bright.tr }}" onPointerDown="{{ dragStart }}" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragEnd }}" onPointerCancel="{{ dragEnd }}"><div class="abs" style="left:0;top:-136px;width:236px;height:428px"><div class="ball " style="left:58px;top:156px;width:120px;height:120px;"></div>
+<div class="ci">
+<p class="abs t"  style="left:15.72px;top:320.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Tone</p>
+<p class="abs t"  style="left:14.42px;top:337.00px;font:900 44px/40px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Bright</p>
+<p class="abs t"  style="left:15.27px;top:382.00px;width:204.73px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Sharper and more present</p>
+<p class="abs t"  style="left:15.63px;top:404.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">4 / 4</p>
+</div></div></div>
+<p class="abs t"  style="left:19.50px;top:444.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Swipe either way</p>
+<p class="abs t"  style="right:20px;text-align:right;top:444.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;">Next: {{ nextName }} →</p>
+<div class="abs" style="left:20px;width:350px;top:468px;height:0;border-top:2px dotted var(--ink)"></div>
+<p class="abs t"  style="left:18.54px;top:483.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Breathing sounds</p>
+<span class="abs" style="right:20px;top:482px;height:24px;display:flex;align-items:center"><button type="button" class="tg {{ soundsCls }}" role="switch" aria-checked="{{ soundsClsOn }}" aria-label="Breathing sounds" onClick="{{ flipSounds }}"><i></i></button></span>
+<div class="abs ink" style="left:20px;width:350px;top:520px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:535.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Natural pause</p>
+<span class="abs" style="right:20px;top:534px;height:24px;display:flex;align-items:center"><button type="button" class="tg {{ pauseCls }}" role="switch" aria-checked="{{ pauseClsOn }}" aria-label="Natural pause" onClick="{{ flipPause }}"><i></i></button></span>
+<div class="abs ink" style="left:20px;width:350px;top:572px;height:2px"></div>
+<button class="abs t" type="button" onClick="{{ pickFocus }}" style="left:18.71px;top:587.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;"><span class="seg {{ focusCls }}">Focus mode</span></button>
+<button class="abs t" type="button" onClick="{{ pickBg }}" style="left:199.71px;top:587.00px;font:600 17px/24px Archivo,sans-serif;;text-wrap:pretty;"><span class="seg {{ bgCls }}">Background mode</span></button>
+<div class="abs ink" style="left:194px;width:2px;top:572px;height:54px"></div>
+<div class="abs ink" style="left:20px;width:350px;top:624px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:639.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Lower other audio</p>
+<span class="abs" style="right:20px;top:638px;height:24px;display:flex;align-items:center"><button type="button" class="tg {{ lowerCls }}" role="switch" aria-checked="{{ lowerClsOn }}" aria-label="Lower other audio" onClick="{{ flipLower }}"><i></i></button></span>
+<div class="abs ink" style="left:20px;width:350px;top:676px;height:2px"></div>
+<p class="abs t"  style="left:18.54px;top:691.00px;font:400 17px/24px Archivo,sans-serif;;text-wrap:pretty;">Pause for calls</p>
+<span class="abs" style="right:20px;top:690px;height:24px;display:flex;align-items:center"><span class="lab-i">Always on iOS</span></span>
+<div class="abs ink" style="left:20px;width:350px;top:728px;height:2px"></div>
+<p class="abs t"  style="left:19.29px;top:746.00px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Changes save as you make them.</p></div>
+<div class="pane surface {{ p.support }}"><button class="abs tap " type="button" onClick="{{ backToMenu }}" aria-label="Back" style="left:8px;top:22px;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<h2 class="abs t"  style="left:18.28px;top:80.00px;font:900 34px/32px Merriweather,serif;letter-spacing:-.035em;font-optical-sizing:auto;font-variant-numeric:lining-nums;text-wrap:balance;">Support</h2>
+
+<p class="abs t"  style="left:19.81px;top:148.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;"><label for="em">Your email</label></p>
+<input id="em" type="email" placeholder="Your email to receive a reply" class="abs" style="left:20px;width:350px;top:172px;height:40px;border:0;border-bottom:2px solid #FFFFFF;border-radius:0;background:transparent;color:#FFFFFF;font:400 17px/24px Archivo,sans-serif;padding:0 0 6px;outline:none">
+<p class="abs t"  style="left:19.25px;top:240.00px;font:400 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;text-wrap:pretty;"><label for="msg">Message</label></p>
+<textarea id="msg" placeholder="How can we help you?" class="abs" style="left:20px;width:350px;top:264px;height:200px;border:2px solid #FFFFFF;border-radius:0;background:transparent;color:#FFFFFF;font:400 17px/24px Archivo,sans-serif;padding:10px 12px;outline:none;resize:none"></textarea>
+<button class="abs tap " type="button" style="left:20px;width:350px;top:640px;height:56px;border-radius:28px;background:#FFFFFF;color:#14161A;display:flex;align-items:center;justify-content:center;font:600 17px/1 Archivo,sans-serif">Send</button>
+<p class="abs t"  style="left:0;right:0;text-align:center;pointer-events:none;top:718.00px;font:400 14px/20px Archivo,sans-serif;;text-wrap:pretty;">Can’t send the form? <span class="u">support@thebreathing.app</span></p></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'home', sheet: 'closed', pane: 'menu', playing: false,
+      order: ['space', 'air', 'warm', 'bright'], dragX: 0, dragging: false, fling: 0,
+      coach: true, sounds: true, pause: false, lower: true, focus: true };
+    this.drag = null;
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearTimeout(this.timer); }
+  go(patch) { this.setState(patch); }
+  renderVals() {
+    const s = this.state;
+    const depth = { menu: 0, settings: 1, sound: 1, support: 1, account: 2 };
+    const pane = (name) => {
+      if (name === s.pane) return 'is-on';
+      if (name === 'menu') return 'is-left';
+      if (s.pane === 'account' && name === 'settings') return 'is-left';
+      return 'is-right';
+    };
+    const names = { space: 'Space', air: 'Air', warm: 'Warm', bright: 'Bright' };
+    const poses = [
+      'translate(0px,0px) rotate(0deg) scale(1)',
+      'translate(18px,-6px) rotate(6deg) scale(.97)',
+      'translate(-14px,4px) rotate(-7deg) scale(.95)',
+      'translate(0px,8px) rotate(0deg) scale(.93)'];
+    const cards = {};
+    s.order.forEach((k, i) => {
+      let tf = poses[i];
+      let tr = '';
+      let op = i === 3 ? 0 : 1;
+      if (i === 0) {
+        if (s.fling) { tf = 'translate(' + (s.fling * 460) + 'px,-30px) rotate(' + (s.fling * 24) + 'deg) scale(1)'; op = 0; }
+        else if (s.dragging) { tf = 'translate(' + s.dragX + 'px,' + Math.abs(s.dragX) * -0.06 + 'px) rotate(' + (s.dragX / 18) + 'deg) scale(1)'; tr = 'none'; }
+      }
+      cards[k] = { tf: tf, z: String(4 - i), op: String(op), tr: tr, cls: i === 0 ? 'is-front' : '' };
+    });
+    const on = (v) => (v ? 'on' : '');
+    const playing = s.playing ? 'is-playing' : '';
+    return {
+      underCls: s.view === 'bank' ? 'is-under' : '',
+      bankCls: s.view === 'bank' ? 'is-on' : '', bankHidden: s.view === 'bank' ? 'false' : 'true',
+      artCls: s.view === 'artists' ? 'is-on' : '', artHidden: s.view === 'artists' ? 'false' : 'true',
+      sheetCls: s.sheet === 'menu' ? 'is-menu' : s.sheet === 'full' ? 'is-full' : '',
+      catchCls: s.sheet === 'menu' ? 'is-menu' : s.sheet === 'full' ? 'is-full' : '',
+      p: { menu: pane('menu'), settings: pane('settings'), account: pane('account'), sound: pane('sound'), support: pane('support') },
+      ballCls: playing, playCls: playing,
+      cards, nextName: names[s.order[1]],
+      coachCls: on(s.coach), coachClsOn: String(s.coach), soundsCls: on(s.sounds), soundsClsOn: String(s.sounds),
+      pauseCls: on(s.pause), pauseClsOn: String(s.pause), lowerCls: on(s.lower), lowerClsOn: String(s.lower),
+      focusCls: on(s.focus), bgCls: on(!s.focus),
+      togglePlay: () => this.go({ playing: !s.playing }),
+      openMenu: () => this.go({ sheet: 'menu', pane: 'menu' }),
+      openSound: () => this.go({ sheet: 'full', pane: 'sound' }),
+      openSettings: () => this.go({ sheet: 'full', pane: 'settings' }),
+      openSupport: () => this.go({ sheet: 'full', pane: 'support' }),
+      openAccount: () => this.go({ pane: 'account' }),
+      backToMenu: () => this.go({ sheet: 'menu', pane: 'menu' }),
+      backToSettings: () => this.go({ pane: 'settings' }),
+      closeSheet: () => this.go({ sheet: 'closed' }),
+      openBank: () => this.go({ view: 'bank' }),
+      openArtists: () => this.go({ view: 'artists' }),
+      closePage: () => this.go({ view: 'home' }),
+      flipCoach: () => this.go({ coach: !s.coach }),
+      flipSounds: () => this.go({ sounds: !s.sounds }),
+      flipPause: () => this.go({ pause: !s.pause }),
+      flipLower: () => this.go({ lower: !s.lower }),
+      pickFocus: () => this.go({ focus: true }),
+      pickBg: () => this.go({ focus: false }),
+      dragStart: (e) => {
+        const k = e.currentTarget.getAttribute('data-tune');
+        if (k !== this.state.order[0] || this.state.fling) return;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+        this.drag = { x: e.clientX };
+        this.setState({ dragging: true, dragX: 0 });
+      },
+      dragMove: (e) => {
+        if (!this.drag) return;
+        this.setState({ dragX: e.clientX - this.drag.x });
+      },
+      dragEnd: () => {
+        if (!this.drag) return;
+        const dx = this.state.dragX;
+        this.drag = null;
+        if (Math.abs(dx) < 80) { this.setState({ dragging: false, dragX: 0 }); return; }
+        this.setState({ dragging: false, fling: dx > 0 ? 1 : -1 });
+        this.timer = setTimeout(() => {
+          const o = this.state.order.slice(1).concat(this.state.order[0]);
+          this.setState({ order: o, fling: 0, dragX: 0 });
+        }, 300);
+      },
+    };
+  }
+}
+</script>
+<script src="../../dc-lite.js"></script>
+</body>
+</html>

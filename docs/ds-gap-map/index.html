@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TBA design system: code vs Figma gap map · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#research">&larr; All pieces</a>
+  <p class="label">Doc / Design system gap map</p>
+</div>
+
+<header class="pagehead doc-head">
+  <p class="label">15 Dec 2026 / written with Claude, copied 17 Dec 2026</p>
+  <h1>TBA design system: code vs Figma gap map</h1>
+
+</header>
+
+<main class="doc">
+<p>Sources: Figma <strong>TBA team library</strong> (as used in TBA_OG, page v1.6) and Flutter <code>og/og-tba/lib/core/ui</code> plus <code>lib/features</code>.</p>
+<h2>Summary</h2>
+<ul>
+<li>Figma library: about 40 components, 12 Mobile text styles, Neutral 50–900 fills, 6 gradients. Styles only, no variables.</li>
+<li>Code: 13 shared widgets in <code>core/ui/widgets</code>, 34 colors and 10 gradients in <code>AppColors</code>, 24 text styles in <code>AppTextStyles</code>. No spacing or radius tokens (one padding constant).</li>
+<li>6 Figma components have a shared Flutter widget. About 10 exist only inside feature folders. About 15 have no code at all.</li>
+<li>Biggest token mismatch: Figma <strong>Lemon</strong> is <code>#DFEA87</code>; code <code>AppColors.lemon</code> is <code>#F3F7AB</code>, and <code>#DFEA87</code> appears nowhere in code.</li>
+</ul>
+<h2>Tokens</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Token group</th>
+<th>Figma</th>
+<th>Code</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neutrals</td>
+<td>Neutral/50–900</td>
+<td><code>neutral50</code>–<code>neutral900</code></td>
+<td>Matches by name; values to verify</td>
+</tr>
+<tr>
+<td>White / Black</td>
+<td>White/transp 100, 10; Black/transp 100 <code>#1A1E23</code></td>
+<td><code>white</code>, <code>black #1A1E23</code>, opacity inline</td>
+<td>Transparency steps not named in code</td>
+</tr>
+<tr>
+<td>Brand</td>
+<td>Lemon <code>#DFEA87</code></td>
+<td><code>lemon #F3F7AB</code>, <code>yellow500</code>, <code>lime</code>, greens, seas</td>
+<td>Lemon value differs; many code colors have no Figma style</td>
+</tr>
+<tr>
+<td>Gradients</td>
+<td>neutral, green, pss_g, feed_bg_g, payment_g, experience_g, interaction_success_g</td>
+<td><code>neutralBGGradient</code>, <code>greenGradient</code>, <code>radialPSS</code>, <code>radialFeed</code>, <code>radialPayment</code>, <code>radialSuccess</code>, <code>bgBlue</code>...</td>
+<td>experience_g has no obvious code match</td>
+</tr>
+<tr>
+<td>Text: Mobile</td>
+<td>Hero heading, H1, H2, H3, Lead, Body, Body bold, Accent, Caption, Service, Service bold, Small</td>
+<td><code>heroHeading</code>, <code>h1()</code>, <code>h2</code>, <code>h3()</code>, <code>lead</code>, <code>body</code>, <code>bodyBold</code>, <code>accent</code>, <code>caption()</code>, <code>service</code>, <code>serviceBold</code>, <code>small</code></td>
+<td>All 12 exist. H1, H3, Caption scale with screen height in code, fixed in Figma</td>
+</tr>
+<tr>
+<td>Text: Web</td>
+<td>Hero, H1–H3, Body, Body bold</td>
+<td>none</td>
+<td>Not needed for the app</td>
+</tr>
+<tr>
+<td>Text: code only</td>
+<td>n/a</td>
+<td><code>achievements</code>, <code>h1Additional</code>, <code>h2Static</code>, <code>caption32</code>, <code>chipBold</code>, <code>wheelChooser</code>, <code>onboardingText</code> and 6 more</td>
+<td>Not in Figma; candidates to add or retire</td>
+</tr>
+<tr>
+<td>Spacing, radius</td>
+<td>none as styles (values inline: 48 pill, 12 card)</td>
+<td><code>AppPaddings.mobileM16Horizontal</code> only</td>
+<td>Neither side has a scale</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Components</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Figma component</th>
+<th>Code</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>button hero</td>
+<td><code>AppTextButtonHero</code></td>
+<td>In code. Default bg is white; v1.6 uses Lemon</td>
+</tr>
+<tr>
+<td>button small</td>
+<td><code>AppTextButtonSmall</code></td>
+<td>In code, matches (white 10%, pill, Body)</td>
+</tr>
+<tr>
+<td>button full length</td>
+<td><code>AppButtonFull</code></td>
+<td>In code. Needs app DI (<code>getIt&lt;SharedPrefs&gt;</code>) to render</td>
+</tr>
+<tr>
+<td>button link</td>
+<td><code>AppTextButton</code>?</td>
+<td>Partial, to verify</td>
+</tr>
+<tr>
+<td>Toggle</td>
+<td><code>AppToggle</code> (on, off, inactiveOn)</td>
+<td>In code, built from Figma</td>
+</tr>
+<tr>
+<td>header</td>
+<td><code>SelfAppBar</code>, <code>CustomAppBar</code> (unused), <code>FragmentHeader</code>, <code>ThemeHeader</code>, <code>OnboardingHeader</code></td>
+<td>Duplicated across features</td>
+</tr>
+<tr>
+<td>tag</td>
+<td><code>NewBadge</code></td>
+<td>Partial</td>
+</tr>
+<tr>
+<td>logo</td>
+<td><code>AppLogo</code></td>
+<td>In code</td>
+</tr>
+<tr>
+<td>text field (Neutral/900 bg)</td>
+<td><code>AppTextField</code></td>
+<td>In code, no Figma component</td>
+</tr>
+<tr>
+<td>library card</td>
+<td><code>CarouselContentCard</code>? (theme)</td>
+<td>Feature-only</td>
+</tr>
+<tr>
+<td>ratio carousel</td>
+<td><code>ThemeCarousel</code>, <code>GuidanceCarousel</code></td>
+<td>Feature-only</td>
+</tr>
+<tr>
+<td>player controls</td>
+<td><code>ControllerButtons</code>, <code>ChallengeControllerButtons</code> (player)</td>
+<td>Feature-only</td>
+</tr>
+<tr>
+<td>practice title</td>
+<td><code>FragmentHeader</code> (player)?</td>
+<td>Feature-only, to verify</td>
+</tr>
+<tr>
+<td>modal content</td>
+<td><code>BreathingInfoSheet</code>, <code>AudioSettingsSheet</code>, <code>ReminderSheetScaffold</code></td>
+<td>Feature-only, no shared sheet</td>
+</tr>
+<tr>
+<td>circle</td>
+<td><code>BellCircle</code> (reminders)</td>
+<td>Feature-only</td>
+</tr>
+<tr>
+<td>list item</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>list toggle</td>
+<td>none (AppToggle inside feature rows)</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>List_control</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>Radio_control</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>slider</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>article title with author</td>
+<td>none (<code>authorForIdleFragment</code> text style only)</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>icon with text</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>consistency indicator</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>navigation (tab bar: Today, Plan, Progress)</td>
+<td>none</td>
+<td>Missing (new v1.6 nav)</td>
+</tr>
+<tr>
+<td>hadlebar (sheet handle)</td>
+<td>none</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>Icons: timer, sound, favorite, volume, mute_off, info, cross, solid_cross, chevrons, check, share, ellipsis, pulse, locked, replay, play, profile</td>
+<td>SVGs in <code>assets/svg</code> via <code>SvgAssets</code></td>
+<td>To verify one by one</td>
+</tr>
+<tr>
+<td>single nostril right, illu Resonance, illu Body Awareness</td>
+<td>assets</td>
+<td>Illustrations, to verify</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Code-only widgets (not in Figma)</h2>
+<p><code>AppCard</code> (unused), <code>AppProgressIndicator</code>, <code>AppSnackBar</code>, <code>AppErrorDialog</code>, <code>AppText</code> / <code>GradientAppText</code>, <code>AccountSheetIcon</code>, <code>ProfileCard</code>, <code>SubscriptionPlanCard</code>, <code>FeatureCard</code>, <code>AppleAuthButton</code>, <code>GoogleAuthButton</code>.</p>
+<h2>Proposed order for the preview</h2>
+<ol>
+<li>Tokens page: colors, gradients, text styles, with Figma value next to code value.</li>
+<li>Shared widgets that already exist (6), with their variants.</li>
+<li>Promote feature-only widgets that match Figma into <code>core/ui</code> (header, modal sheet, circle, carousel card, player controls).</li>
+<li>Build the missing ones (list item, list toggle, radio, list control, slider, tab bar, handle, article title, consistency indicator).</li>
+</ol>
+<p>Open question: which Lemon is right, <code>#DFEA87</code> (Figma) or <code>#F3F7AB</code> (code)?</p>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#research">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>

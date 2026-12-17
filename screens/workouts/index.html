@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eddie’s workouts in the app · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#app">&larr; All pieces</a>
+  <p class="label">Screens / Workouts</p>
+</div>
+
+<header class="pagehead">
+  <p class="label">16 Dec 2026 / design canvas, 11 boards</p>
+  <h1>Eddie’s workouts <b>in the app</b></h1>
+  <p class="lede">The four breathing workouts as an onboarding step (goal, workout, trial), as the workout page on Home, and as the offer after a free first practice. Screens marked Try it open on their own and respond to taps.</p>
+  <dl class="state"><dt>State</dt><dd>Drawn on 16 Dec 2026, before the V2 strategy reworked the flow. The Flutter build of 17 Dec follows the strategy, so this canvas shows the earlier order: practice first, offer after it.</dd></dl>
+
+  <ul class="toc">
+    <li><a href="#start">Start here</a></li>
+    <li><a href="#row-1">Onboarding step: goal → workout → trial</a></li>
+    <li><a href="#row-2">Home: the workout page</a></li>
+    <li><a href="#row-3">In-app conversion: free first practice, then the offer</a></li>
+  </ul>
+</header>
+
+<main class="screens">
+<section id="start">
+  <h2>Start here</h2>
+
+  <div class="boards">
+    <figure class="wide" id="artboard-Main" style="--w:880"><a href="img/Main.jpg"><img src="img/Main.jpg" width="880" height="1100" alt="Notes" loading="lazy"></a><figcaption>Notes.</figcaption></figure>
+  </div>
+</section>
+
+<section id="row-1">
+  <h2>Onboarding step: goal → workout → trial</h2>
+
+  <div class="boards">
+    <figure id="artboard-OnbGoal" style="--w:390"><a href="img/OnbGoal.jpg"><img src="img/OnbGoal.jpg" width="390" height="844" alt="1 · Pick a goal" loading="lazy"></a><figcaption>1 · Pick a goal. <a href="play/OnbGoal.html">Try it</a></figcaption></figure>
+    <figure id="artboard-OnbWorkout" style="--w:390"><a href="img/OnbWorkout.jpg"><img src="img/OnbWorkout.jpg" width="390" height="844" alt="2 · Your workout" loading="lazy"></a><figcaption>2 · Your workout. <a href="play/OnbWorkout.html">Try it</a></figcaption></figure>
+    <figure id="artboard-OnbTrial" style="--w:390"><a href="img/OnbTrial.jpg"><img src="img/OnbTrial.jpg" width="390" height="844" alt="3 · Trial offer" loading="lazy"></a><figcaption>3 · Trial offer. <a href="play/OnbTrial.html">Try it</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="row-2">
+  <h2>Home: the workout page</h2>
+
+  <div class="boards">
+    <figure id="artboard-HomeWorkout" style="--w:390"><a href="img/HomeWorkout.jpg"><img src="img/HomeWorkout.jpg" width="390" height="844" alt="Home · workout, day" loading="lazy"></a><figcaption>Home · workout, day. <a href="play/HomeWorkout.html">Try it</a></figcaption></figure>
+    <figure id="artboard-HomePlaying" style="--w:390"><a href="img/HomePlaying.jpg"><img src="img/HomePlaying.jpg" width="390" height="844" alt="Home · playing, 2 of 5" loading="lazy"></a><figcaption>Home · playing, 2 of 5. <a href="play/HomePlaying.html">Try it</a></figcaption></figure>
+    <figure id="artboard-WorkoutSheet" style="--w:390"><a href="img/WorkoutSheet.jpg"><img src="img/WorkoutSheet.jpg" width="390" height="844" alt="Details sheet (•••)" loading="lazy"></a><figcaption>Details sheet (•••). <a href="play/WorkoutSheet.html">Try it</a></figcaption></figure>
+    <figure id="artboard-HomeWorkoutNight" style="--w:390"><a href="img/HomeWorkoutNight.jpg"><img src="img/HomeWorkoutNight.jpg" width="390" height="844" alt="Home · workout, night" loading="lazy"></a><figcaption>Home · workout, night. <a href="play/HomeWorkoutNight.html">Try it</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="row-3">
+  <h2>In-app conversion: free first practice, then the offer</h2>
+
+  <div class="boards">
+    <figure id="artboard-FreeHome" style="--w:390"><a href="img/FreeHome.jpg"><img src="img/FreeHome.jpg" width="390" height="844" alt="Free · practice 1 open" loading="lazy"></a><figcaption>Free · practice 1 open. <a href="play/FreeHome.html">Try it</a></figcaption></figure>
+    <figure id="artboard-TasteDone" style="--w:390"><a href="img/TasteDone.jpg"><img src="img/TasteDone.jpg" width="390" height="844" alt="Free · practice 1 done" loading="lazy"></a><figcaption>Free · practice 1 done. <a href="play/TasteDone.html">Try it</a></figcaption></figure>
+    <figure id="artboard-ConvSheet" style="--w:390"><a href="img/ConvSheet.jpg"><img src="img/ConvSheet.jpg" width="390" height="844" alt="Trial offer, in app" loading="lazy"></a><figcaption>Trial offer, in app. <a href="play/ConvSheet.html">Try it</a></figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#app">&larr; All pieces</a></p>
+</footer>
+
+</div>
+<script>
+/* a playable board keeps its own size and is scaled down to the column */
+function fit() { document.querySelectorAll('.player').forEach(function (p) {
+  var f = p.querySelector('iframe'), w = +f.getAttribute('width'); f.style.transform = 'scale(' + Math.min(1, p.clientWidth / w) + ')'; }); }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

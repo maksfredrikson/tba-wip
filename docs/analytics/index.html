@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Breathing App analytics: baseline, gaps and tracking requirements · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#research">&larr; All pieces</a>
+  <p class="label">Doc / Analytics requirements</p>
+</div>
+
+<header class="pagehead doc-head">
+  <p class="label">16 Dec 2026 / written with Claude, copied 17 Dec 2026</p>
+  <h1>Breathing App analytics: baseline, gaps and tracking requirements</h1>
+<div class="cutbanner"><p class="label">Taken out of this copy / 61 analytics figures</p><p>Anyone with the link can open this page, so the app’s figures stay off it. Each one is marked <span class="cut">figure removed</span> where it stood. Open question for the founders: how do we share these?</p></div>
+</header>
+
+<main class="doc">
+<h2>Summary</h2>
+<p>The app already sends 123 Amplitude events and 26 user properties, enough to produce roughly half of the feature analysis today. The in-app middle of the funnel (first breath, trial paywall, reminders, settings) is well covered. The two ends are not: nothing ties an install to a social channel, and nothing measures whether a started practice is finished or abandoned. The goal and workouts steps are not built yet, so they have no tracking at all.</p>
+<p>Three things to do first:</p>
+<ol>
+<li>Add <code>practice_started</code> and <code>practice_ended</code>. Without them there is no completion rate, and practice is the core action of this product.</li>
+<li>Add install attribution (channel, campaign, creative) as user properties. Without it, no metric can be split by social channel or persona.</li>
+<li>Replace the per-flow paywall events with one paywall event family carrying <code>paywall_id</code> and <code>source</code>, so the trial paywall, the holiday offer and the future workouts paywall can be compared in one chart.</li>
+</ol>
+<p>The numbers are in the <a href="../../#feature-insights">Feature Insights deck</a>, pulled from Amplitude for November 2026. Store and revenue figures still need App Store Connect and Adapty.</p>
+<p>Scope of the code check: <code>og/og-tba</code> on branch <code>feature/reminders_polish</code>, last commit 12 May 2026. The December TestFlight build may contain events this checkout does not have.</p>
+<h2>The baseline template</h2>
+<p>A feature insights analysis answers nine questions, and each one needs a specific kind of data. This is the checklist the breathing app has to meet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Block</th>
+<th>What it shows</th>
+<th>Data it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Engagement tiers</td>
+<td>Every event classed as Browsing, Engaged, Practised or Disengaged</td>
+<td>A complete event list with one tier per event</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reach</td>
+<td>Share of active users who used the feature at all, and who went past browsing</td>
+<td>A defined “active user” base, unique users per tier</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Platform base</td>
+<td>DAU, WAU, MAU with year-on-year change</td>
+<td>Session or app-open event, 2 periods</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Who engages</td>
+<td>Engagement rate by tenure, region, plan and acquisition channel</td>
+<td>User properties for each segment</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Feature reach</td>
+<td>% of users who fired each event, per year, browse and interact views</td>
+<td>One event per feature action</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Intensity</td>
+<td>Average interactions per user who used the feature</td>
+<td>Event counts per user</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Stickiness</td>
+<td>Month 1 to month 3 retention per feature category</td>
+<td>Cohorts by first use of a category</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Entry point share</td>
+<td>Share of taps or starts per entry point</td>
+<td>Navigation or screen events with a source</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Funnel stages and deep dives</td>
+<td>Stages from arrival to habit, with one or two step-to-step ratios per stage</td>
+<td>Ordered events per stage, plus origin of each action</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The template translated to the breathing app</h2>
+<p>Three lenses apply: tiers, feature categories and funnel stages. The third tier is called Practised, because a finished breathing session is the action this product exists for.</p>
+<h3>Engagement tiers</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Meaning here</th>
+<th>Events that count (existing unless marked new)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I Browsing</td>
+<td>Opened the app and looked</td>
+<td><code>user_app_session_start</code>, home screen view, <code>carousel_page_changed</code>, <code>onboarding_s_paywall_trial_shown</code>, <code>quick_start_guide_opened</code></td>
+</tr>
+<tr>
+<td>II Engaged</td>
+<td>Adjusted or explored without practising</td>
+<td><code>timer_changed</code>, <code>pacer_value_changed</code>, <code>sound_settings_opened</code>, <code>onboarding_s_breathing_basics_opened</code>, <code>practice_play_clicked</code>, <code>reminders_prompt_shown</code>, <code>workout_opened</code> (new)</td>
+</tr>
+<tr>
+<td>III Practised</td>
+<td>Completed something of value</td>
+<td><code>practice_completed</code>, <code>reminders_saved</code>, <code>personal_ratio_saved</code>, <code>resonance_test_completed</code>, purchase, <code>goal_set</code> (new), <code>workout_completed</code> (new)</td>
+</tr>
+<tr>
+<td>X Disengaged</td>
+<td>Withdrew</td>
+<td><code>reminders_disabled</code>, <code>reminders_cancelled</code>, <code>practice_ended</code> with result abandoned (new), <code>subscription_renewal_cancelled</code> (new), <code>account_signed_out</code> (new)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Feature categories</h3>
+<p>These are the feature categories used in the reach, intensity and retention charts.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Covers</th>
+<th>Tracking today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Practice</td>
+<td>Player, timer, completion</td>
+<td>Partial: play tap and completion only</td>
+</tr>
+<tr>
+<td>Pacer and ratios</td>
+<td>Presets, personal ratios, fixed pace</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Tones, mute, playback mode, natural pause</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Reminders</td>
+<td>Prompt, permission, schedule, push opens</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Resonance test, HealthKit sync</td>
+<td>Events defined, never called</td>
+</tr>
+<tr>
+<td>Guide and education</td>
+<td>Quick start tips, Breathing Basics</td>
+<td>Good</td>
+</tr>
+<tr>
+<td>Goal and workouts</td>
+<td>Personal goal, workout plans</td>
+<td>Not built</td>
+</tr>
+<tr>
+<td>Subscription</td>
+<td>Paywalls, purchase, restore, manage</td>
+<td>Good in app, lifecycle depends on Adapty</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Funnel stages</h3>
+<p>The funnel follows the E2E flow from the experience map: social, App Store, quick how-to with conversion 1, app experience, onboarding with a personal goal, workouts paywall as conversion 2, then habit.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Reach</td>
+<td>Which channel and message brings people in?</td>
+</tr>
+<tr>
+<td>2 Store</td>
+<td>Does the store page convert them to an install?</td>
+</tr>
+<tr>
+<td>3 Try</td>
+<td>Do they finish a first breath?</td>
+</tr>
+<tr>
+<td>4 Convert 1</td>
+<td>Do they start the trial after the first breath?</td>
+</tr>
+<tr>
+<td>5 Practise</td>
+<td>Do they complete a real session and find their settings?</td>
+</tr>
+<tr>
+<td>6 Commit</td>
+<td>Do they set a goal and open workouts?</td>
+</tr>
+<tr>
+<td>7 Convert 2</td>
+<td>Do they pay at the workouts paywall?</td>
+</tr>
+<tr>
+<td>8 Sustain</td>
+<td>Do they keep practising week after week?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What is tracked today</h2>
+<p>This section describes the code as of May 2026. The live app is ahead of it. Amplitude holds 229 event types, 182 of them with volume in the last 30 days. The live paywall events also carry <code>intent</code> and <code>coach</code> properties since August 2026, so part of the goal step may already exist. The section gets a refresh once the latest release is connected.</p>
+<p>Amplitude is the only analytics destination. Events are defined in <code>lib/core/analytics/events/events.dart</code>; <code>firebase_analytics</code> is installed but not wired to the tracker. Adapty handles purchases and is set up to forward subscription events to the Amplitude user.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Events today</th>
+<th>Enough for the template?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Launch</td>
+<td><code>user_app_first_launch</code>, <code>user_app_session_start</code> (fires on cold start only)</td>
+<td>Reach base yes. DAU, WAU, MAU only if Amplitude’s own session tracking is on</td>
+</tr>
+<tr>
+<td>Quick how-to (Onboarding S)</td>
+<td>36 events, paywall ones included: start, inhale and exhale begin and done, restart, tone change, mute, Breathing Basics, complete, trial slider, A/B variant assignment</td>
+<td>Yes for step conversion. No Welcome impression: <code>onboarding_s_started</code> fires on the Get Started tap</td>
+</tr>
+<tr>
+<td>Trial and plans paywalls</td>
+<td>Shown, CTA tapped, purchased, closed, view plans, plan selected, restore, legal links, each with <code>source</code></td>
+<td>Yes for view to purchase. No price, currency, product id or trial flag on the onboarding purchase events</td>
+</tr>
+<tr>
+<td>Purchase (generic)</td>
+<td><code>subscribe_success</code>, <code>subscribe_error</code>, <code>subscribe_canceled</code>, <code>manage_subscription_tapped</code>, <code>upgrade_button_clicked</code></td>
+<td>Yes, but it duplicates the onboarding purchase events</td>
+</tr>
+<tr>
+<td>Practice</td>
+<td><code>practice_play_clicked</code>, <code>practice_completed</code>, <code>first_practice_completed</code> with ratio, duration, name, time of day</td>
+<td>Reach and intensity yes. Completion rate no</td>
+</tr>
+<tr>
+<td>Home settings</td>
+<td><code>timer_changed</code>, <code>pacer_value_changed</code>, <code>preset_ratio_saved</code>, <code>personal_ratio_saved</code>, <code>carousel_page_changed</code>, fixed pace dialog, <code>theme_set</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sound</td>
+<td>Settings opened and saved, mute, playback mode, variant, natural pause, tip shown</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Quick start guide (home tips)</td>
+<td>Opened, step shown, button clicked, completed</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Reminders</td>
+<td>13 events from prompt to push tapped, disabled and re-enabled</td>
+<td>Yes, the best covered feature</td>
+</tr>
+<tr>
+<td>Resonance test</td>
+<td>6 events defined, 0 call sites on this branch</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Rating and promos</td>
+<td>Rate prompt, stars, New Year challenge, Dx promo</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Sign in</td>
+<td>Email, Apple, Google success and failure</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Screen views</td>
+<td>About a dozen screens and the settings sheets send an event named after the screen. Onboarding S, the paywalls and reminders send none</td>
+<td>Not usable for entry point share</td>
+</tr>
+</tbody>
+</table></div>
+<p>User properties available for segmentation: app version and first version, total practice count and minutes, last practice time, onboarding variant and completion, 7 subscription properties (type, product, expiry, renewal, store, grace period, promo offer), notification permission, reminder time and day count, timezone, sign-in state, last rating, 4 sound settings. Amplitude adds country, platform, device and first-seen date by itself.</p>
+<p>The segments for the engagement cuts, and whether the app can produce each one today.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Source in the app</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tenure</td>
+<td>Days since first launch</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>Country, timezone</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td>Subscription type, trial or paid</td>
+<td>Available</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>None collected</td>
+<td>Missing. Only worth adding if goal onboarding asks for it</td>
+</tr>
+<tr>
+<td>Acquisition channel and campaign</td>
+<td>None collected</td>
+<td>Missing</td>
+</tr>
+<tr>
+<td>Persona and goal</td>
+<td>None collected</td>
+<td>Missing</td>
+</tr>
+</tbody>
+</table></div>
+<h2>E2E flow cross-referenced with key metrics</h2>
+<p>Each stage of the flow has one or two key metrics, each a reach, conversion, intensity or retention figure. Status says whether today’s tracking can produce the number. IDs in the last column point to the requirements below.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Step in the E2E flow</th>
+<th>Key metrics</th>
+<th>Events used</th>
+<th>Status</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Reach</td>
+<td>Social post or ad, by channel and persona</td>
+<td>Link clicks per channel; installs per channel</td>
+<td>none</td>
+<td>Missing</td>
+<td>A1, A2</td>
+</tr>
+<tr>
+<td>2 Store</td>
+<td>App Store page, or website then store</td>
+<td>Product page view to install rate, per campaign link</td>
+<td>App Store Connect only, not joined to Amplitude</td>
+<td>Outside the app</td>
+<td>A2, A3</td>
+</tr>
+<tr>
+<td>3 Try</td>
+<td>First launch, Welcome, first breath, Breathing Basics</td>
+<td>First breath rate = <code>onboarding_s_breathing_complete_shown</code> / <code>user_app_first_launch</code>; drop-off per step; median time to first breath</td>
+<td>Onboarding S events</td>
+<td>Ready, minus the Welcome impression</td>
+<td>O1, O2</td>
+</tr>
+<tr>
+<td>4 Convert 1</td>
+<td>Trial slider, “How your free trial works”, plans</td>
+<td>Paywall view to CTA; CTA to purchase; trial start per install; trial to paid</td>
+<td>Paywall events, Adapty</td>
+<td>Ready in app. Trial to paid needs Adapty data</td>
+<td>P1, P2, P3</td>
+</tr>
+<tr>
+<td>5 Practise</td>
+<td>Home, tips, first real session, settings</td>
+<td>First practice rate and time to it; completion rate = completed / started; share who change ratio, timer or sound</td>
+<td><code>first_practice_completed</code>, <code>practice_play_clicked</code>, settings events</td>
+<td>Partial: no start or abandon</td>
+<td>S1, S2, S3, S5</td>
+</tr>
+<tr>
+<td>6 Commit</td>
+<td>Onboarding with personal goal, workouts list</td>
+<td>Goal set rate; goal mix; workout open rate</td>
+<td>none</td>
+<td>Not built</td>
+<td>G1, G2</td>
+</tr>
+<tr>
+<td>7 Convert 2</td>
+<td>Workouts paywall</td>
+<td>Locked workout tap to paywall; paywall to purchase; compare with conversion 1 by paywall and source</td>
+<td>none</td>
+<td>Not built</td>
+<td>P1, W1</td>
+</tr>
+<tr>
+<td>8 Sustain</td>
+<td>Reminders, repeat practice, streak, year in breaths</td>
+<td>D1, D7, D30 retention; month 1 to 3 retention per feature category; practices per active user per week; reminder push to practice rate</td>
+<td><code>practice_completed</code>, reminders events, user properties</td>
+<td>Mostly ready</td>
+<td>S4, R1, R2</td>
+</tr>
+<tr>
+<td>X Disengage</td>
+<td>Reminders off, renewal off, sign out</td>
+<td>Share of users with a disengage event; churn by cohort</td>
+<td><code>reminders_disabled</code>, <code>reminders_cancelled</code></td>
+<td>Partial</td>
+<td>R3, P3</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tracking requirements for the gaps</h2>
+<p>There are 22 requirements. P0 blocks a key metric in the table above, P1 sharpens one, P2 is optional. Event names follow the existing snake_case convention. Numbers are sent as numbers, not strings.</p>
+<h3>Acquisition: stages 1 and 2</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Detail</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>Install attribution as user properties</td>
+<td>Set once at first launch: <code>install_channel</code>, <code>install_campaign</code>, <code>install_creative</code>, <code>install_landing</code> (store direct or website). Sources: Apple AdServices token for Search Ads, App Store campaign token, Play Install Referrer, or an attribution SDK if paid social starts</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>One App Store campaign link per channel and post</td>
+<td>No code. Every social link carries a campaign token so App Store Connect reports page views and installs per source. Add a custom product page per persona once the 4 personas are fixed</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>Website events</td>
+<td><code>web_page_viewed</code> and <code>web_store_link_clicked</code> with UTM source, medium, campaign and the pattern or page id. Applies to the pattern library site when it ships</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>A4</td>
+<td><code>persona</code> user property</td>
+<td>Set from the goal answer or the campaign, so every chart can be cut by the 4 personas</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Quick how-to and paywalls: stages 3, 4 and 7</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Detail</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td><code>onboarding_s_welcome_shown</code></td>
+<td>Fires when the Welcome screen renders. Today the first event is the Get Started tap, so the first drop-off is invisible</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>O2</td>
+<td><code>step_duration_ms</code> on each onboarding step event</td>
+<td>Time since the previous step. Gives median time per step without building it in Amplitude</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>One paywall event family</td>
+<td>13 events replace the 34 paywall, offer and purchase event names the live app sends today. Every event carries <code>paywall_id</code> and <code>source</code>. The events, the properties and the mapping from today’s names are in the section below this table. Keep the old events for one release so existing dashboards survive</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>paywall_products_load_failed</code> for every placement</td>
+<td>Exists for the trial paywall only</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Subscription lifecycle events from Adapty</td>
+<td>Confirm in the Adapty dashboard that the Amplitude integration is on and sends trial started, trial converted, renewed, renewal cancelled, billing issue, refunded, expired, and the one-time purchase event that Lifetime needs. The app already passes the Amplitude user id to Adapty</td>
+<td>P0</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The paywall family: P1 in detail</h3>
+<p>The new build adds a holiday offer with three surfaces: a launch popup, a home banner with a countdown, and an offer paywall with Lifetime and Annual plans. The live app tracks them with 9 <code>holiday_offer_*</code> events. The trial and plans paywalls have 16 <code>onboarding_s_paywall_*</code> events of their own, the purchase result is logged a second time as <code>subscribe_*</code>, and 6 single events sit on other screens (sound, resonance result, settings). That makes 34 event names for one kind of screen, and no chart can put the offer next to the trial paywall.</p>
+<p>P1 replaces them with 13 events. The paywall, the entry point and the campaign move out of the event name and into properties, so the next offer or the workouts paywall needs no new events.</p>
+<p><strong>Events</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fires when</th>
+<th>Own properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paywall_entry_shown</code></td>
+<td>A popup, banner or upsell card that leads to a paywall renders</td>
+<td><code>entry_type</code>: popup, banner, card</td>
+</tr>
+<tr>
+<td><code>paywall_entry_tapped</code></td>
+<td>The user taps “See the offer”, the banner, a locked feature or an upgrade button</td>
+<td><code>entry_type</code>, adding locked_feature and button</td>
+</tr>
+<tr>
+<td><code>paywall_entry_dismissed</code></td>
+<td>“Not now” or close on a popup or banner</td>
+<td><code>entry_type</code></td>
+</tr>
+<tr>
+<td><code>paywall_shown</code></td>
+<td>A paywall renders</td>
+<td><code>product_ids</code>, <code>default_plan</code></td>
+</tr>
+<tr>
+<td><code>paywall_plan_selected</code></td>
+<td>The user switches plan</td>
+<td><code>plan_type</code></td>
+</tr>
+<tr>
+<td><code>paywall_cta_tapped</code></td>
+<td>The main button is tapped and the store sheet opens</td>
+<td><code>plan_type</code>, <code>product_id</code>, <code>price</code>, <code>list_price</code>, <code>discount_pct</code>, <code>currency</code>, <code>is_trial</code></td>
+</tr>
+<tr>
+<td><code>paywall_link_tapped</code></td>
+<td>View plans, Restore, Privacy Policy or Terms is tapped</td>
+<td><code>link</code></td>
+</tr>
+<tr>
+<td><code>paywall_closed</code></td>
+<td>The user leaves the paywall without buying</td>
+<td><code>close_method</code>, <code>time_on_paywall_ms</code></td>
+</tr>
+<tr>
+<td><code>purchase_completed</code></td>
+<td>The store confirms the purchase</td>
+<td>Same as the CTA event, plus <code>time_on_paywall_ms</code></td>
+</tr>
+<tr>
+<td><code>purchase_cancelled</code></td>
+<td>The user backs out of the store sheet</td>
+<td>Same as the CTA event</td>
+</tr>
+<tr>
+<td><code>purchase_failed</code></td>
+<td>The store returns an error</td>
+<td>Same as the CTA event, plus <code>error_code</code></td>
+</tr>
+<tr>
+<td><code>restore_completed</code>, <code>restore_failed</code></td>
+<td>A restore finishes</td>
+<td><code>error_code</code> on failure</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Properties on every event in the family</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Values</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>paywall_id</code></td>
+<td>trial, plans, holiday_offer. Later: workouts</td>
+<td>Which paywall. Today it sits in the event name</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>The values the app already sends: onboarding, after_first_practice, upgrade_personal, upgrade_presets, upgrade_account, upgrade_timer, sound_settings_premium, sound_fallback_upsell, breath_bank, resonance_test_result, holiday_banner, holiday_popup</td>
+<td>Where the user came from. The name stays <code>source</code> because the code uses it</td>
+</tr>
+<tr>
+<td><code>offer_id</code></td>
+<td>holiday_2026, empty outside a campaign</td>
+<td>Separates one campaign from the next</td>
+</tr>
+<tr>
+<td><code>offer_hours_left</code></td>
+<td>Number</td>
+<td>The countdown the user saw, such as “Ends in 21d 5h”. Shows whether the last days convert better</td>
+</tr>
+<tr>
+<td><code>paywall_variant</code></td>
+<td>A/B variant name</td>
+<td>Compares paywall designs</td>
+</tr>
+<tr>
+<td><code>app_language</code></td>
+<td>en, de and the other app languages</td>
+<td>The offer ships in German. Device language differs from the app language once someone uses the language sheet</td>
+</tr>
+<tr>
+<td><code>paywall_view_id</code></td>
+<td>Random id per paywall view</td>
+<td>Ties the events of one visit together when someone sees 3 paywalls in a day</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>plan_type</code> takes lifetime, yearly or monthly. The new build sends yearly_discount as a plan; the discount belongs in <code>discount_pct</code> and <code>list_price</code>. Prices, percentages and durations are sent as numbers (F1). The small-screen layouts need no property, because Amplitude records the device model on every event.</p>
+<p><strong>From today’s events to the family</strong></p>
+<p>Each event name carried its count for the 30 days to 16 December 2026. The counts are taken out of this copy.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Live events</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>holiday_offer_popup_shown</code> <span class="cut">figure removed</span>, <code>holiday_offer_banner_shown</code> <span class="cut">figure removed</span>, <code>sound_fallback_upsell_shown</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_entry_shown</code></td>
+</tr>
+<tr>
+<td><code>holiday_offer_popup_cta_tapped</code> <span class="cut">figure removed</span>, <code>holiday_offer_banner_tapped</code> <span class="cut">figure removed</span>, <code>sound_fallback_upsell_tapped</code> <span class="cut">figure removed</span>, <code>upgrade_button_clicked</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_entry_tapped</code></td>
+</tr>
+<tr>
+<td><code>holiday_offer_paywall_shown</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_trial_shown</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_plans_shown</code> <span class="cut">figure removed</span>, <code>onboarding_s_post_practice_paywall_shown</code> <span class="cut">figure removed</span>, <code>sound_premium_paywall_shown</code> <span class="cut">figure removed</span>, <code>resonance_test_result_paywall_shown</code> <span class="cut">figure removed</span>, <code>SubscriptionPage</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_shown</code></td>
+</tr>
+<tr>
+<td><code>holiday_offer_plan_selected</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_plan_selected</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_plan_selected</code></td>
+</tr>
+<tr>
+<td><code>holiday_offer_purchase_started</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_trial_cta_try_free_tapped</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_plans_cta_tapped</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_cta_tapped</code></td>
+</tr>
+<tr>
+<td><code>onboarding_s_paywall_trial_view_plans</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_restore_tapped</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_terms_tapped</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_privacy_tapped</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_link_tapped</code></td>
+</tr>
+<tr>
+<td><code>onboarding_s_paywall_trial_closed</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_plans_closed</code> <span class="cut">figure removed</span></td>
+<td><code>paywall_closed</code></td>
+</tr>
+<tr>
+<td><code>holiday_offer_purchase_completed</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_trial_purchased</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_plans_purchased</code> <span class="cut">figure removed</span>, <code>subscribe_success</code> <span class="cut">figure removed</span></td>
+<td><code>purchase_completed</code>, once per purchase</td>
+</tr>
+<tr>
+<td><code>holiday_offer_purchase_cancelled</code> <span class="cut">figure removed</span>, <code>subscribe_canceled</code> <span class="cut">figure removed</span></td>
+<td><code>purchase_cancelled</code></td>
+</tr>
+<tr>
+<td><code>subscribe_error</code> <span class="cut">figure removed</span></td>
+<td><code>purchase_failed</code></td>
+</tr>
+<tr>
+<td><code>onboarding_s_paywall_restore_success</code> <span class="cut">figure removed</span>, <code>onboarding_s_paywall_restore_failed</code> <span class="cut">figure removed</span></td>
+<td><code>restore_completed</code>, <code>restore_failed</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>subscribe_success</code> fired <span class="cut">figure removed</span> times against <span class="cut">figure removed</span> for the three per-paywall purchase events, so each purchase is logged twice today (F3). <code>sound_premium_paywall_shown</code> and <code>resonance_test_result_paywall_shown</code> may fire alongside the plans or offer paywall event for the same view. Check in the code and keep one.</p>
+<p><strong>What <code>source</code> already shows</strong></p>
+<p>Event counts from 1 November to 16 December 2026. Purchases come from <code>subscribe_success</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Paywall</th>
+<th>Source</th>
+<th>Views</th>
+<th>Purchases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial</td>
+<td>onboarding</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>onboarding</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>upgrade_personal</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>upgrade_presets</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>upgrade_account</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>sound_settings_premium</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>upgrade_timer</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+<tr>
+<td>Holiday offer</td>
+<td>holiday_banner, holiday_popup, upgrade_account, resonance_test_result</td>
+<td><span class="cut">figure removed</span></td>
+<td><span class="cut">figure removed</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Upgrade taps after onboarding opened the plans paywall <span class="cut">figure removed</span> times and led to <span class="cut">figure removed</span> of the <span class="cut">figure removed</span> purchases, or <span class="cut">figure removed</span>. The personal ratio lock accounts for <span class="cut">figure removed</span> of them. During the offer, the same upgrade taps open the offer paywall, which is why <code>paywall_id</code> and <code>source</code> have to be separate properties.</p>
+<p><strong>Gaps in the new build’s offer tracking</strong></p>
+<ul>
+<li>No close event for the offer paywall and no “Not now” event for the popup has arrived. <code>paywall_closed</code> and <code>paywall_entry_dismissed</code> cover both.</li>
+<li>The banner events carry no property that names the campaign. <code>offer_id</code> does.</li>
+<li>The purchase result names the paywall and the source in one string, such as <code>holiday_offer_resonance_test_result</code>. <code>paywall_id</code> and <code>source</code> split it.</li>
+<li>Lifetime is a one-time purchase, so it produces no trial or renewal events. Adapty reports it as <code>non_subscription_purchase</code>, and that event is not in Amplitude yet. Switch it on in the Adapty integration (P3), and check which value <code>subscription_state</code> takes for a lifetime buyer. The paying-user count in the deck only includes subscribed, auto_renew_off and grace_period.</li>
+<li><code>home_pill_first_tap</code> appeared on 15 December with <span class="cut">figure removed</span> events. It looks like the banner pill. Confirm in the code once the latest release is connected.</li>
+</ul>
+<p>The holiday offer events first arrived on 13 December and count <span class="cut">figure removed</span> paywall views so far, which points to test devices.</p>
+<h3>Practice: stage 5</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Detail</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><code>practice_started</code></td>
+<td>Fires when audio and the pacer actually begin. Properties: <code>practice_id</code>, <code>practice_type</code>, <code>ratio</code>, <code>planned_duration_sec</code>, <code>sound_variant</code>, <code>muted</code>, <code>source</code> (home, reminder_push, workout, onboarding, deep_link), <code>practice_number</code></td>
+<td>P0</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>practice_ended</code></td>
+<td>Fires once per started practice. Properties: <code>result</code> (completed, abandoned), <code>elapsed_sec</code>, <code>percent_complete</code>, <code>exit_reason</code> (user_stop, app_background, interruption), plus the S1 properties</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Extend <code>practice_completed</code></td>
+<td>Add <code>practice_id</code>, <code>source</code>, <code>elapsed_sec</code>, <code>practice_number</code>. Keeps the existing event as the main “Practised” signal</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Streak user properties</td>
+<td><code>current_streak_days</code>, <code>longest_streak_days</code>, <code>practice_days_last_7</code>. Updated on each completion</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><code>practice_feedback_submitted</code></td>
+<td>Optional one-tap “how do you feel” after a session, with <code>feeling</code> and <code>practice_id</code>. The only outcome measure in the plan</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Banner and feature card events</td>
+<td>The offer popup and banner move into the paywall family (P1). The year in breaths recap already sends 8 <code>personal_wrapped_*</code> events in the live app. What remains is <code>banner_shown</code> and <code>banner_tapped</code> with <code>banner_id</code> for cards that do not lead to a paywall</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Goal and workouts: stages 6 and 7</h3>
+<p>These are provisional until the screens exist. Add them in the same pull request as each feature.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Detail</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Goal setup events</td>
+<td><code>goal_setup_shown</code>, <code>goal_selected</code> (<code>goal_type</code>), <code>goal_commitment_set</code> (<code>sessions_per_week</code>, <code>minutes_per_session</code>), <code>goal_setup_completed</code>, <code>goal_setup_skipped</code>. User properties <code>goal_type</code> and <code>goal_set_at</code></td>
+<td>P0 when built</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Goal progress</td>
+<td><code>goal_progress_viewed</code>, <code>goal_week_achieved</code> with <code>week_number</code></td>
+<td>P1</td>
+</tr>
+<tr>
+<td>W1</td>
+<td>Workout events</td>
+<td><code>workout_list_shown</code>, <code>workout_opened</code> (<code>workout_id</code>, <code>is_locked</code>), <code>workout_locked_tapped</code> (leads to <code>paywall_shown</code> with source workouts), <code>workout_started</code>, <code>workout_step_completed</code> (<code>step_index</code>), <code>workout_completed</code>, <code>workout_abandoned</code></td>
+<td>P0 when built</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Sustain and disengage: stages 8 and X</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Detail</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Active user definition</td>
+<td>Turn on Amplitude session tracking, or fire <code>user_app_session_start</code> on every foreground after 30 minutes away. Today it fires on cold start only, which undercounts DAU</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Wire the resonance test events</td>
+<td>Done in the live app. <code>resonance_test_*</code> events arrive since December 2026, with <span class="cut">figure removed</span> intro views and <span class="cut">figure removed</span> completed test so far. Nothing calls them in the May code</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Disengage events</td>
+<td><code>account_signed_out</code>, <code>account_deleted</code>, <code>notification_permission_revoked</code> (detected at launch). Renewal cancelled comes from P3</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>R4</td>
+<td><code>share_tapped</code></td>
+<td><code>content_type</code> and <code>content_id</code>. The share package is already installed</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Fixes to existing tracking</h2>
+<p>These 6 issues distort numbers that look available today.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Issue</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Every property is sent as a string, including <code>duration_minutes</code>, <code>page_index</code> and <code>total_practice_minutes</code>. Amplitude cannot sum or average them</td>
+<td>Let <code>Property</code> carry numbers and booleans</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Screen views are separate events named after each screen, and several flows send none</td>
+<td>One <code>screen_viewed</code> event with <code>screen_name</code> and <code>previous_screen</code>, fired on every screen and sheet</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Two purchase event families: <code>onboarding_s_paywall_*_purchased</code> and <code>subscribe_success</code>. A purchase can be counted twice or missed depending on the chart</td>
+<td>Covered by P1</td>
+</tr>
+<tr>
+<td>F4</td>
+<td><code>subscribe_canceled</code> means the user backed out of the purchase sheet, but reads like a subscription cancellation</td>
+<td>Rename to <code>purchase_cancelled</code></td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Legacy events from the diabetes course era are still defined: PSS survey, <code>first_day_completion</code>, <code>active_day</code>, the old onboarding carousel</td>
+<td>Mark as legacy in the tracking plan, remove from code when unused</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>The tracking plan lives in a Google Sheet linked at the top of <code>events.dart</code>, and the code has moved on since</td>
+<td>Make this document’s event tables the plan, or regenerate the sheet from code</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Open questions and next steps</h2>
+<p>Open questions:</p>
+<ul>
+<li>Which Amplitude plan is the project on? It decides how much history is kept and whether cohorts can be exported.</li>
+<li>Is the Adapty to Amplitude integration switched on in the Adapty dashboard? The code prepares for it but cannot confirm it.</li>
+<li>Will paid social run in the next 3 months? If yes, A1 should be an attribution SDK. If not, campaign tokens and AdServices are enough.</li>
+<li>What are the 4 personas and the goal options? They come from the Prague workshop and decide the values of <code>persona</code> and <code>goal_type</code>.</li>
+<li>Answered on 16 December: the live app sends more than the May checkout. Amplitude holds 229 event types against 123 in the May code, with <code>holiday_offer_*</code>, <code>personal_wrapped_*</code> and <code>resonance_test_*</code> among the new ones. The code check gets repeated once the latest release is connected.</li>
+</ul>
+<p>Next steps:</p>
+<ol>
+<li>Amplitude is linked since 16 December 2026. The <a href="../../#feature-insights">Feature Insights deck</a> holds the first baseline, for November 2026.</li>
+<li>Ship P0 items O1, S1, S2, S3 and F1 in the next app release. They are small code changes in existing screens.</li>
+<li>Set up A2 campaign links before the next social post, since it needs no release.</li>
+<li>Add G1 and W1 to the definition of done for the goal and workouts features.</li>
+<li>Rerun the analysis 30 days after that release, when month 1 retention exists for the new events.</li>
+</ol>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#research">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>

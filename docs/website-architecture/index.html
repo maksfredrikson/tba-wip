@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TBA OG website: pattern library and system architecture · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#research">&larr; All pieces</a>
+  <p class="label">Doc / Website architecture</p>
+</div>
+
+<header class="pagehead doc-head">
+  <p class="label">16 Dec 2026 / written with Claude, copied 17 Dec 2026</p>
+  <h1>TBA OG website: pattern library and system architecture</h1>
+<div class="cutbanner"><p class="label">Taken out of this copy / 4 analytics figures</p><p>Anyone with the link can open this page, so the app’s figures stay off it. Each one is marked <span class="cut">figure removed</span> where it stood. Open question for the founders: how do we share these?</p></div>
+</header>
+
+<main class="doc">
+<h2>Summary</h2>
+<p>Build one structured <strong>pattern registry</strong> (every breathing pattern as data: ratio, steps, effects, evidence, sounds) and let four surfaces read it: the public website, a public MCP server, a ChatGPT app, and the Breathing App. Knowledge and a plain visual pacer stay free everywhere, because free and citable is what gets you into AI answers. What people pay for is the playback layer: artist sound composed to the breath, personal resonance calibration, programs and stats.</p>
+<p>The musician link exists today in pieces (5:5 free sound, paid artist sounds for other ratios, Jacob Rudzin's "Air", Major's "Space", the cellist Eddie mentioned) but not as one system. The proposal below makes artists a layer of the registry: every track is tagged to the patterns it fits, every pattern page says "breathe it with" an artist, and a composer kit lets any musician deliver sound that stretches to any ratio.</p>
+<h3>What the TBA folder gave me</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Slides/The Original Breathing App 2026.pdf, The Breathing App 2026.pdf</td>
+<td>Positioning ("Sonic experiences at resonance frequency", "Strava for JOMO"), traction: <span class="cut">figure removed</span> MAU, 7.5M breathing minutes a year, <span class="cut">figure removed</span> subscriptions, <span class="cut">figure removed</span> monthly revenue, <span class="cut">figure removed</span> US trial to paid</td>
+</tr>
+<tr>
+<td>LP/about.html</td>
+<td>Existing About copy: since 2017, 768K downloads, 4.7 rating, Moby made the original sound cues, team bios</td>
+</tr>
+<tr>
+<td>LP/index.html</td>
+<td>Current landing: "Breath coach made for Anxiety, 15 min, 4:6"</td>
+</tr>
+<tr>
+<td>Research/The Breathing App calibration.docx</td>
+<td>Resonance ratio calibration research (Nowatch biofeedback: BR, HR, HRV, LF/HF)</td>
+</tr>
+<tr>
+<td>Calls/2026-11-20 Upsell Sound Design and Content AI.md</td>
+<td>Sound upsell on ratio change, "Breeze with Artist" stories, artist bios, content machine from Eddie's interviews</td>
+</tr>
+<tr>
+<td>Calls/2026-11-26 Prague Event Design Brainstorm.md</td>
+<td>"Music made to be breathed", synth/patch-cable metaphor for resonance, more musicians, Eddie: most users listen and don't look at the screen</td>
+</tr>
+<tr>
+<td>Recordings/</td>
+<td>Lessons for Single Nostril and Alternate Nostril Breathing, Mindful awareness, intros by Eddie and Nick Heath</td>
+</tr>
+</tbody>
+</table></div>
+<p>Research/Chat.docx is an unrelated design-brief transcript, so I left it out. The Knowledge folder is the content source for the library: Eddie's "Complete 10 Hour Course Amsterdam 2025" (136 slides) holds the practice sequences, the physiology and about 15 cited studies, and his Prague deck on the Yoga Sutras holds the tradition side. The ratios the app ships today live in the app repo, which this thread has not opened.</p>
+<h2>Site structure</h2>
+<p>The site is the pattern library first and the app's shop second. Every page answers one question a person might type into ChatGPT, Perplexity or Google, and links to the place where they can breathe it.</p>
+<h3>Sitemap</h3>
+<ol>
+<li><strong>Home</strong> <code>/</code>: "What do you want to feel?" picker (calm, sleep, focus, energy, HRV) leading to a pattern, plus a live pacer you can start in one tap.</li>
+<li><strong>Pattern library</strong> <code>/patterns/</code>: filterable index (goal, difficulty, duration, breaths per minute, nostril or mouth).</li>
+<li>One page per pattern, <code>/patterns/resonance-breathing-5-5</code>, <code>/patterns/extended-exhale-4-6</code>, <code>/patterns/box-breathing</code>, <code>/patterns/4-7-8</code>, <code>/patterns/alternate-nostril</code>, <code>/patterns/single-nostril</code>, <code>/patterns/physiological-sigh</code>, <code>/patterns/bhramari</code>, and so on. Target 20 to 30 at launch, each reviewed by Eddie or Nick.</li>
+<li><strong>Goals</strong> <code>/goals/</code>: hubs such as stress and anxiety, sleep, focus, HRV, blood pressure, blood sugar (links to TBA for Diabetes), sport recovery. Each hub ranks the patterns that fit and says why.</li>
+<li><strong>Science</strong> <code>/science/</code>: resonance frequency explained, a glossary (HRV, RSA, baroreflex, vagal tone, CO2 tolerance), and a research index with one short page per study the library cites.</li>
+<li><strong>Sound</strong> <code>/sound/</code>: "Music made to be breathed". Artist pages, tracks, which patterns each track fits, a sample you can breathe along to.</li>
+<li><strong>Teachers</strong> <code>/teachers/</code>: Eddie, Nick and guest teachers, plus an editorial and medical review policy page.</li>
+<li><strong>App</strong> <code>/app/</code>: what the paid layer adds, pricing, store badges.</li>
+<li><strong>For AI and developers</strong> <code>/developers/</code>: the MCP server, the public JSON of the registry, terms of use for citing.</li>
+</ol>
+<h3>Pattern page template</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>What it holds</th>
+<th>Why it matters for AI search</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer first</td>
+<td>40 to 60 words: what it is, the ratio, what it does, who it suits</td>
+<td>The block an AI engine lifts and cites</td>
+</tr>
+<tr>
+<td>Ratio card</td>
+<td>Inhale, hold, exhale, hold in seconds; breaths per minute; session length</td>
+<td>Machine-readable facts; same numbers as the app and MCP</td>
+</tr>
+<tr>
+<td>Live pacer</td>
+<td>Visual pacer in the browser, free, with a plain tone</td>
+<td>People breathe on the page; the CTA "play it with sound" goes to the app or the ChatGPT app</td>
+</tr>
+<tr>
+<td>How to</td>
+<td>Numbered steps, posture, nose or mouth, common mistakes, Eddie's audio lesson where one exists</td>
+<td>Step lists are quoted whole by answer engines</td>
+</tr>
+<tr>
+<td>What happens in the body</td>
+<td>Physiology in plain words: heart rate variability, vagal activity, CO2, blood pressure</td>
+<td>Covers the "why does it work" queries</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Table of studies: author, year, people studied, what changed, link</td>
+<td>Primary sources make the page citable; the YMYL bar for health content</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Who should avoid it or shorten holds (pregnancy, heart conditions, panic)</td>
+<td>Required for health trust; also an answer people ask for</td>
+</tr>
+<tr>
+<td>Breathe it with</td>
+<td>Artist tracks that fit this ratio</td>
+<td>The musician layer, see below</td>
+</tr>
+<tr>
+<td>FAQ and related patterns</td>
+<td>4 to 6 real questions; 3 neighbours</td>
+<td>Long-tail questions and internal links</td>
+</tr>
+<tr>
+<td>Byline</td>
+<td>Author, medical or expert reviewer, last reviewed date</td>
+<td>Expertise signals AI engines and Google weigh for health</td>
+</tr>
+</tbody>
+</table></div>
+<h3>AI search layer</h3>
+<ul>
+<li><strong>Static HTML that renders without JavaScript.</strong> Many AI crawlers don't run scripts. The pacer can be JavaScript; the words must not depend on it.</li>
+<li><strong>Structured data on every page.</strong> schema.org <code>MedicalWebPage</code> or <code>Article</code>, <code>FAQPage</code>, <code>Person</code> for authors and reviewers, <code>ScholarlyArticle</code> for each cited study, <code>Dataset</code> for the registry, <code>MusicRecording</code> for tracks.</li>
+<li><strong>One fact, one place.</strong> Each pattern has a stable id (<code>resonance-5-5</code>) that the site, app, MCP and ChatGPT app all use, so every surface states the same ratio.</li>
+<li><strong>Machine-readable copies.</strong> <code>/llms.txt</code> listing the library, <code>/patterns.json</code> with the whole registry, and a markdown version of each pattern page.</li>
+<li><strong>Original data nobody else has.</strong> 7.5M breathing minutes a year lets you publish things like "most-used ratio after 10 p.m." or "average session length by pattern". AI engines prefer citing a source of a number over a page that repeats it.</li>
+<li><strong>Claims with a source.</strong> The deck's lines such as "15% reduction in risk of heart disease in 5 weeks" should carry a study link on the site or be cut; unsourced health claims hurt citation and invite trouble.</li>
+</ul>
+<p>The last two points come from current guidance on getting cited by AI search, for example <a href="https://aisearch.similarweb.com/blog/ai-search-optimization-best-practices/">Similarweb's 2026 AI search best practices</a> and <a href="https://searchengineland.com/brand-generative-search-show-up-be-cited-459462">Search Engine Land on being cited in generative search</a>. I read search results only, so treat these as direction, not measured numbers.</p>
+<h3>Brand language for the site</h3>
+<p>The content guide v1 (7 Dec 2026, <a href="../../guide/">the guide on this site</a>) already settles most of it. The site should take the <strong>Calm</strong> look for the library and the <strong>Loud</strong> look for sound and events, the same split the guide makes between app and social.</p>
+<ul>
+<li><strong>Pattern pages, Calm.</strong> Merriweather Light headlines with one word bold or lemon, Lato for the rest, the app palette from <code>tokens.css</code> (navy, sea, sand, amber, ember, dusk, lemon). The white ball as the pacer.</li>
+<li><strong>The live sky behind them.</strong> The <a href="../../sky/">sky gradient</a> already ships a page-background build (<code>dist/background.html</code>) and a Flutter form of the same model. The site can paint the sky for the visitor's own time and place, so the web, the app and the ChatGPT widget share one sky.</li>
+<li><strong>Sound and artists, Loud.</strong> Archivo, IBM Plex Mono labels, one ink #1D4FD8 on paper. The guide's rule "the ratio is the mark" fits the library: patterns set like catalogue numbers (5:5, 4:6) and tracks numbered as releases ("TBA 014 / Air / NTHNL").</li>
+<li><strong>Words.</strong> Serious first, one dry line allowed. "Music made to be breathed" is already approved and can be the <code>/sound/</code> headline.</li>
+<li><strong>Pictures.</strong> Real people mid-practice, no generated-looking images, no visible breath. The folder's <code>blog/</code> and <code>clip/</code> images are mostly Midjourney renders, so they don't meet this rule for the new site.</li>
+</ul>
+<h3>Ideas carried over from the 2023 concepts</h3>
+<p>The Concepts folder (Feb to May 2023, from the diabetes course work) holds four ideas that fit the library site.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it showed</th>
+<th>Where it goes on the site</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web home, "For You" (<code>UI/Home Day 1</code>, <code>Home Day 5</code>)</td>
+<td>Three cards a day on a web page: a breathing practice, a 5-minute science lesson, a bonus practice (humming)</td>
+<td>The pattern page as a trio: breathe it, understand it, try a neighbour. A web version of the app already existed as a design.</td>
+</tr>
+<tr>
+<td>Sections (<code>UI/Sections</code>)</td>
+<td>Seven outcome-named sections: optimizing our breath, enhancing resilience, strengthening the heart, perfect equilibrium, deepening sleep, reducing inflammation, the driver's seat of health</td>
+<td>Ready names for the goal hubs and for a guided path through the library</td>
+</tr>
+<tr>
+<td>Daily lesson cards (<code>Frame 88</code>)</td>
+<td>"How to Get More Oxygen with Each Breath", lesson by Nick Heath; "Resonance &amp; Autonomic Nervous System"</td>
+<td>Each lesson title is a search question. They seed the <code>/science/</code> pages with a named teacher.</td>
+</tr>
+<tr>
+<td>Stress check (<code>Media</code>, <code>Group 253</code>)</td>
+<td>A 10-question perceived stress questionnaire and "Measure Your Stress"</td>
+<td>A free self-check on the site and an MCP tool that ends in a recommended pattern</td>
+</tr>
+<tr>
+<td>Teacher on the practice card (<code>Frame 90</code>, <code>Mockup_2</code>)</td>
+<td>"Morning Practice, Breathe with Eddie", his portrait behind the play button</td>
+<td>Same treatment for artists: "Breathe with Jacob" on sound pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>The concepts also show the sky gradient with Merriweather headlines and the white ball as early as February 2023, so the Calm look for pattern pages continues a line that is almost four years old.</p>
+<p>The early pitch deck (19 slides) is the ancestor of the Loud look: a tight grotesk in two weights, black and white with one ink (green then, blue #1D4FD8 now), and one oversized figure per slide (“x3”, “4%”). That treatment suits the site’s proof moments, such as 7.5M minutes a year or a study result on a pattern page: one number set very large, one line under it. The 2023 practice-screen mockups (white hand-drawn ring on the sky, italic serif title, “6 min” pill) are the model for the pacer and the teacher cards.</p>
+<h2>System architecture</h2>
+<p>One registry holds every pattern and every sound; the website, the MCP server, the ChatGPT app and the Breathing App are four ways to read it. The app is one player among several, which is what lets a ChatGPT widget stand in for it.</p>
+<p class="note">A diagram stood here in the doc and is not copied: One pattern registry feeds every surface; sound is the paid layer (system architecture · 1 registry, 4 surfaces, 2 tiers)</p>
+
+<p>The registry feeds all four surfaces with the same ids and numbers. Knowledge and a plain pacer are free on each; artist sound and the personal layer need a subscription, in the app or in ChatGPT.</p>
+<h3>The parts</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Free or paid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pattern registry</td>
+<td>Markdown or JSON files in a Git repo, one per pattern and one per track, with a schema and a review status. Claude drafts, Eddie or Nick approves.</td>
+<td>Open, citable</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Static pages generated from the registry, with the browser pacer and structured data</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>MCP server</td>
+<td>Public, read only, no login. Tools: <code>list_patterns</code> (filter by goal), <code>get_pattern</code> (ratio, steps, evidence, safety), <code>build_session</code> (ratio, minutes, ramp), <code>find_sound</code> (tracks that fit a pattern)</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>ChatGPT app</td>
+<td>The same MCP server plus a pacer widget rendered in the chat. A subscriber signs in with their TBA account and gets artist sound.</td>
+<td>Free pacer, paid sound</td>
+</tr>
+<tr>
+<td>The Breathing App</td>
+<td>Full playback: artist sound, personal resonance calibration, programs, reminders, stats, offline</td>
+<td>Paid, with the current free 5:5</td>
+</tr>
+<tr>
+<td>Sound layer</td>
+<td>Artist stems stored once, assembled to any ratio by the audio engine</td>
+<td>Paid; funds the artist pool</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>One TBA subscription checked by the app and the ChatGPT app (the app's existing subscription system)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>What "the app can be replaced" means in practice</h3>
+<p>Someone asks ChatGPT "how do I calm down before a presentation?". ChatGPT calls <code>list_patterns</code>, picks extended exhale 4:6, cites the pattern page, and shows the pacer widget so the person breathes right there. If they like it, the widget offers the same session with Jacob Rudzin's sound, which needs the subscription. They never had to open the store first.</p>
+<p>ChatGPT apps are built on MCP through OpenAI's Apps SDK, so the MCP server is the one piece of work that serves both. That is from OpenAI's <a href="https://openai.com/index/introducing-apps-in-chatgpt/">apps announcement</a>; audio playback and paid unlocks inside a widget need a short technical spike before they are promised.</p>
+<h3>What stays in the app only</h3>
+<p>Calibration with a wearable, long sessions with the screen off, offline packs, reminders and streaks. These need a phone and are the reason to keep the app as the best player, not the only one.</p>
+<h2>Musicians and sonic experiences</h2>
+<p>Today there is no single execution that ties musicians to the pattern system; there are good parts. The 5:5 sound is free, artist sounds unlock for other ratios, and Sergey's upsell fires when a user switches ratio and loses the sound they liked. Jacob Rudzin's "Air" (about 60 layered tracks of flute, sax and synths) and Major's "Space" exist, Eddie has a cellist ready, and Moby made the original cues. What's missing is the rule that connects a track to a pattern and the format that lets a musician deliver once and play on every ratio.</p>
+<p>Here is one execution, "Made to be breathed".</p>
+<h3>1. A track is data in the registry</h3>
+<p>Each track gets an entry next to the patterns: artist, instruments, mood, the breath tempo range it works in (for example 4.5 to 7 breaths per minute), and the pattern ids it fits. The site, app, MCP and ChatGPT app all read the same link. A pattern page then shows "Breathe it with Air by Jacob Rudzin", and an artist page shows every pattern their sound carries.</p>
+<h3>2. A composer kit so one delivery covers every ratio</h3>
+<p>A fixed track only fits one ratio, which is why sounds today are tied to 5:5. The kit asks musicians for stems instead of a finished mix:</p>
+<ul>
+<li>an inhale bed and an exhale bed that can stretch or loop to any phase length</li>
+<li>short transition cues at the turn of each breath (the part users follow with eyes closed)</li>
+<li>an optional hold texture for patterns with holds</li>
+<li>key, tempo-free or tempo-mapped notes, and loop points</li>
+</ul>
+<p>The app's audio engine assembles these to the user's ratio, including their calibrated personal ratio. One artist delivery then works on 4:6, 5:5, 4-7-8 or a custom 5.5:5.5. Before writing the kit, check the app's current sound engine in the og-tba repo to see how much of this it already does.</p>
+<h3>3. Artists as distribution</h3>
+<p>Each artist gets a page on the site, a shareable "breathe with me" link, and the stories format Sergey drafted ("Breeze with Artist"). When Major's audience or Jacob's students link to their page, the library gains links and named-entity mentions, which is exactly what AI search draws on. The artist roster becomes part of the SEO plan, not only of the paywall.</p>
+<h3>4. A clear money split</h3>
+<p>The free tier everywhere (site, ChatGPT, MCP) plays a plain tone. Artist sound is the paid layer, so artists are paid from subscription revenue. One simple option: a pool of a fixed share of subscription revenue split by minutes breathed to each artist's sound, reported monthly. The 7.5M minutes a year make that pool easy to explain to a musician. The exact share is a business call for you, Sergey and Dilesh.</p>
+<h3>5. Live sessions feed the catalogue</h3>
+<p>The Prague event idea fits here: musicians play live to one shared ratio, the room breathes with them, and the recording becomes stems for the app. The event page lives on the site under <code>/sound/</code> with the setlist of ratios.</p>
+<p>Possible later step: the calibration research (Nowatch, HRV) could let the music respond to the body, for example the exhale bed opening up when HRV rises. That needs a device and is not part of the first build.</p>
+<h2>Phasing and open decisions</h2>
+<h3>First patterns, drawn from Eddie's course</h3>
+<p>Eddie's 10-hour pranayama course (Knowledge folder) already contains most of a first library. Each row below has a practice description in the deck, and the last column lists the studies the deck cites for it. Every study needs its link checked against the paper before a page goes live.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Eddie's grouping</th>
+<th>What the deck says it does</th>
+<th>Studies cited in the deck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resonance breathing, both nostrils (5:5, about 6 breaths a minute)</td>
+<td>Harmonizing</td>
+<td>Raises HRV, improves baroreflex sensitivity, lowers blood pressure</td>
+<td>Joseph et al., Hypertension 2005; Dick et al. 2014; Chandla et al. 2013</td>
+</tr>
+<tr>
+<td>Resonance at 4:6</td>
+<td>Harmonizing</td>
+<td>Two minutes raises HRV during practice and improves cognitive performance after</td>
+<td>Cited on the slide; reference to confirm</td>
+</tr>
+<tr>
+<td>Slow breathing without ujjayi vs with ujjayi</td>
+<td>Harmonizing</td>
+<td>Plain slow breathing gave the largest gain in baroreflex sensitivity and drop in blood pressure</td>
+<td>Mason et al. 2013</td>
+</tr>
+<tr>
+<td>Single nostril resonance, left</td>
+<td>Cooling</td>
+<td>Parasympathetic activity up, sympathetic down; spatial task gains</td>
+<td>Marshall et al. 2014; Naik et al. 2012</td>
+</tr>
+<tr>
+<td>Single nostril resonance, right (surya bhedana)</td>
+<td>Stimulating</td>
+<td>Sympathetic activation, heart rate up</td>
+<td>Pal et al. 2014</td>
+</tr>
+<tr>
+<td>Alternate nostril (nadi shodhana)</td>
+<td>Purifying</td>
+<td>More parasympathetic activity after 20 minutes; effects within a week</td>
+<td>Turankar et al. 2013</td>
+</tr>
+<tr>
+<td>Bhramari (humming, 1:2 ratio, 3 to 5 breaths a minute)</td>
+<td>Harmonizing</td>
+<td>Lower diastolic pressure, better lung function, more nasal nitric oxide</td>
+<td>Pramanik et al. 2010; Kuppusamy et al.; Nivethitha et al. 2017</td>
+</tr>
+<tr>
+<td>Kapalabhati (10 pumps, 3 rounds)</td>
+<td>Stimulating</td>
+<td>Heart rate up during practice; not recommended alone</td>
+<td>Lalitha et al. 2020; Malhotra et al. 2022; Sharma et al. 2014</td>
+</tr>
+<tr>
+<td>Bhastrika (10 bellows, then one round surya bhedana)</td>
+<td>Stimulating</td>
+<td>Listed in the focus sequence; no study on the slides</td>
+<td></td>
+</tr>
+<tr>
+<td>Ujjayi</td>
+<td>Level 2</td>
+<td>Listed in the focus sequence</td>
+<td>Mason et al. 2013</td>
+</tr>
+<tr>
+<td>Sheetali and sitkari</td>
+<td>Cooling</td>
+<td>Named in the effects grouping; no practice detail on the slides</td>
+<td></td>
+</tr>
+<tr>
+<td>Stages to a full breath (abdominal, intercostal, thoracic)</td>
+<td>Level 1 warm-up</td>
+<td>Why abdominal breathing: slightly higher CO2 goes with lower anxiety</td>
+<td>Grossman 1983</td>
+</tr>
+</tbody>
+</table></div>
+<p>The course also gives three ready-made <strong>sequences</strong> (Level 1, practices for stress and anxiety, practices for focus). These map to the app's programs and to the MCP <code>build_session</code> tool. One line from the deck belongs on the anxiety hub: starting slow can raise anxiety, so match the speed of the mind first and then slow down.</p>
+<p>Eddie's four groupings (purifying, stimulating, cooling, harmonizing) make a better library filter than generic wellness tags, and nobody else can claim them with his authority. The tradition material (definitions of prana, Hatha Yoga Pradipika, Yoga Sutras 2.49 to 2.52) gives each pattern page an "origin" block, which few health sites have.</p>
+<p>Both decks are marked "All rights reserved", so Eddie decides how much of the course text goes on a free public site. Patterns the course does not cover (box breathing, 4-7-8, physiological sigh) are high-volume search terms and need their own sourcing.</p>
+<h3>Build order</h3>
+<p>The registry comes first because every other surface reads it. Each phase below ships something people can use.</p>
+<ol>
+<li><strong>Registry and 10 patterns</strong> (about 2 weeks). Schema, the first 10 patterns written from the course table above, every claim linked to a study, reviewed by Eddie. Pull the ratios the app ships today from the og-tba repo so nothing disagrees.</li>
+<li><strong>Website v1</strong> (about 3 to 4 weeks). Home, library, 10 pattern pages, 3 goal hubs, science basics, <code>/sound/</code> with Jacob and Major, store links. Static build, structured data, <code>llms.txt</code>, <code>patterns.json</code>, the browser pacer with a plain tone.</li>
+<li><strong>MCP server, read only</strong> (about 1 week). <code>list_patterns</code>, <code>get_pattern</code>, <code>build_session</code> over the same registry, listed on <code>/developers/</code>. Works in Claude and other MCP clients straight away.</li>
+<li><strong>ChatGPT app</strong> (about 2 to 3 weeks). The same MCP server plus a pacer widget, sign-in with a TBA account, artist sound for subscribers. First task is a short spike to confirm audio playback and account linking inside a ChatGPT widget; I haven't verified either yet.</li>
+<li><strong>Composer kit and stem playback in the app</strong> (timing depends on the current sound engine). Write the kit, onboard Jacob, Major and the cellist on it, tag their tracks to patterns.</li>
+<li><strong>Grow the library</strong> to 20 to 30 patterns and publish the first original data piece from app minutes.</li>
+</ol>
+<h3>Decisions for you</h3>
+<ul>
+<li><span class="label">Open</span> <strong>Domain.</strong> New site on the main app domain, or a separate library domain that links to the app? One domain keeps the authority AI engines already give the brand; I'd go with one.</li>
+<li><span class="label">Open</span> <strong>Who writes and reviews.</strong> Eddie as reviewer on every pattern page, Nick for the diabetes and HRV pages? The byline is part of what makes health pages citable.</li>
+<li><span class="label">Open</span> <strong>Free tone on the web and in ChatGPT.</strong> Plain tone free and artist sound paid is my recommendation; the alternative is one free artist track per pattern as a sample.</li>
+<li><span class="label">Open</span> <strong>Artist terms.</strong> Revenue pool by minutes played, flat fee per pack, or both.</li>
+<li><span class="label">Open</span> <strong>Stack.</strong> I'd build the site as a static Astro or Next.js site in a GitHub repo, with patterns as Markdown files Claude can edit, and the MCP server as a small service beside it. Fine to swap for what Sergey prefers.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li>TBA folder on Maks's Mac: Knowledge, LP, Slides, Research, Calls, Recordings (read 16 Dec 2026)</li>
+<li><a href="../../guide/">The content guide</a> and <a href="../../templates/">templates</a> on this site</li>
+<li><a href="../../sky/">The sky gradient</a>: sky model for web and Flutter</li>
+<li><a href="https://openai.com/index/introducing-apps-in-chatgpt/">OpenAI: Introducing apps in ChatGPT</a> and the <a href="https://help.openai.com/en/articles/12515353-building-with-the-apps-sdk">Apps SDK help article</a> (search results, not opened)</li>
+<li><a href="https://aisearch.similarweb.com/blog/ai-search-optimization-best-practices/">Similarweb: AI search optimization best practices 2026</a> (search result, not opened)</li>
+</ul>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#research">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OG onion skins</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<style>
+:root{
+  /* Look: the content guideline of 8 Dec 2026 (ContentKit), as applied on the OG experience map.
+     Pure black on pure white. Archivo 400 beside 600, IBM Plex Mono capitals for labels, one 4 px rule, dotted separators.
+     No panels, no tints, no grey: state is a filled or a hollow square, amount is the length of a black bar.
+     The light accent appears once as overprint (the mean difference) and as a neat marker on the key point.
+     Layout: the moments on the left, the two layers in the middle, the audit of the chosen moment on the right. Single theme by choice. */
+  --white:#FFFFFF; --black:#14161A; --accent:#DFEA87;
+  --display:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  --dots:2px dotted var(--black);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--white)}
+body{margin:0;background:var(--white);color:var(--black);font:400 16px/1.5 var(--display);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
+.label{font:400 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+a{color:var(--black);text-underline-offset:3px}
+a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+h1{font:600 clamp(40px,6.6vw,92px)/1 var(--display);letter-spacing:-.02em;margin:.3em 0 .22em -.03em;text-wrap:balance}
+h2{font:600 clamp(28px,3.4vw,44px)/1.04 var(--display);letter-spacing:-.02em;margin:0 0 .4em -.02em;text-wrap:balance}
+p{margin:0}
+.lede{font-size:clamp(19px,2.2vw,24px);line-height:1.3;max-width:38em}
+.note{font-size:15px;max-width:76ch;margin-top:10px}
+mark{color:inherit;background:linear-gradient(to bottom,transparent 10%,var(--accent) 10%,var(--accent) 92%,transparent 92%);padding:0 .16em;margin:0 -.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+header{padding:28px 0 8px}
+.toprow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin:0 0 8px}
+.sitem{border-top:var(--dots);padding:14px 0 16px;display:flex;flex-direction:column;gap:8px}
+.sitem b{font:600 clamp(44px,5.6vw,84px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sitem>span{font-size:15px;line-height:1.35;max-width:17em}
+.sitem>.label{font-size:10.5px;max-width:none}
+/* overprint, as the guideline defines it: the black number with an exact copy on top in the light accent, stroked, at 85%. Once on the page. */
+.op{position:relative;display:inline-block;align-self:flex-start}
+.op::after{content:attr(data-n);position:absolute;left:0;top:0;color:var(--accent);-webkit-text-stroke:.12em var(--accent);opacity:.85;pointer-events:none}
+.keyline{margin-top:.55em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:28px;padding-top:14px;border-top:4px solid var(--black)}
+.key::before,.tag::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--black)}
+.key.off::before,.tag.off::before{background:transparent;box-shadow:inset 0 0 0 1px var(--black)}
+.key.bark::before{width:22px;height:6px;vertical-align:1px}
+.key.markk::before{width:22px;height:11px;vertical-align:-2px;background:var(--accent)}
+.key.dashk::before{width:18px;height:0;background:none;border-top:2px dashed var(--black);vertical-align:3px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+section{padding:44px 0 20px}
+.sec{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:4px solid var(--black);padding-top:12px;margin-bottom:22px}
+.layout{display:grid;grid-template-columns:210px minmax(0,430px) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:170px minmax(0,1fr);gap:24px}.panel{grid-column:1/-1}}
+.list{display:flex;flex-direction:column;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--black) var(--white);border-bottom:var(--dots)}
+.list button{display:flex;gap:10px;align-items:center;text-align:left;min-height:64px;padding:8px 8px 8px 0;border:0;border-top:var(--dots);background:var(--white);font:400 14px/1.25 var(--display)}
+.list button:first-child{border-top:0}
+.list button img{width:26px;height:56px;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--black);margin-left:1px}
+.list button small{display:block;font:400 10.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.list button .dot{width:8px;height:8px;margin-left:auto;flex:none;box-shadow:inset 0 0 0 1px var(--black)}
+.list button .dot.ok{background:var(--black)}
+.list button:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.list button[aria-current=true]{border-top:4px solid var(--black);padding-top:6px;font-weight:600}
+.list button[aria-current=true]:first-child{padding-top:4px}
+.list button:focus-visible{outline-offset:-3px}
+@media(max-width:640px){.layout{grid-template-columns:minmax(0,1fr)}.list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;border-bottom:0;padding-bottom:8px}.list button{flex:0 0 168px;border-top:var(--dots)!important;padding-top:8px!important}.list button[aria-current=true]{box-shadow:inset 0 4px 0 var(--black)}}
+
+.modes{display:flex;flex-wrap:wrap;gap:0}
+.modes button{min-height:44px;padding:0 14px;border:1px solid var(--black);margin:0 -1px -1px 0;background:var(--white);font:400 14px var(--display)}
+.modes button[aria-pressed=true]{background:var(--black);color:var(--white);font-weight:600}
+.modes button:disabled{cursor:not-allowed;border-style:dashed}
+.modes button:focus-visible{position:relative;z-index:1}
+/* optional extra layers (reskins): a second row of the same buttons picks what lies on top of the build. They are never part of the audit. */
+.tops{margin:0 0 14px}.tops .label{display:block;margin-bottom:6px}
+.topnote{font-size:13px;margin:8px 0 0;max-width:44em}
+@media(min-width:1001px){.layout.wide{grid-template-columns:210px minmax(0,640px) minmax(0,1fr)}}
+.ctl{min-height:56px;display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.ctl input[type=range]{flex:1;min-height:44px;accent-color:var(--black)}
+.ctl .flip{min-height:44px;padding:0 18px;border:0;background:var(--black);color:var(--white);font:600 15px var(--display)}
+.stagewrap{display:flex;gap:10px;align-items:stretch}
+.stage{display:flex;gap:12px;flex:0 1 auto}
+.phone{position:relative;flex:0 1 auto;width:min(390px,100%,calc((100vh - 150px)*.462));min-width:240px;aspect-ratio:390/844;overflow:hidden;isolation:isolate;background:var(--black);box-shadow:0 0 0 1px var(--black)}
+.phone img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+.phone .b{transform-origin:top center;transform:translate(calc(var(--x,0)*1%),calc(var(--y,0)*1%)) scale(var(--k,1))}
+.stage[data-mode=flip] .b{opacity:var(--f,0)}
+.stage[data-mode=onion] .b{opacity:var(--o,.5)}
+.stage[data-mode=diff] .b{mix-blend-mode:difference}
+.stage[data-mode=split] .b{clip-path:inset(0 0 0 var(--s,50%))}
+.stage[data-mode=split] .rule{display:block;left:var(--s,50%)}
+.stage[data-mode=side] #phA .b{display:none}
+.stage[data-mode=side]{flex:1}.stage[data-mode=side] .phone{flex:1 1 0;width:auto;min-width:0}
+.rule{display:none;position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 0 1px var(--black);pointer-events:none}
+.chip{position:absolute;left:0;bottom:0;font:400 10.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;background:var(--black);color:var(--white);z-index:3}
+.pend{position:absolute;inset:auto 10px 40px 10px;padding:10px 12px;background:var(--white);color:var(--black);border:2px dashed var(--black);font-size:14px;z-index:3}
+/* difference by band: 16 slices down the screen, the bar is as long as the share of pixels that differ in that slice */
+.bands{flex:0 0 30px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--black)}
+.bands i{flex:1;min-height:2px;background:linear-gradient(var(--black),var(--black)) left center/calc(var(--a,0)*100%) 100% no-repeat}
+.bands.empty{visibility:hidden}
+.align{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px;font-size:14px}
+.align label{display:flex;align-items:center;gap:6px}
+.align input{width:72px;min-height:40px;padding:0 8px;border:1px solid var(--black);border-radius:0;background:var(--white);color:var(--black);font:inherit;font-variant-numeric:tabular-nums}
+.align button{min-height:40px;padding:0 14px;border:1px solid var(--black);background:var(--white);font:400 14px var(--display)}
+.hint{font-size:13px;margin-top:12px;max-width:44em}
+kbd{font:11px var(--mono);border:1px solid var(--black);padding:1px 5px;background:var(--white)}
+
+.panel h2{margin-top:6px}
+.stat{display:flex;gap:10px 32px;flex-wrap:wrap;margin:18px 0 6px}
+.stat div{flex:1 1 150px;border-top:var(--dots);padding-top:12px}
+.stat div b{display:block;font:600 clamp(40px,4.4vw,60px)/.95 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.stat div span{font-size:14px;line-height:1.35;display:block}
+h4{font:400 12px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin:28px 0 0;padding:10px 0 8px;border-top:4px solid var(--black)}
+ul.d{list-style:none;padding:0;margin:0}
+ul.d li{padding:10px 0;border-bottom:var(--dots);display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.4}
+ul.d li:first-child{border-top:0}
+.tag{font:400 10.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding-top:3px}
+.wait{border:2px dashed var(--black);padding:14px 16px;font-size:15px;margin-top:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px 8px 0;border-bottom:var(--dots)}
+th{font:400 10.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;border-bottom:4px solid var(--black);vertical-align:bottom}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:10px}
+td.now{font-weight:600}
+tr.row{cursor:pointer}
+tr.row:hover td:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+footer{margin-top:36px;border-top:var(--dots);padding:16px 0 40px;font-size:14px}
+footer div{max-width:76ch}
+@media(prefers-reduced-motion:no-preference){.stage[data-mode=flip] .b{transition:opacity .12s}}
+</style><!-- tba-frame -->
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head><body>
+<!-- tba-frame -->
+<div id="tba-bar" class="block"><div><a href="../#app">&larr; All pieces</a><span>Onion skins, 2.5.6</span></div></div>
+<!-- /tba-frame -->
+
+<div class="wrap">
+<header>
+ <div class="toprow label"><span>The Breathing App / OG onion skins / <span id="hdate"></span></span><span id="hright"></span></div>
+ <h1>The build under the rebuild.</h1>
+ <p class="lede">Each key screen and popover from Sergey's TestFlight build sits under the same moment rebuilt from core/ui in the simulator. Pick a moment, then flip, fade, split or difference the two layers.<span id="ledeR"></span> Step context lives in the <a href="../onboarding/">OG app map</a>.</p>
+ <p class="lede keyline" id="keyline"></p>
+ <div class="legend label">
+  <span class="key">Filled square / compared, or a difference still open</span>
+  <span class="key off">Hollow square / not counted: fixed, an animation frame, a repeat, or drawn by iOS</span>
+  <span class="key bark">Black bars beside the phone / where pixels differ, in 16 slices</span>
+  <span class="key dashk">Dashed / not rebuilt yet</span>
+  <span class="key markk">Marker / the key point</span>
+ </div>
+</header>
+<main>
+<section id="cmp">
+<div class="sec label"><span>01 / Compare</span><span>Pick a moment, then a mode</span></div>
+<div class="layout">
+<nav class="list" id="list" aria-label="Key screens and moments"></nav>
+<div class="work">
+ <div class="tops" id="tops" hidden>
+  <span class="label">Top layer</span>
+  <div class="modes" id="topsel" role="group" aria-label="Top layer"><button data-t="b" aria-pressed="true">Design system</button></div>
+  <p class="topnote" id="topnote" hidden></p>
+ </div>
+ <div class="modes" id="modes" role="group" aria-label="Compare mode">
+  <button data-m="flip" aria-pressed="true">Flip</button><button data-m="onion" aria-pressed="false">Onion</button><button data-m="diff" aria-pressed="false">Difference</button><button data-m="split" aria-pressed="false">Split</button><button data-m="side" aria-pressed="false">Side by side</button>
+ </div>
+ <div class="ctl" id="ctl"></div>
+ <div class="stagewrap">
+  <div class="stage" id="stage" data-mode="flip">
+   <div class="phone" id="phA"><img class="a" id="imA" alt=""><img class="b" id="imB" alt=""><i class="rule"></i><span class="chip" id="chip"></span><div class="pend" id="pend" hidden></div></div>
+   <div class="phone" id="phB" hidden><img class="b" id="imB2" alt=""><span class="chip">Design system</span></div>
+   <div class="phone" id="phC" hidden><img class="b" id="imC" alt=""><span class="chip" id="chipC"></span></div>
+  </div>
+  <div class="bands empty" id="bands" aria-hidden="true"></div>
+ </div>
+ <div class="align" id="align">
+  <span>Align top layer</span>
+  <label>X <input type="number" id="ax" step="0.25" value="0" aria-label="Horizontal offset in percent of width"></label>
+  <label>Y <input type="number" id="ay" step="0.25" value="0" aria-label="Vertical offset in percent of height"></label>
+  <label>Scale <input type="number" id="ak" step="0.005" value="1" aria-label="Scale factor"></label>
+  <button id="ar">Reset</button>
+ </div>
+ <p class="hint"><kbd>Space</kbd> flips layers. <kbd>1</kbd> to <kbd>5</kbd> change mode. <kbd>↑</kbd> <kbd>↓</kbd> change moment.<span id="hintR"></span> The black bars beside the phone show where pixels differ most.</p>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+</section>
+<section class="sum"><div class="sec label"><span>02 / Audit</span><span id="sumright"></span></div><h2>Pixel audit, all key moments</h2><div class="strip" id="strip"></div><div id="sum"></div></section>
+</main>
+<footer><div id="foot"></div></footer>
+</div>
+<script>
+{
+const D={"screens": [{"n": 8087, "t": "Welcome", "kind": "Screen", "step": "Welcome", "has": true, "notes": [["Fixed", "Matches the build. The remaining 0.3% is edge rendering on the emoji."]], "sys": "", "prev": 14.5, "prev2": 5.9, "prev3": 0.3, "prev4": 0.3, "prev5": 0.3, "prev6": 0.3, "simPx": [1170, 2532], "scaled": false, "mis": 0.3, "bands": [0.0, 0.6, 0.7, 1.7, 0.8, 1.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8088, "t": "First breath, ready", "kind": "Screen", "step": "First breath", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The tone picker is Sergey’s own widget now, so both labels sit where the build has them. They were 4 pt too close to the centre on the first pass."]], "sys": "", "prev": 8.9, "prev2": 1.6, "prev3": 0.8, "prev4": 0.6, "prev5": 0.6, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8090, "t": "Inhale", "kind": "Key moment", "step": "First breath", "has": true, "notes": [["State", "Ball at 00:08 is 39 pt wider in the rebuild (205 against 166). It runs the app’s own breathing curve, and a screenshot cannot pin the frame within the second, so this is not counted. It is all of the 3.7%."], ["Fixed", "Tone labels match now. Restart and sound buttons sit at x 63 and x 303, as in the build."]], "sys": "", "prev": 14.5, "prev2": 9.7, "prev3": 4.9, "prev4": 4.3, "prev5": 4.3, "prev6": 3.7, "simPx": [1170, 2532], "scaled": false, "mis": 3.7, "bands": [0.0, 0.0, 0.0, 1.0, 18.4, 10.6, 10.7, 18.1, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8091, "t": "Exhale", "kind": "Key moment", "step": "First breath", "has": true, "notes": [["State", "Ball at 00:04 is 11 pt narrower in the rebuild (252 against 263). Same frame-timing caveat as the inhale. It is all of the 1.5%."], ["Fixed", "Tone labels match now. Restart and sound buttons sit at x 63 and x 303, as in the build."]], "sys": "", "prev": 15.6, "prev2": 4.7, "prev3": 5.6, "prev4": 2.1, "prev5": 2.1, "prev6": 1.5, "simPx": [1170, 2532], "scaled": false, "mis": 1.5, "bands": [0.0, 0.0, 0.0, 5.4, 3.7, 2.9, 2.9, 3.7, 4.7, 0.0, 0.0, 0.0, 0.1, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8092, "t": "Breathing Basics", "kind": "Sheet", "step": "First breath", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The sheet runs under the app’s real theme now, so the bullets are the build’s: 3 pt dots, text from x 35.5. Title, handle, author block and intro line match. 2.6% on the second pass."]], "sys": "A bottom sheet over the first breath screen.", "prev": 7.9, "prev2": 7.3, "prev3": 4.9, "prev4": 1.5, "prev5": 1.5, "prev6": 2.6, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8093, "t": "First breath done", "kind": "Screen", "step": "Breath done", "has": true, "notes": [["Fixed", "Matches the build again at 0.0%: the statement is back on 3 lines and the badge top is at y 326."]], "sys": "", "prev": 11.2, "prev2": 0.0, "prev3": 3.9, "prev4": 0.0, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8094, "t": "Enable trial", "kind": "Screen", "step": "Enable trial", "has": true, "notes": [["Fixed", "Matches the build in the enabled state at 0.0%."]], "sys": "", "prev": 3.9, "prev2": 4.5, "prev3": 0.2, "prev4": 0.2, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8095, "t": "Trial paywall", "kind": "Screen", "step": "Paywall", "has": true, "notes": [["State", "The marquee is at a different scroll position in the two frames. It is all of the 0.6%."], ["Fixed", "Card text, the 3 emoji, the “Start today” label and its arrow match now. On the first pass the card text sat 2 pt left and the arrow was a stand-in. Title, price, card frame, CTA frame, View all plans and footer links match. 3.4% on the first pass."]], "sys": "", "prev": 14.5, "prev2": 6.9, "prev3": 3.5, "prev4": 3.4, "prev5": 3.4, "prev6": 0.6, "simPx": [1170, 2532], "scaled": false, "mis": 0.6, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8099, "t": "Home tip 1", "kind": "Coach mark", "step": "Home tips", "has": true, "notes": [["State", "The banner’s shimmer sweep is part-way across in the capture and absent in the build frame. It is nearly all of the 0.8%."], ["Fixed", "The ball is within one device pixel of the build, as on Home. The × on the close button is the build’s size, 9 pt across, and “Next” matches. Sky, top bar buttons, the navy banner, the tip card and its pointer dot match to half a point."]], "sys": "A coach mark over Home. The build shows 5 tips; the rebuilt flow may show fewer.", "prev": 50.2, "prev2": 7.4, "prev3": 3.7, "prev4": 3.7, "prev5": 1.2, "prev6": 1.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.8, "bands": [0.0, 12.4, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8101, "t": "Home, recap banner", "kind": "Screen · focus", "step": "Promo banners", "has": true, "notes": [["State", "The banner’s shimmer sweep is part-way across in the capture and absent in the build frame. It is nearly all of the 0.8%."], ["Fixed", "The ball is within one device pixel of the build: in the 3× capture its top edge is at 742 px against 741, about a quarter of a point. It was 2 pt low on the first pass, 1 pt on the second and half a point before this capture. The preview’s Home keeps a hand offset of 0.5 pt for this: Sergey’s own page column would put the ball half a point above the build."], ["Fixed", "The sky is bkg_2.png, as in the build. Banner label, sparkle, chevron, chip outlines and fills, the Resonance Test button and the Play pill match to half a point. 6.8% on the old preview."]], "sys": "", "prev": 15.8, "prev2": 11.3, "prev3": 7.7, "prev4": 6.8, "prev5": 1.2, "prev6": 1.1, "simPx": [1170, 2532], "scaled": false, "mis": 0.8, "bands": [0.0, 12.4, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.1, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8086, "t": "Home, holiday offer", "kind": "Screen · focus", "step": "Promo banners", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. “Yang” is Sergey’s own carousel card now and is set as in the build, and the Resonance Test button is hidden for this moment. Holiday banner, sky, page dots, subtitle, “by Maejor” and the Play pill match to half a point. 8.3% on the old preview."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 8.3, "prev5": 1.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.1, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8116, "t": "Menu", "kind": "Sheet · focus", "step": "Menu and Settings", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. Rows, labels, icons, the Early access tag, outlines and the footer chips match: the sheet is Sergey’s own menu. The ball behind the sheet is within one device pixel."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 2.8, "prev5": 0.2, "prev6": 0.1, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8117, "t": "Settings", "kind": "Sheet · focus", "step": "Menu and Settings", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. Title, back chevron, the 5 rows and their icons match: Sergey’s own Settings page. The ball behind the sheet is within one device pixel."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.8, "prev5": 0.2, "prev6": 0.1, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8118, "t": "Support", "kind": "Sheet · focus", "step": "Menu and Settings", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The footer line “Can’t send the form?” sits at y 705, as in the build. Both fields, their placeholders, the Send button and its label match to half a point. The ball behind the sheet is within one device pixel."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 0.7, "prev5": 0.5, "prev6": 0.1, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8119, "t": "Breath Bank, all", "kind": "Sheet · focus", "step": "Menu and Settings", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The page is Sergey’s own Breath Bank now: title, stat numbers and their labels, the All / Favorites pills and the empty state sit where the build has them. On the first pass the stat numbers sat 2.5 pt low and the empty state 5 pt low."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 2.4, "prev5": 2.4, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8120, "t": "Breath Bank, favorites", "kind": "Sheet · focus", "step": "Menu and Settings", "has": true, "notes": [["Fixed", "Matches the build at 0.0%, as the All tab does. “No favorites yet” starts at y 554.5 in both."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.6, "prev5": 1.6, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8107, "t": "Recap: mindful minutes", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The dotted disc breathes on a 5.5 s loop, and the two frames catch it at different sizes. Not counted."], ["Fixed", "Sergey’s own story card now. Frame, overline, title, the big number, body copy, footer and both buttons match, and the Share label is no longer 1 pt high."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.1, "prev5": 0.7, "prev6": 0.7, "simPx": [1170, 2532], "scaled": false, "mis": 0.7, "bands": [0.0, 0.0, 0.0, 5.2, 5.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8108, "t": "Recap: sessions completed", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The dotted disc breathes on a 5.5 s loop, and the two frames catch it at different sizes. Not counted."], ["Fixed", "Card, copy and buttons match to half a point."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.5, "prev5": 0.2, "prev6": 0.2, "simPx": [1170, 2532], "scaled": false, "mis": 0.1, "bands": [0.0, 0.0, 0.0, 0.8, 1.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8109, "t": "Recap: favourite rhythm", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The build shot was taken during the 1.2 s entrance: the card is still 1 pt low and “4 s in, 6 s out.” has not faded in yet. The capture shows the settled card."], ["State", "The dotted disc breathes on a 5.5 s loop, and the two frames catch it at different sizes. Not counted."], ["Fixed", "Settled positions of the title, the ratio and the footer match."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 2.1, "prev5": 2.4, "prev6": 2.4, "simPx": [1170, 2532], "scaled": false, "mis": 2.4, "bands": [0.0, 1.8, 1.9, 12.4, 8.9, 0.0, 0.0, 0.0, 0.5, 1.7, 0.7, 4.1, 4.9, 1.9, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8110, "t": "Recap: when you breathe", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The dotted disc breathes on a 5.5 s loop, and the two frames catch it at different sizes. Not counted. On the old preview the two happened to coincide (0.1%)."], ["Fixed", "Card, title, copy and buttons match to half a point."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 0.1, "prev5": 1.3, "prev6": 1.3, "simPx": [1170, 2532], "scaled": false, "mis": 1.3, "bands": [0.0, 0.0, 0.0, 9.9, 10.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8111, "t": "Recap: breathing type", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The body line is caught mid-reveal in the build: half faded and 4 pt lower than where it settles. The capture shows the settled state. It is all of the 0.8%."], ["Fixed", "Card, sunset gradient, title, “Slow Exhaler” and the disc match."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 2.3, "prev5": 0.8, "prev6": 0.8, "simPx": [1170, 2532], "scaled": false, "mis": 0.8, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 13.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8112, "t": "Recap: breathing twin", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The second paragraph (“A real breather, matched on habits only…”) has not been revealed yet in the build frame. The capture shows it."], ["Fixed", "Card, title, “Canada”, the first line and the disc match."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.8, "prev5": 0.5, "prev6": 0.5, "simPx": [1170, 2532], "scaled": false, "mis": 0.5, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.2, 5.8, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8113, "t": "Recap: summary", "kind": "Story card", "step": "Promo banners", "has": true, "notes": [["State", "The dotted disc breathes on a 5.5 s loop, and the two frames catch it at different sizes. Not counted."], ["Fixed", "Summary card, its rows and both buttons match to half a point."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 1.4, "prev5": 0.2, "prev6": 0.2, "simPx": [1170, 2532], "scaled": false, "mis": 0.2, "bands": [0.0, 0.0, 0.0, 1.1, 1.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8102, "t": "Resonance Test intro, part 1", "kind": "Screen", "step": "Resonance Test", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The screen is Sergey’s own intro now, and the button label is no longer 2 pt narrow."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 0.3, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8103, "t": "Resonance Test intro, part 2", "kind": "Screen", "step": "Resonance Test", "has": true, "notes": [["Source", "The consent text differs because the TestFlight build is ahead of the code. The build reads “If you leave a test early, the paces you already finished are sent too, without a result… If you leave before finishing the first pace, nothing is sent.” The 2.5.6 code (build 215) reads “…If you cancel a test, nothing is sent.” That is 2 lines shorter, so the page cannot scroll to the same position and every line below the first block sits about 50 pt off."], ["Fixed", "Header, icons, list styles and the lemon button are Sergey’s own and match part 1, which is at 0.0%."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 0.3, "prev5": 9.2, "prev6": 9.2, "simPx": [1170, 2532], "scaled": false, "mis": 9.2, "bands": [0.0, 17.3, 11.6, 15.4, 10.0, 14.1, 13.4, 13.8, 17.8, 18.0, 16.1, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8104, "t": "Resonance Test setup, device", "kind": "Screen", "step": "Resonance Test", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. Device cards, copy, the button and its label match."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 0.2, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8105, "t": "Resonance Test setup, steps", "kind": "Screen", "step": "Resonance Test", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The off-state toggle outline has the build’s brightness, now that the screen runs on the app’s real theme. Card padding, the 4 numbered steps and the button match. 3.9% on the old preview."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 3.9, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 8106, "t": "Resonance Test setup, checklist", "kind": "Screen", "step": "Resonance Test", "has": true, "notes": [["Fixed", "Matches the build at 0.0%. The “Best conditions” line wraps as in the build, and the off-state toggle outline has the build’s brightness. 7.2% on the old preview."]], "sys": "", "prev": null, "prev2": null, "prev3": null, "prev4": 7.2, "prev5": 0.0, "prev6": 0.0, "simPx": [1170, 2532], "scaled": false, "mis": 0.0, "bands": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "x": ["c", "d"]}, {"n": 9001, "t": "New sounds popup", "kind": "Popup · focus", "step": "Promo banners", "has": false, "notes": [], "sys": "The New sounds launch popup (features/new_sounds_popup). It appears 1 s after Home settles, after a first finished practice, with sound on, if Space or Air were never played.", "alabel": "Sergey's code, rendered", "wait": "No TestFlight screenshot of this popup exists, because it shows once per install. The image is Sergey's own widget from the 2.5.6 code, running in the simulator over Home. Nothing has been rebuilt from the design system for it yet, so there is no design system layer to compare.", "prev": null, "prev2": null, "prev3": null, "prev4": null, "prev5": null, "prev6": null, "x": ["c", "d"]}], "simDevice": "iPhone 17e simulator, iOS 26.5 (390×844 pt)", "extra": [{"id": "c", "label": "Reskin day", "n": 29}, {"id": "d", "label": "Reskin night", "n": 29}], "extraNote": "The reskin is the Wrapped look of the content guideline, a draft of 16 Dec in a day and a night version. It is a different design on purpose, so it is not part of the pixel audit. The numbers and notes on the right still describe the design system layer.", "date": "16 Dec 2026", "patterns": ["Third pass on Sergey’s 2.5.6 code. Mean difference is 0.8%, after 1.3% and 0.9% on the first two passes and 2.2% on the old preview. 1 difference is open, after 31, 15 and 4: the consent text on Resonance Test intro part 2, which the code on GitHub does not have yet.", "14 of 28 moments are at 0.0%. Everything above 0.5% is an animation frame, except the consent text on Resonance Test intro part 2.", "Closed on this pass: the Breathing Basics bullets, because the sheet now runs under the app’s real theme, and the × on the tip card.", "Home: the ball is within one device pixel of the build, after 2 pt, 1 pt and half a point. No layout difference is left on any moment.", "Resonance Test: 4 of 5 screens are at 0.0%. Intro part 2 cannot match yet, because the TestFlight build carries a longer consent text than the 2.5.6 code on GitHub (build 215).", "Recap: every remaining difference is motion. The build shots catch the 1.2 s entrance and the breathing disc part-way, so nothing is open on the 7 cards.", "Banner shimmer, the paywall marquee and the ball during inhale and exhale are animation frames and are not counted.", "The New sounds popup has no design system layer. Its bottom layer is Sergey’s widget rendered from the code, because no TestFlight screenshot of it exists.", "Reskin day and Reskin night are optional top layers: the Wrapped look, a draft of 16 Dec. They are a different design on purpose and enter no number on this page."], "foot": "Build layer: IMG_8086–8120, 1170×2532 px (390×844 pt), TestFlight build by Sergey, 15 Dec 2026. Design system layer: iPhone 17e simulator, iOS 26.5 (390×844 pt), the preview running on Sergey’s 2.5.6 code (tba-hub/src/og-tba), captured 16 Dec 2026: third pass on the 2.5.6 code. Pixel difference counts pixels whose brightness differs by more than 28 of 255 at 1× scale. Optional top layers, not audited: Reskin day (29 renders) and Reskin night (29 renders), at 1170×2532 px."};
+const K=D.screens,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stage=$('stage'),imA=$('imA'),imB=$('imB'),imB2=$('imB2'),imC=$('imC'),chip=$('chip'),ctl=$('ctl'),bands=$('bands'),panel=$('panel');
+let cur=0,mode='flip',showB=false,op=50,sp=50,top='b';const al={};
+// top = which layer lies over the build: 'b' the design system capture (audited), or the id of an optional extra layer (a reskin, never audited)
+const X=D.extra||[],isX=()=>top!=='b',hasTop=k=>isX()?(k.x||[]).includes(top):k.has,topName=()=>isX()?X.find(x=>x.id===top).label:'Design system',topLow=()=>topName().toLowerCase();
+const ctx=['Fixed','State','Carried','System','Intentional','Placeholder'];
+const pct=v=>v==null?'·':(v<10?v.toFixed(1):Math.round(v))+'%';const lab=s=>esc(String(s).replace(/ · /g,' / '));const openN=k=>k.notes.filter(n=>!ctx.includes(n[0])).length;
+$('list').innerHTML=K.map((k,i)=>`<button data-i="${i}" aria-current="false"><img src="a/${k.n}.jpg" alt=""><span>${esc(k.t)}<small>${lab(k.kind)}</small></span><i class="dot${k.has?' ok':''}" title="${k.has?'Simulator capture loaded':'Simulator capture pending'}"></i></button>`).join('');
+function chipText(){const k=K[cur],bn=k.alabel||'TestFlight build',T=topName();if(!hasTop(k))return bn;return mode==='flip'?(showB?T:bn):mode==='onion'?`${T} at ${op}%`:mode==='diff'?'Difference: black means identical':mode==='split'?`${k.alabel?'Code render':'Build'} ◂ ▸ ${T}`:bn}
+function drawCtl(){const k=K[cur],bn=k.alabel?'code render':'TestFlight build',bs=k.alabel?'Code render':'Build';
+ if(!hasTop(k)){ctl.textContent=k.wait?((k.x||[]).length?'No design system layer for this moment yet. Switch the top layer to a reskin to compare.':'One layer only: there is nothing to compare yet.'):'Compare modes switch on when the capture arrives.';return}
+ if(mode==='flip')ctl.innerHTML=`<button class="flip" id="fb">${showB?'Show '+bn:'Show '+topLow()}</button><span>or press Space</span>`;
+ else if(mode==='onion')ctl.innerHTML=`<span>${bs}</span><input type="range" id="rg" min="0" max="100" value="${op}" aria-label="Opacity of the ${topLow()} layer"><span>${topName()}</span>`;
+ else if(mode==='split')ctl.innerHTML=`<span>Split</span><input type="range" id="rg" min="0" max="100" value="${sp}" aria-label="Split position">`;
+ else if(mode==='diff')ctl.textContent=isX()?'Black pixels match. The reskin is a different design on purpose, so most of the screen lights up.':'Black pixels match. Bright pixels differ. Nudge the alignment to find layout shifts.';
+ else ctl.textContent=isX()?(k.has?`Build, design system and ${topLow()}, from left to right.`:`${bs} on the left, ${topLow()} on the right.`):'Build on the left, design system on the right.';
+ const fb=$('fb');if(fb)fb.onclick=flip;const rg=$('rg');if(rg)rg.oninput=()=>{if(mode==='onion'){op=+rg.value;stage.style.setProperty('--o',op/100)}else{sp=+rg.value;stage.style.setProperty('--s',sp+'%')}chip.textContent=chipText()}}
+function apply(){const k=K[cur],a=al[k.n]||(al[k.n]={x:0,y:0,k:1}),ht=hasTop(k),side=ht&&mode==='side';
+ stage.dataset.mode=ht?mode:'flip';stage.style.setProperty('--f',ht&&showB?1:0);stage.style.setProperty('--o',op/100);stage.style.setProperty('--s',sp+'%');
+ stage.style.setProperty('--x',a.x);stage.style.setProperty('--y',a.y);stage.style.setProperty('--k',a.k);
+ $('ax').value=a.x;$('ay').value=a.y;$('ak').value=a.k;$('align').hidden=!ht;
+ // side by side: build, then the design system capture when there is one, then the reskin when it is the top layer
+ $('phB').hidden=!(side&&k.has);$('phC').hidden=!(side&&isX());document.querySelector('.layout').classList.toggle('wide',side&&isX()&&k.has);$('chipC').textContent=isX()?topName():'';
+ $('pend').hidden=k.has||!!k.wait;$('pend').textContent='The simulator capture for this moment has not arrived yet.';
+ document.querySelectorAll('#modes button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mode);b.disabled=!ht});
+ document.querySelectorAll('#topsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===top));$('topnote').hidden=!isX();
+ bands.classList.toggle('empty',!k.bands||isX());
+ chip.textContent=chipText();drawCtl()}
+function layers(){const k=K[cur];
+ if(hasTop(k)){imB.src=`${top}/${k.n}.jpg`;imB.alt=`${k.t}, ${isX()?topLow():'design system rebuild'}`;imB.hidden=false}else{imB.removeAttribute('src');imB.hidden=true}
+ if(k.has){imB2.src=`b/${k.n}.jpg`;imB2.alt=`${k.t}, design system rebuild`}else imB2.removeAttribute('src');
+ if(isX()&&hasTop(k)){imC.src=`${top}/${k.n}.jpg`;imC.alt=`${k.t}, ${topLow()}`}else imC.removeAttribute('src')}
+function setTop(t){if(t===top||(t!=='b'&&!X.some(x=>x.id===t)))return;top=t;showB=true;layers();apply()}
+function flip(){if(!hasTop(K[cur]))return;if(mode!=='flip'){mode='flip';showB=true}else showB=!showB;apply()}
+function show(i){cur=i;const k=K[i];
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.i==i));{const L=$('list'),b=L.children[i],r=b.getBoundingClientRect(),q=L.getBoundingClientRect();if(r.top<q.top)L.scrollTop-=q.top-r.top;else if(r.bottom>q.bottom)L.scrollTop+=r.bottom-q.bottom;if(r.left<q.left)L.scrollLeft-=q.left-r.left;else if(r.right>q.right)L.scrollLeft+=r.right-q.right}
+ imA.src=`a/${k.n}.jpg`;imA.alt=`${k.t}, ${k.alabel||'TestFlight build'}`;
+ layers();
+ bands.className='bands'+(k.bands?'':' empty');bands.innerHTML=(k.bands||[]).map(v=>`<i style="--a:${Math.min(1,v/20).toFixed(2)}" title="${pct(v)}"></i>`).join('');
+ const top=k.bands?k.bands.map((v,j)=>[v,j]).sort((p,q)=>q[0]-p[0]).slice(0,3).filter(p=>p[0]>=1):[];
+ const where=j=>`${Math.round(j/k.bands.length*100)}–${Math.round((j+1)/k.bands.length*100)}% down`;
+ panel.innerHTML=`<div class="label">${lab(k.kind)} / ${k.alabel?'render from code':'IMG_'+k.n} / step ${esc(k.step)}</div><h2>${esc(k.t)}</h2>`+
+ (k.has?`<div class="stat"><div><b>${pct(k.mis)}</b><span>of pixels differ, status bar excluded. ${k.prev4!=null?`Old preview: ${[k.prev,k.prev2,k.prev3,k.prev4].filter(v=>v!=null).map(pct).join(', ')}.${k.prev5!=null?` On the 2.5.6 code: ${pct(k.prev5)} on the first pass${k.prev6!=null?`, ${pct(k.prev6)} on the second`:''}.`:''}`:'First capture.'}</span></div><div><b>${openN(k)}</b><span>${openN(k)===1?'difference':'differences'} still open</span></div></div>`+
+  (top.length?`<p class="note">Most of the difference sits ${top.map(p=>`${where(p[1])} (${pct(p[0])})`).join(', ')}.</p>`:'')+
+  (k.scaled?`<p class="note">This capture came from a ${esc(D.simDevice)} and was scaled to the phone's width, so vertical positions carry a few points of error.</p>`:'')+
+  `<h4>What still differs</h4>`+(k.notes.length?`<ul class="d">${k.notes.map(n=>`<li><span class="tag${ctx.includes(n[0])?' off':''}">${esc(n[0])}</span><div>${esc(n[1])}</div></li>`).join('')}</ul>`:'<p class="note">No differences listed yet.</p>')
+ :`<div class="wait">${k.wait?esc(k.wait):'This screen has not been rebuilt from the design system yet. The build screenshot is loaded, and the compare modes switch on once its simulator capture lands.'}</div>`)+
+ (k.sys?`<p class="note">${esc(k.sys)}</p>`:'');
+ apply()}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){mode=b.dataset.m;if(mode==='flip')showB=true;apply()}});
+$('topsel').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTop(b.dataset.t)});
+if(X.length){$('tops').hidden=false;$('topsel').insertAdjacentHTML('beforeend',X.map(x=>`<button data-t="${esc(x.id)}" aria-pressed="false">${esc(x.label)}</button>`).join(''));
+ $('topnote').textContent=D.extraNote||'';const names=X.map(x=>x.label).join(' and ');
+ $('ledeR').textContent=X.length>1?` Extra layers are optional: ${names}. Pick one under Top layer to see it over the build.`:` One more layer is optional: ${names}. Pick it under Top layer to see it over the build.`;
+ $('hintR').innerHTML=' <kbd>R</kbd> steps through the top layers.'}
+['ax','ay','ak'].forEach(id=>$(id).oninput=()=>{const a=al[K[cur].n];a.x=+$('ax').value||0;a.y=+$('ay').value||0;a.k=+$('ak').value||1;apply()});
+$('ar').onclick=()=>{al[K[cur].n]={x:0,y:0,k:1};apply()};
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();flip()}
+ else if(e.key==='ArrowDown'){e.preventDefault();show(Math.min(K.length-1,cur+1))}
+ else if(e.key==='ArrowUp'){e.preventDefault();show(Math.max(0,cur-1))}
+ else if(X.length&&(e.key==='r'||e.key==='R')){const ids=['b',...X.map(x=>x.id)];setTop(ids[(ids.indexOf(top)+1)%ids.length])}
+ else if('12345'.includes(e.key)&&hasTop(K[cur])){mode=['flip','onion','diff','split','side'][e.key-1];if(mode==='flip')showB=true;apply()}});
+const done=K.filter(k=>k.has);const old10=done.filter(k=>k.prev!=null),new6=done.filter(k=>k.prev==null),mean=(a,f)=>a.length?(Math.round(a.reduce((s,k)=>s+(k[f]??k.mis),0)/a.length*10+1e-6)/10).toFixed(1)+'%':'·';
+const openAll=done.reduce((s,k)=>s+openN(k),0);
+$('hdate').textContent=D.date||'';$('hright').textContent=`${K.length} moments / build 2.5.6 (215), 15 Dec 2026`;
+$('keyline').innerHTML=`${done.length} of ${K.length} moments compared. <mark>Mean pixel difference ${mean(done,'mis')}</mark> on the third pass over Sergey's 2.5.6 code, after ${mean(done,'prev5')} and ${mean(done,'prev6')} on the first two and ${mean(done,'prev4')} on the old preview. ${openAll} ${openAll===1?'difference':'differences'} still open.`;
+$('sumright').textContent=`${done.length} of ${K.length} moments compared`;
+$('strip').innerHTML=[
+ [String(done.length),'Moments compared',`of ${K.length} key screens and popovers from the build`,0],
+ [mean(done,'mis'),'Mean pixel difference',`across every compared moment, status bar excluded. ${mean(done,'prev5')} and ${mean(done,'prev6')} on the first two 2.5.6 passes, ${mean(done,'prev4')} on the old preview`,1],
+ [mean(old10,'mis'),'Onboarding and Home',`${old10.length} moments, after ${mean(old10,'prev')}, ${mean(old10,'prev2')}, ${mean(old10,'prev3')}, ${mean(old10,'prev4')}, ${mean(old10,'prev5')} and ${mean(old10,'prev6')}`,0],
+ [String(openAll),openAll===1?'Difference still open':'Differences still open',openAll===1?'listed under its moment':'each one listed under its moment',0]
+].map(x=>`<div class="sitem"><span class="label">${esc(x[1])}</span><b>${x[3]?`<span class="op" data-n="${esc(x[0])}">${esc(x[0])}</span>`:esc(x[0])}</b><span>${esc(x[2])}</span></div>`).join('');
+$('sum').innerHTML=`<p class="note">${done.length} of ${K.length} moments have a simulator capture. The design system layer now runs on Sergey's 2.5.6 code. Onboarding and Home (${old10.length} moments): mean pixel difference ${mean(old10,'mis')} now, after ${mean(old10,'prev5')} and ${mean(old10,'prev6')} on the first two 2.5.6 passes and ${mean(old10,'prev')}, ${mean(old10,'prev2')}, ${mean(old10,'prev3')} and ${mean(old10,'prev4')} on the old preview. Menu, Settings, Support, Breath Bank, the holiday banner, the recap and the Resonance Test (${new6.length} moments): mean ${mean(new6,'mis')} now, after ${mean(new6,'prev4')}, ${mean(new6,'prev5')} and ${mean(new6,'prev6')}.</p><h4>Repeats across screens</h4><ul class="d">${D.patterns.map((x,i)=>`<li><span class="tag">Pattern ${i+1}</span><div>${esc(x)}</div></li>`).join('')}</ul><h4>Per moment</h4><div class="scroll"><table><thead><tr><th>Moment</th><th>Kind</th><th class="n">Old 1</th><th class="n">Old 2</th><th class="n">Old 3</th><th class="n">Old 4</th><th class="n">2.5.6, pass 1</th><th class="n">2.5.6, pass 2</th><th class="n">Now, pass 3</th><th class="n">Still open</th></tr></thead><tbody>${K.map((k,i)=>`<tr class="row" data-i="${i}"><td>${esc(k.t)}</td><td>${lab(k.kind)}</td><td class="n">${pct(k.prev)}</td><td class="n">${pct(k.prev2)}</td><td class="n">${pct(k.prev3)}</td><td class="n">${pct(k.prev4)}</td><td class="n">${pct(k.prev5)}</td><td class="n">${pct(k.prev6)}</td><td class="n now">${k.has?pct(k.mis):'not rebuilt'}</td><td class="n">${k.has?openN(k):'·'}</td></tr>`).join('')}</tbody></table></div>`;
+$('sum').addEventListener('click',e=>{const r=e.target.closest('tr.row');if(r){show(+r.dataset.i);scrollTo({top:0,behavior:'smooth'})}});
+$('foot').textContent=D.foot;
+const hs=location.hash.slice(1).split('-'),hi=K.findIndex(k=>k.n==hs[0]);if(['flip','onion','diff','split','side'].includes(hs[1])){mode=hs[1];showB=true}{const hx=X.find(x=>hs.includes(x.id))||(hs.includes('reskin')?X[0]:null);if(hx){top=hx.id;showB=true}}
+show(hi<0?0:hi);if(hi>=0)$('cmp').scrollIntoView();
+}
+</script>
+</body></html>

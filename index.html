@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@400;700&family=Merriweather:opsz,wght@144,900&display=swap">
-<link rel="stylesheet" href="site.css?v=8dec4">
+<link rel="stylesheet" href="site.css?v=17dec">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
     </div>
     <div class="skyhero-text">
       <h1>Work in <b>progress</b></h1>
-      <p class="lede">Six pieces for the team to look at, last updated on 17 December 2026. Nothing here is final. Each one says what state it is in and what is still open.</p>
+      <p class="lede">21 pieces of work for the team to look at, in three groups, the newest first. Nothing here is final. Each one says what state it is in and what is still open.</p>
     </div>
     <div class="skyhero-foot">
       <p class="small" id="skycap">The app's sky.</p>
@@ -33,25 +33,252 @@
 <div class="wrap">
 
 <main>
-<ol class="pieces" id="pieces">
+<nav class="tabs" id="pieces" aria-label="Three groups of work">
+  <a class="tab" id="tab-app" href="#app">App <span class="n">7</span></a>
+  <a class="tab" id="tab-research" href="#research">Research and plans <span class="n">8</span></a>
+  <a class="tab" id="tab-brand" href="#brand">Brand and website <span class="n">6</span></a>
+</nav>
+<div class="cutbanner front"><p class="label">Taken out of the public copies</p><p>The app’s analytics figures, planned prices, the revenue and the terms of the year-end offer are kept off this site. Every page that had them marks each one <span class="cut">figure removed</span> where it stood. Open question for the founders: how do we share these?</p></div>
 
-  <li class="piece" id="website">
+<section class="tabpanel" id="app" aria-labelledby="tab-app">
+  <p class="label panelhead">App / Screens and prototypes</p>
+<ol class="pieces">
+  <li class="piece" id="cleanup">
     <div class="piece-in">
-      <a class="shot" href="website/"><img src="img/website.jpg" width="1600" height="1000" alt="The website's home page: the four breathing workouts, each with its length and a pacer you can breathe with."></a>
+      <a class="shot trio phones" href="screens/cleanup/"><img src="screens/cleanup/img/NowHome.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/cleanup/img/NewHome.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/cleanup/img/SpikeHome.jpg" width="390" height="844" alt="Home three ways: the 2.5.6 build, the proposal of 17 Dec, and the less busy spike." loading="lazy"></a>
       <div>
-        <h2>Website: the breathing workouts</h2>
-        <p>The public site, built around Eddie's four workouts: Energizing, Calming, Focusing and Sleep. Each workout page has its steps, a pacer to breathe with and the studies behind it. Ten breathing patterns, the science, the sound and the app follow.</p>
+        <h2>Cleanup of the 2.5.6 screens</h2>
+        <p>A consistency pass on the TestFlight 2.5.6 screens: Settings, the menu, Sound, Support, the Breath Bank, the Home banners and the pills under Play. The build as it is, then three rounds of proposals. The newest is a less busy spike drawn from Mobbin references.</p>
         <dl class="state">
           <dt>State</dt>
-          <dd>Built on 17 Dec 2026, 28 pages. A draft: Eddie has not reviewed the text yet, the domain is a placeholder, and the team page is left off this public copy.</dd>
+          <dd>Drawn on 16 and 17 Dec 2026, 32 screens. The proposals wait for review. The artists’ photos show as coarse blocks on this copy.</dd>
         </dl>
         <div class="actions">
-          <a class="btn" href="website/">Open the website</a>
+          <a class="btn" href="screens/cleanup/">See the screens</a>
+          <a class="pill" href="screens/cleanup/#play-AirDemo">Play the grid demo</a>
         </div>
       </div>
     </div>
   </li>
+  <li class="piece" id="find-your-pace">
+    <div class="piece-in">
+      <a class="shot trio phones" href="screens/walk/"><img src="screens/walk/img/DoorFeed.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/walk/img/Round1.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/walk/img/CoachCalibrated.jpg" width="390" height="844" alt="Three screens of the walkthrough: the reel that ends on Find your pace, a round of the taste, and the coach page once calibrated." loading="lazy"></a>
+      <div>
+        <h2>Find your pace, walkthrough</h2>
+        <p>Personal ratio calibration as a phone you can play: 41 screens in 8 stages, from the first door to coming back to calibration. A guide beside the phone names the stage on the experience map and the tracking events of each screen.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Drawn on 17 Dec 2026. The day split, the bounds and the goal rules are proposals for Eddie and Sergey.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="screens/walk/#play-Main">Play the walkthrough</a>
+          <a class="pill" href="screens/walk/">All 41 screens</a>
+          <a class="pill" href="docs/find-your-pace/">The written proposal</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="workouts">
+    <div class="piece-in">
+      <a class="shot trio phones" href="screens/workouts/"><img src="screens/workouts/img/OnbGoal.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/workouts/img/OnbWorkout.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/workouts/img/HomeWorkout.jpg" width="390" height="844" alt="Three workout screens: pick a goal, your workout, and Home with the workout page." loading="lazy"></a>
+      <div>
+        <h2>Eddie’s workouts in the app</h2>
+        <p>The four workouts as an onboarding step (goal, workout, trial), as the workout page on Home, and as the offer after a free first practice. Ten of the screens respond to taps.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Drawn on 16 Dec 2026, before the V2 strategy changed the order. The Flutter build of 17 Dec follows the strategy, and this canvas does not yet.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="screens/workouts/">See the screens</a>
+          <a class="pill" href="screens/workouts/play/OnbGoal.html">Try the goal step</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="recap">
+    <div class="piece-in">
+      <a class="shot trio phones" href="screens/recap/"><img src="screens/recap/img/After1.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/recap/img/After3.jpg" width="390" height="844" alt="" loading="lazy"><img src="screens/recap/img/After7.jpg" width="390" height="844" alt="Three recap cards in the content guide’s look." loading="lazy"></a>
+      <div>
+        <h2>Your 2026 in breaths, reskinned</h2>
+        <p>The year recap in the app, redrawn card by card in the look of the content guide, above the TestFlight build as it is today.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Drawn on 16 Dec 2026. The choices wait for review.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="screens/recap/">See the cards</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="onboarding">
+    <div class="piece-in">
+      <a class="shot" href="onboarding/"><img src="img/onboarding.jpg" width="1200" height="630" alt="The first steps of the build as cards: Welcome, First breath, First breath done, Enable trial, Trial paywall, each with a screenshot." loading="lazy"></a>
+      <div>
+        <h2>The build, step by step</h2>
+        <p>Onboarding and the first days of TestFlight 2.5.6 as eleven steps: the screens of each, the analytics events it fires and how much of it comes from the design system.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Build 2.5.6 (215) of 15 Dec 2026. The November figures of each step are taken out of this copy and marked <span class="cut">figure removed</span>.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="onboarding/">Open the steps</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="onion">
+    <div class="piece-in">
+      <a class="shot" href="onion/"><img src="img/onion.jpg" width="1200" height="900" alt="The onion skins page: a list of moments on the left and the Welcome screen with its pixel difference." loading="lazy"></a>
+      <div>
+        <h2>Onion skins: the build under the rebuild</h2>
+        <p>Each key screen of Sergey’s 2.5.6 build laid under the same moment rebuilt from core/ui. Flip, fade, split or take the difference of the two layers, and lay the reskin over them by day or by night.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>28 of 29 moments compared on 16 Dec 2026.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="onion/">Compare the screens</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="prototype">
+    <div class="piece-in">
+      <a class="shot" href="prototype/v2/"><img src="img/prototype-v2.jpg" width="1200" height="900" alt="The prototype: a list of 29 frames on the left and a phone showing the Welcome screen, a round sky over the words Your Breathing Companion."></a>
+      <div>
+        <h2>Home and onboarding, V2</h2>
+        <p>A clickable prototype of 29 frames that continues from the November one. Onboarding now has its own reminder and vitals screens and a comfort check after the first practice. Home is four swipe pages: workouts, resonance, retention and personal ratio.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>As it stood on 8 Dec 2026. Made for a desktop browser, where the frame list sits beside the phone. Not tried on a real phone.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="prototype/v2/">Open the prototype</a>
+          <a class="pill" href="https://maksfredrikson.github.io/tba-home-prototype/">November version</a>
+        </div>
+      </div>
+    </div>
+  </li>
+</ol>
+</section>
 
+<section class="tabpanel" id="research" aria-labelledby="tab-research">
+  <p class="label panelhead">Research and plans / Maps, analytics and written proposals</p>
+<ol class="pieces">
+  <li class="piece" id="doc-find-your-pace">
+    <div class="piece-in">
+      <a class="shot" href="docs/find-your-pace/"><img src="img/doc-find-your-pace.jpg" width="1200" height="900" alt="The first page of the proposal." loading="lazy"></a>
+      <div>
+        <h2>Find your pace: the proposal</h2>
+        <p>Calibration as one flow in two steps, the pace and then the ratio. The profile is the page people come back to, and goal setting follows the V2 concept.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Placement decided on 16 Dec 2026: a free taste, with the 7-day calibration as the Pro trial. Figures and prices are taken out of this copy.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/find-your-pace/">Read it</a>
+          <a class="pill" href="screens/walk/#play-Main">Play it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="experience-map">
+    <div class="piece-in">
+      <a class="shot" href="experience-map/"><img src="img/experience-map.jpg" width="1200" height="542" alt="The drawn path from a post to a habit: numbered steps, three loops marked in pale green and two paywalls as double rings." loading="lazy"></a>
+      <div>
+        <h2>From a reel to a habit: the experience map</h2>
+        <p>How a new customer gets from a social post to a lasting practice and a paid plan: eight stages, three loops, two paywalls and four personas from the Prague workshop. Each black step number opens the screens for that step on this site.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Draft 9, 16 Dec 2026. Its analytics figures, planned prices, revenue and offer terms are taken out of this copy and marked. The persona chat works only inside Claude.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="experience-map/">Open the map</a>
+          <a class="pill" href="experience-map/#map">The step numbers</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="feature-insights">
+    <div class="piece-in">
+      <span class="shot"><img src="img/feature-insights.jpg" width="1200" height="675" alt="The cover of the Feature Insights deck, on a sky at dusk. The figure in its subtitle is taken out." loading="lazy"></span>
+      <div>
+        <h2>Feature Insights</h2>
+        <p>The analytics deck: what people did in the app from January to November 2026, by stage of the experience map, from Amplitude.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Only its cover is here. The deck is made of the app’s figures, and they stay off this site for now.</dd>
+          <dt>Open</dt>
+          <dd>How do we share figures like these? A question for the founders.</dd>
+        </dl>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="doc-analytics">
+    <div class="piece-in">
+      <a class="shot" href="docs/analytics/"><img src="img/doc-analytics.jpg" width="1200" height="900" alt="The first page of the analytics requirements." loading="lazy"></a>
+      <div>
+        <h2>Analytics: baseline, gaps and tracking requirements</h2>
+        <p>What the app tracks today, what a feature analysis needs, and 22 requirements to close the gaps, with the paywall events folded into one family.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>16 Dec 2026, checked against the May code and the live events. Event counts and paywall figures are taken out of this copy.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/analytics/">Read it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="doc-website">
+    <div class="piece-in">
+      <a class="shot" href="docs/website-architecture/"><img src="img/doc-website-architecture.jpg" width="1200" height="900" alt="The first page of the website proposal." loading="lazy"></a>
+      <div>
+        <h2>Website: pattern library and system architecture</h2>
+        <p>One registry of breathing patterns, read by four surfaces: the website, a public MCP server, a ChatGPT app and the app. Knowledge and a plain pacer stay free. Artist sound and the personal layer are paid.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Approved on 16 Dec 2026 and built as the website, under Brand and website. The traction figures from the deck are taken out of this copy.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/website-architecture/">Read it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="doc-ds-plan">
+    <div class="piece-in">
+      <a class="shot" href="docs/ds-reconciliation/"><img src="img/doc-ds-reconciliation.jpg" width="1200" height="900" alt="The first page of the reconciliation plan." loading="lazy"></a>
+      <div>
+        <h2>Design system: one plan for OG and Dx</h2>
+        <p>A code audit of both apps: eight token decisions, new tokens for space, radius and surfaces, the components to share, and the order of work.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>16 Dec 2026. The code is the reference now, not Figma.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/ds-reconciliation/">Read it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="doc-gap-map">
+    <div class="piece-in">
+      <a class="shot" href="docs/ds-gap-map/"><img src="img/doc-ds-gap-map.jpg" width="1200" height="900" alt="The first page of the gap map." loading="lazy"></a>
+      <div>
+        <h2>Design system: code against Figma</h2>
+        <p>Where the app’s code and the Figma library differ: tokens, components, and widgets that exist only in code.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>15 Dec 2026. The reconciliation plan of 16 Dec builds on it and takes the code as the reference.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/ds-gap-map/">Read it</a>
+        </div>
+      </div>
+    </div>
+  </li>
   <li class="piece" id="strategy">
     <div class="piece-in">
       <a class="shot sleeve" href="https://app.notion.com/p/42f24c7b24f58108ae32eb6f9568ad21">
@@ -73,25 +300,100 @@
       </div>
     </div>
   </li>
+</ol>
+</section>
 
-  <li class="piece" id="prototype">
+<section class="tabpanel" id="brand" aria-labelledby="tab-brand">
+  <p class="label panelhead">Brand and website / The look, the content and the public site</p>
+<ol class="pieces">
+  <li class="piece" id="website">
     <div class="piece-in">
-      <a class="shot" href="prototype/v2/"><img src="img/prototype-v2.jpg" width="1200" height="900" alt="The prototype: a list of 29 frames on the left and a phone showing the Welcome screen, a round sky over the words Your Breathing Companion."></a>
+      <a class="shot" href="website/"><img src="img/website.jpg" width="1600" height="1000" alt="The website's home page: the four breathing workouts, each with its length and a pacer you can breathe with."></a>
       <div>
-        <h2>Home and onboarding, V2</h2>
-        <p>A clickable prototype of 29 frames that continues from the November one. Onboarding now has its own reminder and vitals screens and a comfort check after the first practice. Home is four swipe pages: workouts, resonance, retention and personal ratio.</p>
+        <h2>Website: the breathing workouts</h2>
+        <p>The public site, built around Eddie's four workouts: Energizing, Calming, Focusing and Sleep. Each workout page has its steps, a pacer to breathe with and the studies behind it. Ten breathing patterns, the science, the sound and the app follow.</p>
         <dl class="state">
           <dt>State</dt>
-          <dd>As it stood on 8 Dec 2026. Made for a desktop browser, where the frame list sits beside the phone. Not tried on a real phone.</dd>
+          <dd>Built on 17 Dec 2026, 28 pages. A draft: Eddie has not reviewed the text yet, the domain is a placeholder, and the team page is left off this public copy.</dd>
         </dl>
         <div class="actions">
-          <a class="btn" href="prototype/v2/">Open the prototype</a>
-          <a class="pill" href="https://maksfredrikson.github.io/tba-home-prototype/">November version</a>
+          <a class="btn" href="website/">Open the website</a>
         </div>
       </div>
     </div>
   </li>
-
+  <li class="piece" id="dotted-ball">
+    <div class="piece-in">
+      <a class="shot" href="dotted-ball/"><img src="img/dotted-ball.jpg" width="1200" height="900" alt="A ball made of black dots on a blue day sky." loading="lazy"></a>
+      <div>
+        <h2>Dotted ball, study 3</h2>
+        <p>The breathing ball as a field of dots that swells with the breath. Touch to add or lift dots, and at the top of each inhale the ball mirrors one mark. Ratios 5:5, 4:6 and 4:8, by day and by night.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Made on 17 Dec 2026 for a phone. One of the studies for the ball, and the pick is still open.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="dotted-ball/">Play it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="doc-visual-language">
+    <div class="piece-in">
+      <a class="shot" href="docs/new-visual-language/"><img src="img/doc-new-visual-language.jpg" width="1200" height="900" alt="The first page of the visual language." loading="lazy"></a>
+      <div>
+        <h2>The new visual language of the app</h2>
+        <p>The content guide of 8 December as a second skin of the design system: one set of tokens with a day and a night mode, a two-column space grid, and 20 components redrawn in it.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>A draft for review, 16 Dec 2026.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="docs/new-visual-language/">Read it</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="guide">
+    <div class="piece-in">
+      <a class="shot trio" href="guide/">
+        <img src="img/guide-halftone.jpg" width="512" height="640" alt="" loading="lazy">
+        <img src="img/guide-overprint.jpg" width="512" height="640" alt="" loading="lazy">
+        <img src="img/guide-manual.jpg" width="512" height="640" alt="One frame of each type of content. Halftone: 837,509 in a heavy white serif on a night sky, with a ball made of dots. Overprint: a large 5:5 on white, the number in black under a pale green copy with a thick outline. Manual: Resonance in three steps on white, with three numbered drawings in a pen line: a phone, a ball that grows and a ball that shrinks." loading="lazy">
+      </a>
+      <div>
+        <h2>The content guide</h2>
+        <p>The rules for marketing pictures: what they look like and how they move. Three types of content: halftone on a sky from the sky model, overprint for big numbers, and the manual with a hand-drawn figure for how-tos. Photographs and the good and bad examples are at the end.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Version 2, updated on 16 Dec 2026 after the team saw it on 8 Dec. It replaces version 1, and the templates are rebuilt on it.</dd>
+          <dt>Open</dt>
+          <dd>The typeface for pieces other than the recap. The recap is set in Merriweather for the big numbers with Archivo for the rest, and the guide opens in it. A second tab shows Archivo alone.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="guide/">Open the guide</a>
+          <a class="pill" href="guide/#archivo">In Archivo alone</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="piece" id="templates">
+    <div class="piece-in">
+      <a class="shot" href="templates/"><img src="content-kit/sheets/recap_carousel.jpg" width="1788" height="1107" alt="Eighteen recap frames, each on a sky of a different hour, with large figures in a heavy serif, black or white, and a ball made of dots." loading="lazy"></a>
+      <div>
+        <h2>Templates and the first batch</h2>
+        <p>Working files that export pictures at exact size, one for each format, and the 2026 recap made with them.</p>
+        <dl class="state">
+          <dt>State</dt>
+          <dd>Built on the guide: a sky, type in black or white, halftone. The recap was exported again on 16 Dec 2026, set in the two typefaces the team chose for it on 8 Dec.</dd>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="templates/">See the templates</a>
+          <a class="pill" href="content-kit/batches/2026-12_wrapped/work/carousel.html">Open the recap carousel</a>
+        </div>
+      </div>
+    </div>
+  </li>
   <li class="piece" id="sky-gradient">
     <div class="piece-in">
       <a class="shot strip" href="sky/">
@@ -117,50 +419,8 @@
       </div>
     </div>
   </li>
-
-  <li class="piece" id="guide">
-    <div class="piece-in">
-      <a class="shot trio" href="guide/">
-        <img src="img/guide-halftone.jpg" width="512" height="640" alt="" loading="lazy">
-        <img src="img/guide-overprint.jpg" width="512" height="640" alt="" loading="lazy">
-        <img src="img/guide-manual.jpg" width="512" height="640" alt="One frame of each type of content. Halftone: 837,509 in a heavy white serif on a night sky, with a ball made of dots. Overprint: a large 5:5 on white, the number in black under a pale green copy with a thick outline. Manual: Resonance in three steps on white, with three numbered drawings in a pen line: a phone, a ball that grows and a ball that shrinks." loading="lazy">
-      </a>
-      <div>
-        <h2>The content guide</h2>
-        <p>The rules for marketing pictures: what they look like and how they move. Three types of content: halftone on a sky from the sky model, overprint for big numbers, and the manual with a hand-drawn figure for how-tos. Photographs and the good and bad examples are at the end.</p>
-        <dl class="state">
-          <dt>State</dt>
-          <dd>Version 2, updated on 16 Dec 2026 after the team saw it on 8 Dec. It replaces version 1, and the templates are rebuilt on it.</dd>
-          <dt>Open</dt>
-          <dd>The typeface for pieces other than the recap. The recap is set in Merriweather for the big numbers with Archivo for the rest, and the guide opens in it. A second tab shows Archivo alone.</dd>
-        </dl>
-        <div class="actions">
-          <a class="btn" href="guide/">Open the guide</a>
-          <a class="pill" href="guide/#archivo">In Archivo alone</a>
-        </div>
-      </div>
-    </div>
-  </li>
-
-  <li class="piece" id="templates">
-    <div class="piece-in">
-      <a class="shot" href="templates/"><img src="content-kit/sheets/recap_carousel.jpg" width="1788" height="1107" alt="Eighteen recap frames, each on a sky of a different hour, with large figures in a heavy serif, black or white, and a ball made of dots." loading="lazy"></a>
-      <div>
-        <h2>Templates and the first batch</h2>
-        <p>Working files that export pictures at exact size, one for each format, and the 2026 recap made with them.</p>
-        <dl class="state">
-          <dt>State</dt>
-          <dd>Built on the guide: a sky, type in black or white, halftone. The recap was exported again on 16 Dec 2026, set in the two typefaces the team chose for it on 8 Dec.</dd>
-        </dl>
-        <div class="actions">
-          <a class="btn" href="templates/">See the templates</a>
-          <a class="pill" href="content-kit/batches/2026-12_wrapped/work/carousel.html">Open the recap carousel</a>
-        </div>
-      </div>
-    </div>
-  </li>
-
 </ol>
+</section>
 </main>
 
 <footer>
@@ -170,6 +430,29 @@
 
 </div>
 
+<script>
+/* Three tabs. Without scripts all three groups show one after the other. The address names a tab (#app), or a piece,
+   and the tab that holds it opens. */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.tab')), panels = [].slice.call(document.querySelectorAll('.tabpanel'));
+  if (!tabs.length) return;
+  document.documentElement.classList.add('tabbed');
+  function open(id, scroll) {
+    var el = id && document.getElementById(id), panel = el && (el.classList.contains('tabpanel') ? el : el.closest('.tabpanel'));
+    if (!panel) panel = panels[0];
+    panels.forEach(function (p) { p.hidden = p !== panel; });
+    tabs.forEach(function (t) { t.setAttribute('aria-current', t.getAttribute('href') === '#' + panel.id ? 'page' : 'false'); });
+    if (scroll && el && el !== panel) el.scrollIntoView();
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function (e) {
+    e.preventDefault(); var id = t.getAttribute('href').slice(1);
+    history.replaceState(null, '', '#' + id); open(id, false);
+    document.getElementById('pieces').scrollIntoView();
+  }); });
+  addEventListener('hashchange', function () { open(location.hash.slice(1), true); });
+  open(location.hash.slice(1), true);
+})();
+</script>
 <script src="sky/tba-sky.js"></script>
 <script>
 /* The first screen is the sky gradient itself, with the title set on it. It starts at the reader's clock time and

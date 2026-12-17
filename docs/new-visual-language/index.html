@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TBA design system: the new visual language · The Breathing App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono&family=Lato:wght@700&display=swap">
+<link rel="stylesheet" href="../../site.css?v=17dec">
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="../../#research">&larr; All pieces</a>
+  <p class="label">Doc / New visual language</p>
+</div>
+
+<header class="pagehead doc-head">
+  <p class="label">16 Dec 2026 / written with Claude, copied 17 Dec 2026</p>
+  <h1>TBA design system: the new visual language</h1>
+
+</header>
+
+<main class="doc">
+<p>The 8 December content guideline becomes a second skin of the design system: one set of tokens with a day and a night mode, a 2-column space grid, and 20 components redrawn in that skin. The structure of each component (sizes, roles, states) stays the one from the cleanup pass. The skin changes colour, type, line and surface only.</p>
+<p>Draft for review. Sources: the ContentKit guideline (8 Dec 2026), the Wrapped reskin of 29 app screens in day and night, the cleanup pass and its third version on a grid, and the Mobbin reference report (96 kept screens, 13 searches).</p>
+<h2>Principles</h2>
+<ol>
+<li><strong>Skies where you breathe, flat surface where you read.</strong> Home and practice sit on a sky gradient. Sheets, paywall, tips and popups are one flat colour.</li>
+<li><strong>Air instead of surfaces.</strong> Elements sit on the grid with space around them. No cards, no glass, no tinted panels. A settings-type sheet is the only thing that overlaps.</li>
+<li><strong>Lines instead of backgrounds.</strong> A 2 px line means something (selected, ring, section edge). A hairline only separates. One 4 px rule per screen. Dotted lines are reserved for things that move or progress.</li>
+<li><strong>Black or white only.</strong> Type and lines are #14161A or white. No grey, no blue UI colour. #DFEA87 appears only as a marker band behind “new” or “paid” words and as the thumb of a switched-on toggle.</li>
+<li><strong>Three type voices.</strong> Merriweather Black speaks hero words and numbers. Archivo speaks every other word. IBM Plex Mono capitals label things.</li>
+<li><strong>The ball is always dots.</strong> A halftone disc at a 6 px pitch, never a flat fill.</li>
+</ol>
+<h2>Tokens</h2>
+<h3>Colour roles</h3>
+<p>A skin has five roles. Components read roles, never hex values, so one switch flips the whole app.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Day</th>
+<th>Night</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sky</td>
+<td>Saturated blue (morning, noon, afternoon)</td>
+<td>Night, late dusk</td>
+</tr>
+<tr>
+<td>Ink on sky</td>
+<td>#14161A</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Reading surface</td>
+<td>#14161A</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Ink on surface</td>
+<td>White</td>
+<td>#14161A</td>
+</tr>
+<tr>
+<td>Primary pill on sky</td>
+<td>#14161A, white label</td>
+<td>White, black label</td>
+</tr>
+<tr>
+<td>Primary pill on surface</td>
+<td>White, black label</td>
+<td>#14161A, white label</td>
+</tr>
+<tr>
+<td>Marker</td>
+<td>#DFEA87</td>
+<td>#DFEA87</td>
+</tr>
+</tbody>
+</table></div>
+<p>The day sky is the kit’s sky with saturation lifted to at least 62% and the grey horizon turned blue. Every sky carries grain at 22%.</p>
+<h3>Type roles</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Font</th>
+<th>Size / line</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hero</td>
+<td>Merriweather Black, -0.035 em</td>
+<td>96 / 88 on Home, 48 / 48 on pages, 34 / 32 on sheets</td>
+<td>Sound or workout name on Home</td>
+</tr>
+<tr>
+<td>Number</td>
+<td>Merriweather Black</td>
+<td>72, 46, 30</td>
+<td>Price, stats, phase word</td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>IBM Plex Mono caps</td>
+<td>20% of its number</td>
+<td>MIN, / YEAR</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>Archivo 400, 600 for the key words</td>
+<td>40 and 30 / 1.05</td>
+<td>Onboarding and sheet titles</td>
+</tr>
+<tr>
+<td>Row</td>
+<td>Archivo 400</td>
+<td>17</td>
+<td>List rows</td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Archivo 400, 600 for emphasis</td>
+<td>16 / 24</td>
+<td>Sentences</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>Archivo 400</td>
+<td>14 / 20 and 12 / 16</td>
+<td>Step text, fine print</td>
+</tr>
+<tr>
+<td>Button</td>
+<td>Archivo 600</td>
+<td>17, 15 small</td>
+<td>Pills, links</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>IBM Plex Mono caps, 0.06 em</td>
+<td>11 / 16</td>
+<td>Overlines, section labels, tags (10)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Lines, radii, sizes</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line, meaning</td>
+<td>2 px</td>
+</tr>
+<tr>
+<td>Line, divider</td>
+<td>1 px at 35% ink, inset to the text</td>
+</tr>
+<tr>
+<td>Rule</td>
+<td>4 px, one per screen</td>
+</tr>
+<tr>
+<td>Line, moving</td>
+<td>2 px dotted</td>
+</tr>
+<tr>
+<td>Radius</td>
+<td>Pill = half height, sheet 24 top, popup 24, tip 20, option 14, tag 4</td>
+</tr>
+<tr>
+<td>Heights</td>
+<td>Row 52, chip 40, small pill 44, primary pill 56, banner 64</td>
+</tr>
+<tr>
+<td>Icon</td>
+<td>22, 2 px stroke; 16 inside chips</td>
+</tr>
+<tr>
+<td>Ball</td>
+<td>6 px pitch, dot 44% of the cell</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Space grid</h2>
+<p>Every element snaps to two columns, an 8 pt spacing rhythm and a 4 pt baseline grid on the 390 x 844 pt frame. Every first text baseline and every line height is a multiple of 4. The numbers are measured on the cleanup canvas’s third version.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Margins</td>
+<td>20 left and right, content 350 wide</td>
+</tr>
+<tr>
+<td>Column A</td>
+<td>x 20 to 189 (169 wide)</td>
+</tr>
+<tr>
+<td>Gutter</td>
+<td>12; a drawn split is a 2 px line at x 195</td>
+</tr>
+<tr>
+<td>Column B</td>
+<td>x 201 to 370 (169 wide)</td>
+</tr>
+<tr>
+<td>Spacing steps</td>
+<td>8, with 4 for fine steps</td>
+</tr>
+<tr>
+<td>Baseline grid</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Top bar</td>
+<td>Icons in 44 pt targets centred at y 72, closed by a 2 px line at y 92</td>
+</tr>
+<tr>
+<td>Row</td>
+<td>52 tall from its line L; text baseline at L+32, controls centred at L+26; value starts on the column B line (x 201)</td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td>Top at y 56 when full, y 388 as the menu; title baseline 108, first line at 128</td>
+</tr>
+<tr>
+<td>Optical margin</td>
+<td>Big serif first letters shift left by their side bearing (1.5 to 1.9 pt); Y and A hang past the margin</td>
+</tr>
+<tr>
+<td>Motion</td>
+<td>Sheet 460 ms, panes 420, pages 480, one easing curve; the ball breathes 4 s in, 6 s out</td>
+</tr>
+</tbody>
+</table></div>
+<p>Home on the grid:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mono label</td>
+<td>baseline y 116</td>
+</tr>
+<tr>
+<td>Title, Merriweather Black 96 / 88</td>
+<td>baseline y 200</td>
+</tr>
+<tr>
+<td>“by” line, Archivo 17</td>
+<td>baseline y 228</td>
+</tr>
+<tr>
+<td>Ball, 300 across</td>
+<td>centre (195, 498)</td>
+</tr>
+<tr>
+<td>Play triangle</td>
+<td>in a clear disc of radius 52 at the ball’s centre</td>
+</tr>
+<tr>
+<td>Chips row, 40 tall, 8 apart</td>
+<td>top y 672</td>
+</tr>
+<tr>
+<td>4 px rule as scroll cue</td>
+<td>y 788, label baseline at y 812</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rest of Home continues one scroll down on the same sky. A second Home layout puts a 360 ball off the left edge at (150, 640) with settings as rows in column B.</p>
+<h2>Components</h2>
+<p>Twenty components, each with its form in build 2.5.6 and its form in the new skin. Sizes come from the cleanup pass unless a row says otherwise.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>In 2.5.6</th>
+<th>New skin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary button</td>
+<td>White pill 56, Lato</td>
+<td>Pill 56 filled with ink, Archivo 600 17, sits 34 above the home indicator</td>
+</tr>
+<tr>
+<td>Secondary button</td>
+<td>Glass pill 44</td>
+<td>Pill 44 with a 2 px outline, no fill</td>
+</tr>
+<tr>
+<td>Text button</td>
+<td>White text</td>
+<td>Archivo 600 15, underlined 2 px</td>
+</tr>
+<tr>
+<td>Chip</td>
+<td>Glass pill with border</td>
+<td>44 tall, 2 px outline, mono 14 or Archivo 600 15 with a 16 px icon; selected is filled solid</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td>Lemon filled pill</td>
+<td>Outlined mono caps 10, radius 4; marker band only for new or paid</td>
+</tr>
+<tr>
+<td>List row</td>
+<td>Row in a glass card, value at 70% white</td>
+<td>No card; value on the column B line at full ink; hairline below</td>
+</tr>
+<tr>
+<td>List group</td>
+<td>Rounded card</td>
+<td>2 px rule above and below the group</td>
+</tr>
+<tr>
+<td>Section label</td>
+<td>Lato 13 bold caps</td>
+<td>Plex Mono caps 11</td>
+</tr>
+<tr>
+<td>Toggle</td>
+<td>51 x 31, lemon track</td>
+<td>Track 64 x 24 #5F6165, thumb 32 x 20, white off, #DFEA87 on</td>
+</tr>
+<tr>
+<td>Segmented</td>
+<td>Glass track</td>
+<td>Pills 44, selected filled</td>
+</tr>
+<tr>
+<td>Sheet</td>
+<td>Dark glass, radius 16</td>
+<td>Reading surface colour, radius 24, grabber 36 x 5, Archivo 30 title</td>
+</tr>
+<tr>
+<td>Popup and tip</td>
+<td>Glass card</td>
+<td>Reading surface colour, radius 24 and 20, close button top right</td>
+</tr>
+<tr>
+<td>Promo banner</td>
+<td>Lemon or gradient fill</td>
+<td>No fill; 64 band between two 2 px lines, mono overline with tag, Archivo 16 title</td>
+</tr>
+<tr>
+<td>Stat block</td>
+<td>Number over label</td>
+<td>Mono label above, Merriweather Black number with a mono unit</td>
+</tr>
+<tr>
+<td>Numbered steps</td>
+<td>Emoji or filled bullets</td>
+<td>Number in a 30 px outlined circle, dotted separators, timeline rail fading out</td>
+</tr>
+<tr>
+<td>Option card</td>
+<td>Card with lemon border when selected</td>
+<td>1 px outline, radius 14; selected is filled with ink</td>
+</tr>
+<tr>
+<td>Empty state</td>
+<td>Icon and grey text</td>
+<td>Small halftone ball, Archivo 600 20 title, body 16</td>
+</tr>
+<tr>
+<td>Page dots</td>
+<td>Filled dots</td>
+<td>6 px outlined dots, active is a 26 x 6 bar</td>
+</tr>
+<tr>
+<td>Ball</td>
+<td>Gradient circle</td>
+<td>Halftone dots; in practice inside a 236 halo with a 2 px ring and a travelling dot</td>
+</tr>
+<tr>
+<td>Sky</td>
+<td>Photo background</td>
+<td>Gradient of 25 stops with grain, chosen by time of day</td>
+</tr>
+</tbody>
+</table></div>
+<p>Emoji are replaced by drawn elements: the welcome ball, a drawn toggle on the trial screen, a pen check on success.</p>
+<h2>How it lands in code</h2>
+<p>The skin is added beside the current design system in the Flutter preview, so the 2.5.6 baseline and the cleanup screens stay pixel-identical.</p>
+<ul>
+<li><strong>Skin tokens.</strong> One skin object with a day and a night mode holds the colour roles, the skies, the type roles, the line weights and the grid.</li>
+<li><strong>Component variants.</strong> Each of the 20 components gets a new-skin variant that is off by default. Archivo and IBM Plex Mono are bundled with the app.</li>
+<li><strong>Preview page “Reskin”.</strong> Every component, old next to new, with a Day / Night switch.</li>
+<li><strong>Preview section “Flows: reskin”.</strong> Home, Menu, Settings, practice, paywall and Breath Bank on the grid, with a grid overlay that can be switched on.</li>
+<li><strong>Captures.</strong> iPhone 17e, day and night, next to the earlier sets.</li>
+</ul>
+<p>All of it stays on the local branch <code>design-system-preview</code>. Nothing is committed or pushed.</p>
+<h2>Open choices</h2>
+<ul>
+<li><span class="label">Open</span> Chip height: 40 with a 44 tap area (the grid’s number, used here) or 44 drawn.</li>
+<li><span class="label">Open</span> Row height: 52 (cleanup pass, used here) or 56 (reskin renders).</li>
+<li><span class="label">Open</span> Toggle: the 64 x 24 Figma toggle (used here) or the 51 x 31 switch from the cleanup pass.</li>
+<li><span class="label">Open</span> Day Home sky: saturated blue (used here) or the sunset from the Wrapped stills.</li>
+<li><span class="label">Open</span> Marker green: #DFEA87 (used here) against #F3F7AB in today’s code.</li>
+<li><span class="label">Open</span> Home layout: ball centred, or ball off the left edge with settings in column B.</li>
+</ul>
+</main>
+
+<footer>
+  <p class="small"><a href="../../#research">&larr; All pieces</a></p>
+</footer>
+
+</div>
+</body>
+</html>

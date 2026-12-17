@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dotted ball, playable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Merriweather:opsz,wght@18..144,900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#000; --on:#fff; --ui:#14161A; }
+  * { box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; }
+  body {
+    font-family:Archivo, system-ui, sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#4285b5 0%,#3f89b9 17%,#4e99c7 33%,#76b4d7 50%,#97c6e2 63%,#9fcae6 75%,#95c6e6 100%) fixed;
+    overflow:hidden; overscroll-behavior:none; user-select:none; -webkit-user-select:none;
+  }
+  body.night {
+    --ink:#fff; --on:#000; --ui:#fff;
+    background:linear-gradient(180deg,#0b2334 0%,#0c2536 25%,#0f2b3e 50%,#112e43 70%,#112e42 100%) fixed;
+  }
+  main { height:calc(100dvh - 56px); max-width:520px; margin:0 auto; padding:18px 20px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; }
+  .label { font:500 11px/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .top { display:flex; justify-content:space-between; gap:12px; padding-bottom:10px; border-bottom:4px solid var(--ink); }
+  .phase { margin-top:16px; display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+  .phase h1 { font:900 44px/1 Merriweather, Georgia, serif; font-variation-settings:"opsz" 144; letter-spacing:-.01em; }
+  .stage { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  canvas { display:block; touch-action:none; cursor:crosshair; }
+  .hint { font-size:15px; line-height:1.35; min-height:41px; }
+  .row { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  button {
+    font:600 15px/1 Archivo, system-ui, sans-serif; height:44px; padding:0 13px; border-radius:22px;
+    border:2px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer;
+  }
+  button[aria-pressed="true"], button.fill { background:var(--ui); color:var(--on); border-color:var(--ui); }
+  body.night button[aria-pressed="true"], body.night button.fill { color:#000; }
+  body:not(.night) button[aria-pressed="true"], body:not(.night) button.fill { color:#fff; }
+  button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .spacer { flex:1; }
+</style>
+<!-- tba-frame -->
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 520px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 20px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<body>
+<!-- tba-frame -->
+<div id="tba-bar"><div><a href="../#brand">&larr; All pieces</a><span>Dotted ball, study 3</span></div></div>
+<!-- /tba-frame -->
+
+<main>
+  <div class="top label"><span>The Breathing App</span><span>Dotted ball · study 3</span></div>
+  <div class="phase">
+    <h1 id="phase">Inhale</h1>
+    <span class="label" id="count">Breath 1</span>
+  </div>
+  <div class="stage" id="stage"><canvas id="c" aria-label="A ball made of dots that swells with the breath. Tap or drag to add or lift dots."></canvas></div>
+  <p class="hint" id="hint">Touch anywhere to wake the field and add a dot, or touch a dot to lift it. At the top of each inhale the ball mirrors one mark.</p>
+  <div class="row" role="group" aria-label="Breathing ratio">
+    <button data-r="5,5" aria-pressed="true">5:5</button>
+    <button data-r="4,6" aria-pressed="false">4:6</button>
+    <button data-r="4,8" aria-pressed="false">4:8</button>
+    <span class="spacer"></span>
+    <button id="mode">Night</button>
+    <button id="reset" class="fill">Reset</button>
+  </div>
+</main>
+<script>
+(() => {
+  // Motion model after the Breathing Practice prototype: a 23 x 23 field, a
+  // breathing circle that sweeps out from the centre of the dots, a wave of
+  // small dots that opens around the form on the inhale and settles on the
+  // exhale, and one mirrored dot per breath at the top of the inhale.
+  const N = 23, BALL_R = 5.6, LARGE = 9, SOFT = 1.25;
+  const canvas = document.getElementById('c'), ctx = canvas.getContext('2d');
+  const stage = document.getElementById('stage');
+  const phaseEl = document.getElementById('phase'), countEl = document.getElementById('count'), hintEl = document.getElementById('hint');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let inhale = 5, exhale = 5, elapsed = 0, last = 0;
+  let pixels, heat, centre, ripples = [], stroke = null, strokeCell = null, marks = 0, side = 0, dpr = 1;
+
+  const grid = v => Array.from({ length:N }, () => Array(N).fill(v));
+  const ease = t => (1 - Math.cos(Math.max(0, Math.min(1, t)) * Math.PI)) / 2;
+
+  function reset() {
+    pixels = grid(0); heat = grid(0); centre = { x:.5, y:.5 }; ripples = []; elapsed = 0; marks = 0;
+    const m = (N - 1) / 2;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+      if (Math.hypot(x - m, y - m) <= BALL_R) { pixels[y][x] = 1; heat[y][x] = 1; }
+    hint();
+  }
+
+  function phase() {
+    const local = elapsed % (inhale + exhale);
+    if (local < inhale) return { name:'Inhale', inh:true, radius:ease(local / inhale) };
+    return { name:'Exhale', inh:false, radius:1 - ease((local - inhale) / exhale) };
+  }
+
+  function candidates() {
+    const out = [], seen = new Set();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      if (!pixels[y][x]) continue;
+      for (const [cx, cy] of [[N - 1 - x, y], [x, N - 1 - y], [N - 1 - x, N - 1 - y]]) {
+        const k = cx + ',' + cy;
+        if (!pixels[cy][cx] && !seen.has(k)) { seen.add(k); out.push({ x:cx, y:cy }); }
+      }
+    }
+    return out;
+  }
+
+  function mirrorStep(limit) {
+    const c = candidates();
+    if (!c.length) return;
+    c.forEach(p => p.r = Math.hypot((p.x + .5) / N - centre.x, (p.y + .5) / N - centre.y) * N);
+    c.sort((a, b) => a.r - b.r);
+    const reached = c.filter(p => p.r <= limit + .35);
+    const n = (reached.length ? reached : c)[0];
+    pixels[n.y][n.x] = 1; heat[n.y][n.x] = 1;
+    ripples.push({ x:n.x, y:n.y, t:0 });
+    hint();
+  }
+
+  function hint() {
+    const left = candidates().length;
+    hintEl.textContent = left
+      ? `The ball is finding its symmetry. ${left} ${left === 1 ? 'dot' : 'dots'} to mirror, one each breath.`
+      : marks
+        ? 'Symmetry is complete. Add another mark, or keep breathing with it.'
+        : 'Touch anywhere to wake the field and add a dot, or touch a dot to lift it. At the top of each inhale the ball mirrors one mark.';
+  }
+
+  function update(dt) {
+    const prev = elapsed, cycle = inhale + exhale;
+    elapsed += dt;
+    const info = phase();
+    if (phaseEl.textContent !== info.name) phaseEl.textContent = info.name;
+    const n = 'Breath ' + (Math.floor(elapsed / cycle) + 1);
+    if (countEl.textContent !== n) countEl.textContent = n;
+
+    // The breathing circle follows the weight of the dots.
+    let sx = 0, sy = 0, tot = 0;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const w = pixels[y][x] ? 1.8 : heat[y][x] * .45;
+      if (w <= .03) continue;
+      sx += (x + .5) / N * w; sy += (y + .5) / N * w; tot += w;
+    }
+    const k = 1 - Math.pow(.02, dt);
+    if (tot) { centre.x += (sx / tot - centre.x) * k; centre.y += (sy / tot - centre.y) * k; }
+
+    const limit = LARGE * info.radius, angle = elapsed / cycle * Math.PI * 2;
+    if ((prev % cycle) < inhale && !info.inh) mirrorStep(limit);
+
+    // Distance from every cell to the nearest dot, and its neighbours.
+    const src = [];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (pixels[y][x]) src.push(x, y);
+    const f = dt * 60;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const r = Math.hypot((x + .5) / N - centre.x, (y + .5) / N - centre.y) * N;
+      const gate = Math.max(0, 1 - Math.max(0, r - limit) / SOFT);
+      if (pixels[y][x]) { heat[y][x] = 1; continue; }
+      if (still) { heat[y][x] = 0; continue; }
+      let target = 0;
+      const follow = 1 - Math.pow(.03, dt);
+      if (gate <= 0 || info.radius < .02) { heat[y][x] += (0 - heat[y][x]) * follow; continue; }
+      let d = 999;
+      for (let i = 0; i < src.length; i += 2) { const q = Math.hypot(x - src[i], y - src[i + 1]); if (q < d) d = q; }
+      const reach = Math.max(1, limit + SOFT * 1.5);
+      if (d > reach) { heat[y][x] += (0 - heat[y][x]) * follow; continue; }
+      let nb = 0;
+      for (let yy = y - 1; yy <= y + 1; yy++) for (let xx = x - 1; xx <= x + 1; xx++)
+        if ((xx !== x || yy !== y) && xx >= 0 && xx < N && yy >= 0 && yy < N && pixels[yy][xx]) nb++;
+      const wave = (1 + Math.sin(angle * 2.4 - d * 1.15 + r * .42)) / 2;
+      target = Math.min(1, gate * (1 - Math.min(1, d / reach)) * (.24 + wave * .66) * (.52 + nb / 7)) * ease(info.radius);
+      heat[y][x] += (target - heat[y][x]) * follow;
+    }
+    ripples.forEach(p => p.t += dt);
+    ripples = ripples.filter(p => p.t < 1.4);
+    return info;
+  }
+
+  function ripple(x, y) {
+    let v = 0;
+    for (const p of ripples) {
+      const d = Math.hypot(x - p.x, y - p.y), front = p.t * 9;
+      const a = Math.exp(-Math.pow(d - front, 2) / 2.4) * Math.sin(Math.PI * Math.min(1, p.t / 1.4));
+      if (a > v) v = a;
+    }
+    return v;
+  }
+
+  function draw(info) {
+    const pad = side * .03, cell = (side - pad * 2) / N;
+    const ink = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#000';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, side, side);
+    ctx.fillStyle = ink;
+    const breath = still ? .6 : info.radius, sweep = 1.2 + 6.6 * breath;
+    ctx.beginPath();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const cx = pad + x * cell + cell / 2, cy = pad + y * cell + cell / 2;
+      const rp = still ? 0 : ripple(x, y);
+      let rad;
+      if (pixels[y][x]) {
+        // The swell travels out from the centre: 16% screen to nearly solid.
+        const r = Math.hypot((x + .5) / N - centre.x, (y + .5) / N - centre.y) * N;
+        // On the exhale the ball melts from the rim inward; only a small
+        // core of large dots stays in the middle.
+        const local = ease((sweep - r) / 3 + .5);
+        rad = cell * Math.min(.5, .47 * local + rp * .08 * local);
+      } else {
+        const h = Math.max(heat[y][x], rp * .7);
+        rad = cell * h * .3;
+      }
+      if (rad < .15) continue;
+      ctx.moveTo(cx + rad, cy);
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+
+  function frame(now) {
+    const dt = Math.min(.05, (now - (last || now)) / 1000);
+    last = now;
+    draw(update(dt));
+    requestAnimationFrame(frame);
+  }
+
+  function fit() {
+    const s = Math.floor(Math.min(stage.clientWidth, stage.clientHeight));
+    if (s === side || s <= 0) return;
+    side = s; dpr = Math.min(3, devicePixelRatio || 1);
+    canvas.width = side * dpr; canvas.height = side * dpr;
+    canvas.style.width = canvas.style.height = side + 'px';
+  }
+
+  // Touch: tap or drag paints, starting on a dot lifts.
+  function cellAt(e) {
+    const b = canvas.getBoundingClientRect(), pad = side * .03, cell = (side - pad * 2) / N;
+    return { x:Math.floor((e.clientX - b.left - pad) / cell), y:Math.floor((e.clientY - b.top - pad) / cell) };
+  }
+  function paint(x, y) {
+    if (x < 0 || x >= N || y < 0 || y >= N) return;
+    const t = stroke === 'lift' ? 0 : 1;
+    if (pixels[y][x] === t) return;
+    pixels[y][x] = t; heat[y][x] = t;
+    marks++;
+    ripples.push({ x, y, t:0 });
+    if (ripples.length > 24) ripples.shift();
+  }
+  function line(a, b) {
+    let x = a.x, y = a.y;
+    const dx = Math.abs(b.x - x), dy = Math.abs(b.y - y), sx = x < b.x ? 1 : -1, sy = y < b.y ? 1 : -1;
+    let err = dx - dy;
+    for (let i = 0; i < 64; i++) {
+      paint(x, y);
+      if (x === b.x && y === b.y) break;
+      const e2 = 2 * err;
+      if (e2 > -dy) { err -= dy; x += sx; }
+      if (e2 < dx) { err += dx; y += sy; }
+    }
+  }
+  canvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    const c = cellAt(e);
+    const on = c.x >= 0 && c.x < N && c.y >= 0 && c.y < N && pixels[c.y][c.x];
+    stroke = on ? 'lift' : 'add'; strokeCell = c;
+    paint(c.x, c.y); hint();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!stroke) return;
+    const c = cellAt(e);
+    if (c.x === strokeCell.x && c.y === strokeCell.y) return;
+    line(strokeCell, c); strokeCell = c; hint();
+  });
+  ['pointerup', 'pointercancel'].forEach(t => canvas.addEventListener(t, () => { stroke = null; }));
+  document.addEventListener('gesturestart', e => e.preventDefault());
+
+  document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
+    [inhale, exhale] = b.dataset.r.split(',').map(Number);
+    elapsed = 0;
+    document.querySelectorAll('[data-r]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  }));
+  const mode = document.getElementById('mode');
+  mode.addEventListener('click', () => {
+    const night = document.body.classList.toggle('night');
+    mode.textContent = night ? 'Day' : 'Night';
+  });
+  document.getElementById('reset').addEventListener('click', reset);
+
+  new ResizeObserver(fit).observe(stage);
+  reset(); fit();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
