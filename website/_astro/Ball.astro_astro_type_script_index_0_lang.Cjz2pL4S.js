@@ -1,1 +1,0 @@
-import{t as e}from"./dotball.D7YbVeCD.js";function t(){document.querySelectorAll(`[data-dotball]`).forEach(t=>{if(t.dataset.ready)return;t.dataset.ready=`true`;let n=new e(t);t.dataset.dotball===`live`&&n.breathe(5,5)})}t(),document.addEventListener(`astro:page-load`,t);
