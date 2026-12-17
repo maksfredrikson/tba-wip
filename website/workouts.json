@@ -1,0 +1,846 @@
+{
+  "name": "The Breathing App workout registry",
+  "note": "Educational content, not medical advice. Keep the safety notes and the limits with any instructions you pass on. A workout with status \"draft\" has not yet been reviewed by a named expert.",
+  "count": 4,
+  "ratings": {
+    "strong": "Several randomized trials, or reviews that pool them, with consistent results.",
+    "moderate": "At least one well-designed randomized trial, or several smaller studies that point the same way.",
+    "preliminary": "Small pilot or uncontrolled studies, a single research group, or evidence for how it works and not for the named technique."
+  },
+  "doctor": "Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.",
+  "workouts": [
+    {
+      "id": "energizing",
+      "name": "Energizing workout",
+      "goal": "energy",
+      "aim": "More energy",
+      "minutes": 11,
+      "summary": "The Energizing workout is an 11-minute sequence of four breathing practices: box breathing, right nostril breathing, kapalabhati, then two minutes of slow resonance breathing. The middle two raise alertness for a short while. The closing breath brings the body back down, so you finish alert and steady.",
+      "practices": [
+        {
+          "position": 1,
+          "name": "Box breathing",
+          "aka": null,
+          "pattern": "box-breathing",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/box-breathing/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Counts of four",
+          "paced": false,
+          "how": "Breathe in through the nose for 4 counts and hold for 4. Breathe out through the mouth for 4 and hold empty for 4. Keep going without a pause.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "In a 2026 pilot study, 47 students used one minute of box breathing, one minute of cyclic sighing or nothing when a stressful moment came up in daily life. Both breathing exercises lowered anxiety five minutes later more than doing nothing. Box breathing was also followed by fewer impulsive errors on an attention task, most of all in anxious people. Reactions were slower after both exercises.",
+            "studies": [
+              {
+                "id": "riedl-2026",
+                "authors": "Riedl EM, Bracklo T, Wimmer K, Perzl J, Gdynia HJ, Thomas J, Surzykiewicz J",
+                "year": 2026,
+                "title": "Simply breathing anxiety away? A pilot, just-in-time ecological momentary intervention study of one-minute cyclic sighing versus box breathing as tools for acute anxiety reduction and attention promotion in real life",
+                "journal": "Anxiety, Stress, & Coping",
+                "url": "https://doi.org/10.1080/10615806.2026.2659809",
+                "people": "47 university students"
+              }
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "name": "Right nostril breathing",
+          "aka": "Surya Bhedana",
+          "pattern": "right-nostril",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/right-nostril/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Right nostril only",
+          "paced": true,
+          "how": "Close the left nostril with a finger. Breathe slowly and steadily in and out through the right nostril only.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "In a study of 20 people trained in yoga, nine rounds of right nostril breathing were followed by faster reaction times and by a rise in heart rate and blood pressure. Left nostril breathing moved heart rate and blood pressure the other way.",
+            "studies": [
+              {
+                "id": "bhavanani-2014",
+                "authors": "Bhavanani AB, Ramanathan M, Balaji R, Pushpa D",
+                "year": 2014,
+                "title": "Differential effects of uninostril and alternate nostril pranayamas on cardiovascular parameters and reaction time",
+                "journal": "International Journal of Yoga",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25035609/",
+                "people": "20 adults trained in yoga"
+              }
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "name": "Kapalabhati",
+          "aka": "Skull shining breath",
+          "pattern": "kapalabhati",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/kapalabhati/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "3 rounds of 20",
+          "paced": false,
+          "how": "Sit tall. Do 3 rounds of 20 short, sharp exhales through the nose, pumping the lower belly. The inhale happens by itself. Rest 30 to 45 seconds between rounds.",
+          "rule": "Never more than five rounds.",
+          "tip": "New to it? Start with rounds of 10, as the practice page teaches.",
+          "evidence": {
+            "rating": "preliminary",
+            "why": "Three small studies stand behind it. In 36 young adults, the brain's fast gamma rhythm rose more after kapalabhati than after quiet breath awareness. In 30 trained men, the P300, a brain response used as a marker of attention, came sooner. In 20 adults, answers on a memory task were more accurate right after the practice, and slower.",
+            "studies": [
+              {
+                "id": "budhi-2024",
+                "authors": "Budhi RB, Singh D, Goswami J, Manjunath NK, Vinchurkar S",
+                "year": 2024,
+                "title": "Influence of high-frequency yoga breathing (kapalabhati) on states changes in gamma oscillation",
+                "journal": "International Journal of Yoga",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39444665/",
+                "people": "36 adults aged 18 to 25"
+              },
+              {
+                "id": "joshi-2009",
+                "authors": "Joshi M, Telles S",
+                "year": 2009,
+                "title": "A nonrandomized non-naive comparative study of the effects of kapalabhati and breath awareness on event-related potentials in trained yoga practitioners",
+                "journal": "Journal of Alternative and Complementary Medicine",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19243275/",
+                "people": "30 men trained in yoga"
+              },
+              {
+                "id": "budhi-singh-2024",
+                "authors": "Budhi RB, Singh D",
+                "year": 2024,
+                "title": "The influence of kapalabhati on working memory and phasic heart rate variability",
+                "journal": "Cureus",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11194464/",
+                "people": "20 adults"
+              }
+            ]
+          }
+        },
+        {
+          "position": 4,
+          "name": "Resonance breathing",
+          "aka": "Closing breath",
+          "pattern": "resonance-5-5",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/resonance-5-5/",
+          "nearestPattern": null,
+          "minutes": 2,
+          "dose": "Equal in and out",
+          "paced": true,
+          "how": "Breathe slowly and evenly at about 5.5 to 6 breaths a minute, roughly 5 seconds in and 5 seconds out.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "This step settles the breath after the forceful part. Slow breathing is the best-studied practice here: a 2022 meta-analysis of 223 studies found that heart rate variability rises during it, right after a single session, and after weeks of practice.",
+            "studies": [
+              {
+                "id": "laborde-2022",
+                "authors": "Laborde S, Allen MS, Borges U, et al.",
+                "year": 2022,
+                "title": "Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis",
+                "journal": "Neuroscience & Biobehavioral Reviews",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+                "people": "223 studies"
+              },
+              {
+                "id": "lehrer-2014",
+                "authors": "Lehrer PM, Gevirtz R",
+                "year": 2014,
+                "title": "Heart rate variability biofeedback: how and why does it work?",
+                "journal": "Frontiers in Psychology",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/",
+                "people": "Review"
+              }
+            ]
+          }
+        }
+      ],
+      "sequence": [
+        "Box breathing opens the workout with a steady count of four that needs no warm-up. Right nostril breathing and kapalabhati do the activating, three minutes each.",
+        "The last two minutes are slow and even. They settle the breath after the forceful part, so the lift in alertness does not tip into restlessness. Eddie Stern's class sequences work the same way: kapalabhati is followed by a slow practice and a rest."
+      ],
+      "safety": [
+        {
+          "text": "Kapalabhati is forceful. Skip it, or ask a clinician first, if you are pregnant or have uncontrolled high blood pressure, a hernia, recent abdominal or eye surgery, glaucoma or a retinal condition, or epilepsy.",
+          "study": null
+        },
+        {
+          "text": "Take care with kapalabhati if you are prone to panic or anxiety attacks.",
+          "study": null
+        },
+        {
+          "text": "These cautions come from how forceful the technique is, and from one case report of a collapsed lung in a 29-year-old woman that her doctors put down to the practice. No trial has tested the safety of kapalabhati.",
+          "study": {
+            "id": "johnson-2004",
+            "authors": "Johnson DB, Tierney MJ, Sadighi PJ",
+            "year": 2004,
+            "title": "Kapalabhati pranayama: breath of fire or cause of pneumothorax? A case report",
+            "journal": "Chest",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15136413/",
+            "people": "Case report, one woman aged 29"
+          }
+        },
+        {
+          "text": "Stop and breathe normally if you feel dizzy or light-headed, or notice discomfort in the chest.",
+          "study": null
+        },
+        {
+          "text": "Right nostril breathing may raise blood pressure for a short time. Go gently if your blood pressure is high or you are prone to anxiety.",
+          "study": null
+        },
+        {
+          "text": "Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.",
+          "study": null
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long is the Energizing workout?",
+          "a": "About 11 minutes: three minutes each of box breathing, right nostril breathing and kapalabhati, then two minutes of slow resonance breathing."
+        },
+        {
+          "q": "Why does an energizing workout end with slow breathing?",
+          "a": "To settle the breath after the forceful part, so the lift in alertness does not overshoot. Two minutes of slow, even breathing do that."
+        },
+        {
+          "q": "Can I leave out kapalabhati?",
+          "a": "Yes. It is the one forceful practice of the four, and this page lists who should skip it. Go from right nostril breathing to the closing breath."
+        }
+      ],
+      "inApp": false,
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-17",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/workouts/energizing/"
+    },
+    {
+      "id": "calming",
+      "name": "Calming workout",
+      "goal": "calm",
+      "aim": "Calm",
+      "minutes": 16,
+      "summary": "The Calming workout is a 16-minute sequence for stress, tension or an anxious moment. It starts with belly breathing and two minutes of cyclic sighing, moves on to left nostril breathing and humming breath, and ends with five minutes of guided relaxation. Every step is gentle, and nothing is held or forced.",
+      "practices": [
+        {
+          "position": 1,
+          "name": "Belly breathing",
+          "aka": "Diaphragmatic breathing",
+          "pattern": null,
+          "patternUrl": null,
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Slow, into the belly",
+          "paced": true,
+          "how": "Put one hand on your chest and one on your belly. Breathe in slowly through the nose and let the belly rise while the chest stays still. Breathe out slowly and fully.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "strong",
+            "why": "A 2019 review found three studies of belly breathing. Stress fell in all three, and single studies also recorded lower cortisol and lower blood pressure. A 2023 meta-analysis of 12 randomized trials with 785 adults found that breathing practice lowered self-reported stress compared with control groups. Anxiety and low mood improved too.",
+            "studies": [
+              {
+                "id": "hopper-2019",
+                "authors": "Hopper SI, Murray SL, Ferrara LR, Singleton JK",
+                "year": 2019,
+                "title": "Effectiveness of diaphragmatic breathing for reducing physiological and psychological stress in adults: a quantitative systematic review",
+                "journal": "JBI Database of Systematic Reviews and Implementation Reports",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/31436595/",
+                "people": "Review of 3 studies"
+              },
+              {
+                "id": "fincham-2023",
+                "authors": "Fincham GW, Strauss C, Montero-Marin J, Cavanagh K",
+                "year": 2023,
+                "title": "Effect of breathwork on stress and mental health: a meta-analysis of randomised-controlled trials",
+                "journal": "Scientific Reports",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/",
+                "people": "12 trials, 785 adults"
+              }
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "name": "Cyclic sighing",
+          "aka": "Physiological sigh",
+          "pattern": "cyclic-sighing",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/cyclic-sighing/",
+          "nearestPattern": null,
+          "minutes": 2,
+          "dose": "Two inhales, one long exhale",
+          "paced": false,
+          "how": "Breathe in through the nose. Without breathing out, take a second, short top-up breath in through the nose. Then breathe out slowly and fully through the mouth. Repeat.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "strong",
+            "why": "In a 28-day trial with 108 people, five minutes of cyclic sighing a day gave a larger gain in positive mood and a larger drop in resting breathing rate than mindfulness meditation. In a pilot trial, four minutes of it in an x-ray waiting room was followed by less pain than a comparison activity.",
+            "studies": [
+              {
+                "id": "balban-2023",
+                "authors": "Balban MY, Neri E, Kogon MM, Weed L, Nouriani B, Jo B, Holl G, Zeitzer JM, Spiegel D, Huberman AD",
+                "year": 2023,
+                "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+                "journal": "Cell Reports Medicine",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+                "people": "108 adults"
+              },
+              {
+                "id": "hanley-2025",
+                "authors": "Hanley AW, Davis A, Worts P, Pratscher S",
+                "year": 2025,
+                "title": "Cyclic sighing in the clinic waiting room may decrease pain: results from a pilot randomized controlled trial",
+                "journal": "Journal of Behavioral Medicine",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39904867/",
+                "people": "Patients waiting for an x-ray"
+              }
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "name": "Left nostril breathing",
+          "aka": "Chandra Bhedana",
+          "pattern": "left-nostril",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/left-nostril/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Left nostril only",
+          "paced": true,
+          "how": "Close the right nostril with a finger. Breathe slowly and steadily in and out through the left nostril only.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "In a study of 20 people trained in yoga, heart rate and blood pressure were lower after nine rounds of left nostril breathing. After right nostril breathing they were higher.",
+            "studies": [
+              {
+                "id": "bhavanani-2014",
+                "authors": "Bhavanani AB, Ramanathan M, Balaji R, Pushpa D",
+                "year": 2014,
+                "title": "Differential effects of uninostril and alternate nostril pranayamas on cardiovascular parameters and reaction time",
+                "journal": "International Journal of Yoga",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25035609/",
+                "people": "20 adults trained in yoga"
+              }
+            ]
+          }
+        },
+        {
+          "position": 4,
+          "name": "Humming breath",
+          "aka": "Bhramari",
+          "pattern": "bhramari",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/bhramari/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Hum on the exhale",
+          "paced": false,
+          "how": "Close your eyes. Breathe in through the nose, then hum through a gentle exhale with the mouth closed. You can rest your fingertips lightly near the outer ears. Repeat.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "60 healthy adolescents were randomly assigned to humming breath or to normal breathing. After the session, heart rate and blood pressure were lower in the humming group. The comparison group showed no similar change.",
+            "studies": [
+              {
+                "id": "kuppusamy-2016",
+                "authors": "Kuppusamy M, Kamaldeen D, Pitani R, Amaldas J",
+                "year": 2016,
+                "title": "Immediate effects of bhramari pranayama on resting cardiovascular parameters in healthy adolescents",
+                "journal": "Journal of Clinical and Diagnostic Research",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948385/",
+                "people": "60 healthy adolescents"
+              }
+            ]
+          }
+        },
+        {
+          "position": 5,
+          "name": "Guided relaxation",
+          "aka": "Progressive muscle relaxation or imagery",
+          "pattern": null,
+          "patternUrl": null,
+          "nearestPattern": null,
+          "minutes": 5,
+          "dose": "Follow a recording",
+          "paced": false,
+          "how": "Follow a recording. One kind asks you to tense each large muscle group for 5 to 10 seconds and then let it go, working from head to toe. The other asks you to picture a calm scene while you breathe slowly.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "strong",
+            "why": "A 2024 review of 46 studies with more than 3,400 adults found that progressive muscle relaxation reduced stress, anxiety and depression. Sessions in trials are usually longer than five minutes. In one trial of a phone app for people with migraine, a session lasted about 11 minutes on average.",
+            "studies": [
+              {
+                "id": "khir-2024",
+                "authors": "Khir SM, Wan Mohd Yunus WMA, Mahmud N, et al.",
+                "year": 2024,
+                "title": "Efficacy of progressive muscle relaxation in adults for stress, anxiety, and depression: a systematic review",
+                "journal": "Psychology Research and Behavior Management",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/38322293/",
+                "people": "46 studies, more than 3,400 adults"
+              },
+              {
+                "id": "minen-2020",
+                "authors": "Minen MT, Adhikari S, Padikkala J, et al.",
+                "year": 2020,
+                "title": "Smartphone-delivered progressive muscle relaxation for the treatment of migraine in primary care: a randomized controlled trial",
+                "journal": "Headache",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/33200413/",
+                "people": "139 adults with migraine"
+              }
+            ]
+          }
+        }
+      ],
+      "sequence": [
+        "The workout starts with the breath you already have. Belly breathing only asks you to notice where the air goes. Cyclic sighing then lengthens the exhale, and the left nostril and humming practices slow things further.",
+        "It ends with five minutes of guided relaxation, where there is nothing left to do. Eddie Stern's classes close the same way, with a rest after the last breathing practice."
+      ],
+      "safety": [
+        {
+          "text": "These practices are low risk for most people.",
+          "study": null
+        },
+        {
+          "text": "In progressive muscle relaxation, leave out the tensing and only release if you have a recent muscle or joint injury, uncontrolled high blood pressure, or another reason to avoid straining.",
+          "study": null
+        },
+        {
+          "text": "Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.",
+          "study": null
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long is the Calming workout?",
+          "a": "About 16 minutes: three of belly breathing, two of cyclic sighing, three each of left nostril breathing and humming breath, and five of guided relaxation."
+        },
+        {
+          "q": "Do I have to tense my muscles in the guided relaxation?",
+          "a": "No. There is a release-only version: move your attention through the body and let each part go without tensing it first. Use it if you have a recent injury, uncontrolled high blood pressure, or another reason to avoid straining."
+        },
+        {
+          "q": "What is the physiological sigh?",
+          "a": "Another name for cyclic sighing: two breaths in through the nose, then one long breath out through the mouth."
+        }
+      ],
+      "inApp": false,
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-17",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/workouts/calming/"
+    },
+    {
+      "id": "focusing",
+      "name": "Focusing workout",
+      "goal": "focus",
+      "aim": "Focus",
+      "minutes": 13,
+      "summary": "The Focusing workout is a 13-minute sequence of four practices picked for their link to attention: slow resonance breathing, box breathing, alternate nostril breathing and breath counting. A count or a steady rhythm runs through all four. In this workout the inhale and the exhale stay equal.",
+      "practices": [
+        {
+          "position": 1,
+          "name": "Resonance breathing",
+          "aka": null,
+          "pattern": "resonance-5-5",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/resonance-5-5/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Equal in and out",
+          "paced": true,
+          "how": "Breathe slowly and evenly at about 5.5 to 6 breaths a minute, and settle into a steady rhythm.",
+          "rule": "Equal inhale and exhale only in this workout.",
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "A 2022 meta-analysis of 223 studies found that heart rate variability rises during slow breathing. A 2014 review explains why a pace near six breaths a minute gives the largest swings in heart rate, and lists the conditions where training at that pace has been tried.",
+            "studies": [
+              {
+                "id": "laborde-2022",
+                "authors": "Laborde S, Allen MS, Borges U, et al.",
+                "year": 2022,
+                "title": "Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis",
+                "journal": "Neuroscience & Biobehavioral Reviews",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+                "people": "223 studies"
+              },
+              {
+                "id": "lehrer-2014",
+                "authors": "Lehrer PM, Gevirtz R",
+                "year": 2014,
+                "title": "Heart rate variability biofeedback: how and why does it work?",
+                "journal": "Frontiers in Psychology",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/",
+                "people": "Review"
+              }
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "name": "Box breathing",
+          "aka": null,
+          "pattern": "box-breathing",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/box-breathing/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Counts of four",
+          "paced": false,
+          "how": "Breathe in for 4 counts and hold for 4. Breathe out for 4 and hold empty for 4. Keep going without a pause.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "In a 2026 pilot study with 47 students, one minute of box breathing in a stressful moment was followed by fewer impulsive errors on an attention task than doing nothing. The effect was stronger in anxious people. Reactions were also slower.",
+            "studies": [
+              {
+                "id": "riedl-2026",
+                "authors": "Riedl EM, Bracklo T, Wimmer K, Perzl J, Gdynia HJ, Thomas J, Surzykiewicz J",
+                "year": 2026,
+                "title": "Simply breathing anxiety away? A pilot, just-in-time ecological momentary intervention study of one-minute cyclic sighing versus box breathing as tools for acute anxiety reduction and attention promotion in real life",
+                "journal": "Anxiety, Stress, & Coping",
+                "url": "https://doi.org/10.1080/10615806.2026.2659809",
+                "people": "47 university students"
+              }
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "name": "Alternate nostril breathing",
+          "aka": "Nadi Shodhana",
+          "pattern": "alternate-nostril",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/alternate-nostril/",
+          "nearestPattern": null,
+          "minutes": 4,
+          "dose": "Switch sides each breath",
+          "paced": true,
+          "how": "Close the right nostril and breathe in through the left. Close the left and breathe out through the right, then breathe in through the right. Close the right and breathe out through the left. That is one round. Continue slowly.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "15 healthy men were tested on three days. After 15 minutes of alternate nostril breathing their blood pressure was lower and they finished a digit vigilance test faster. They were also faster after sitting quietly. A 2024 meta-analysis of six randomized trials with 525 people found blood pressure about 7 points lower systolic and 5 diastolic with the practice. Results varied widely between trials.",
+            "studies": [
+              {
+                "id": "telles-2017",
+                "authors": "Telles S, Verma S, Sharma SK, Gupta RK, Balkrishna A",
+                "year": 2017,
+                "title": "Alternate-nostril yoga breathing reduced blood pressure while increasing performance in a vigilance test",
+                "journal": "Medical Science Monitor Basic Research",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/29284770/",
+                "people": "15 healthy men"
+              },
+              {
+                "id": "nam-2024",
+                "authors": "Nam TG, Jeong H, Kim KH, Jang I",
+                "year": 2024,
+                "title": "Effectiveness of alternative nostril breathing on blood pressure: a systematic review and meta-analysis of randomized controlled trials",
+                "journal": "Complementary Medicine Research",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39008954/",
+                "people": "6 trials, 525 people"
+              }
+            ]
+          }
+        },
+        {
+          "position": 4,
+          "name": "Breath counting",
+          "aka": null,
+          "pattern": null,
+          "patternUrl": null,
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Count exhales 1 to 9",
+          "paced": false,
+          "how": "Silently count each exhale from 1 to 9, then start again at 1. If you lose count or notice your mind has wandered, note it and start again at 1.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "moderate",
+            "why": "Four studies with more than 400 people tested breath counting as a measure of mindfulness. In one of them, four weeks of counting practice improved mindfulness and reduced mind wandering compared with working memory training and with no training.",
+            "studies": [
+              {
+                "id": "levinson-2014",
+                "authors": "Levinson DB, Stoll EL, Kindy SD, Merry HL, Davidson RJ",
+                "year": 2014,
+                "title": "A mind you can count on: validating breath counting as a behavioral measure of mindfulness",
+                "journal": "Frontiers in Psychology",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25386148/",
+                "people": "4 studies, more than 400 people"
+              }
+            ]
+          }
+        }
+      ],
+      "sequence": [
+        "Three minutes of slow, even breathing come first and settle the body. Box breathing adds holds and a count. Alternate nostril breathing gets the longest slot, four minutes, and breath counting closes the workout with the plainest task of the four: count the exhales and notice when you drift.",
+        "The breath stays even from start to finish. Equal inhale and exhale is this workout's rule, and the longer exhale is kept for the Sleep workout. Eddie Stern's class sequence for focus also gives alternate nostril breathing the most time."
+      ],
+      "safety": [
+        {
+          "text": "All four practices are low risk for most people.",
+          "study": null
+        },
+        {
+          "text": "Keep the holds in box breathing comfortable. If you are pregnant or have a heart or lung condition, leave the holds out and breathe 4 in, 4 out.",
+          "study": null
+        },
+        {
+          "text": "Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.",
+          "study": null
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long is the Focusing workout?",
+          "a": "About 13 minutes: three of resonance breathing, three of box breathing, four of alternate nostril breathing and three of breath counting."
+        },
+        {
+          "q": "What do I do when I lose count?",
+          "a": "Note it and start again at 1. Do the same when you notice your mind has wandered."
+        },
+        {
+          "q": "Why is the breath even in this workout?",
+          "a": "Equal inhale and exhale is the rule for the Focusing workout. The longer exhale belongs to the Sleep workout."
+        }
+      ],
+      "inApp": false,
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-17",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/workouts/focusing/"
+    },
+    {
+      "id": "sleep",
+      "name": "Sleep workout",
+      "goal": "sleep",
+      "aim": "Better sleep",
+      "minutes": 17,
+      "summary": "The Sleep workout is a 17-minute wind-down of five gentle practices: rose breathing, left nostril breathing, humming breath, slow breathing with a longer exhale, and five minutes of guided relaxation. Nothing in it is fast or forceful. It closes with the practice that has the strongest sleep research of the five.",
+      "practices": [
+        {
+          "position": 1,
+          "name": "Rose breathing",
+          "aka": "Extended exhale with an image",
+          "pattern": null,
+          "patternUrl": null,
+          "nearestPattern": "extended-exhale-4-6",
+          "minutes": 3,
+          "dose": "Short in, long out",
+          "paced": false,
+          "how": "Breathe in slowly through the nose as if smelling a rose, for about 3 to 4 seconds. Breathe out slowly and fully through pursed lips as if blowing out a candle, for about 6 to 8 seconds.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "Rose breathing has not been studied under that name. It is a way to teach a slow breath with a long exhale. A 2022 meta-analysis of 223 studies found that heart rate variability rises during slow breathing, and a 2025 review of 13 studies in children and teenagers found less stress with slow belly breathing in most of them.",
+            "studies": [
+              {
+                "id": "laborde-2022",
+                "authors": "Laborde S, Allen MS, Borges U, et al.",
+                "year": 2022,
+                "title": "Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis",
+                "journal": "Neuroscience & Biobehavioral Reviews",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35623448/",
+                "people": "223 studies"
+              },
+              {
+                "id": "tsakona-2025",
+                "authors": "Tsakona P, Kitsatis I, Apostolou T, Papadopoulou O, Hristara-Papadopoulou A",
+                "year": 2025,
+                "title": "The effect of diaphragmatic breathing as a complementary therapeutic strategy in stress of children and teenagers 6-18 years old",
+                "journal": "Children",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/39857890/",
+                "people": "Review of 13 studies in children and teenagers"
+              }
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "name": "Left nostril breathing",
+          "aka": "Chandra Bhedana",
+          "pattern": "left-nostril",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/left-nostril/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Left nostril only",
+          "paced": true,
+          "how": "Close the right nostril with a finger. Breathe slowly and steadily in and out through the left nostril only.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "In a study of 20 people trained in yoga, heart rate and blood pressure were lower after nine rounds of left nostril breathing.",
+            "studies": [
+              {
+                "id": "bhavanani-2014",
+                "authors": "Bhavanani AB, Ramanathan M, Balaji R, Pushpa D",
+                "year": 2014,
+                "title": "Differential effects of uninostril and alternate nostril pranayamas on cardiovascular parameters and reaction time",
+                "journal": "International Journal of Yoga",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/25035609/",
+                "people": "20 adults trained in yoga"
+              }
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "name": "Humming breath",
+          "aka": "Bhramari",
+          "pattern": "bhramari",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/bhramari/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "Hum on the exhale",
+          "paced": false,
+          "how": "Close your eyes. Breathe in through the nose, then hum gently through a slow exhale with the mouth closed. Repeat.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "42 adults isolating at home with COVID-19 followed 20 minutes of humming breath online each day for 15 days. Their sleep quality improved, and so did their scores for stress, anxiety and depression. The study had no comparison group.",
+            "studies": [
+              {
+                "id": "jagadeesan-2022",
+                "authors": "Jagadeesan T, Archana R, Kannan R, et al.",
+                "year": 2022,
+                "title": "Effect of Bhramari pranayama intervention on stress, anxiety, depression and sleep quality among COVID 19 patients in home isolation",
+                "journal": "Journal of Ayurveda and Integrative Medicine",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35693195/",
+                "people": "42 adults with COVID-19, isolating at home"
+              }
+            ]
+          }
+        },
+        {
+          "position": 4,
+          "name": "Resonance breathing",
+          "aka": "Longer exhale",
+          "pattern": "extended-exhale-4-6",
+          "patternUrl": "https://maksfredrikson.github.io/tba-wip/website/patterns/extended-exhale-4-6/",
+          "nearestPattern": null,
+          "minutes": 3,
+          "dose": "4 in, 6 out",
+          "paced": true,
+          "how": "Breathe slowly with the exhale longer than the inhale: 4 seconds in and 6 out, or 5 in and 7 out.",
+          "rule": "Longer exhale only here: 4:6 or 5:7, never an equal count.",
+          "tip": null,
+          "evidence": {
+            "rating": "preliminary",
+            "why": "In a pilot trial, 69 family caregivers of people with cancer learned slow breathing at their own resonance pace with heart rate feedback. Half also practiced at home before bed. Sleep scores improved in both groups, and the rating of sleep quality improved more with the bedtime practice. The trial set each person's pace and reports no inhale to exhale ratio. The longer exhale is this workout's own rule.",
+            "studies": [
+              {
+                "id": "hasuo-2020",
+                "authors": "Hasuo H, Kanbara K, Fukunaga M",
+                "year": 2020,
+                "title": "Effect of heart rate variability biofeedback sessions with resonant frequency breathing on sleep: a pilot study among family caregivers of patients with cancer",
+                "journal": "Frontiers in Medicine",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7052296/",
+                "people": "69 family caregivers"
+              }
+            ]
+          }
+        },
+        {
+          "position": 5,
+          "name": "Guided relaxation",
+          "aka": "Progressive muscle relaxation or sleep imagery",
+          "pattern": null,
+          "patternUrl": null,
+          "nearestPattern": null,
+          "minutes": 5,
+          "dose": "Follow a recording",
+          "paced": false,
+          "how": "Follow a recorded body scan or a gentle tense-and-release sequence with slow breathing, until the body is fully at rest.",
+          "rule": null,
+          "tip": null,
+          "evidence": {
+            "rating": "strong",
+            "why": "A 2026 meta-analysis of 31 randomized trials with 2,277 patients found that progressive muscle relaxation improved sleep quality and lowered anxiety. The effect was large, and it varied a lot from trial to trial.",
+            "studies": [
+              {
+                "id": "donato-2026",
+                "authors": "Donato KO, Falcão L, Nishizima A, et al.",
+                "year": 2026,
+                "title": "Progressive muscle relaxation technique improves sleep quality and mental health: a systematic review and meta-analysis of randomized controlled trials",
+                "journal": "Journal of Psychosomatic Research",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41633054/",
+                "people": "31 trials, 2,277 patients"
+              }
+            ]
+          }
+        }
+      ],
+      "sequence": [
+        "Each step asks for less effort than the one before. Rose breathing starts with an image that is easy to follow. Left nostril breathing and humming breath slow the breath down. In the slow breathing step the exhale is longer than the inhale, 4 seconds in and 6 out.",
+        "Guided relaxation comes last and has the strongest sleep research of the five. In Eddie Stern's classes humming breath is taught with an exhale twice the length of the inhale, and practice ends with a rest."
+      ],
+      "safety": [
+        {
+          "text": "These practices are low risk for most people.",
+          "study": null
+        },
+        {
+          "text": "In the guided relaxation, the tensing can be left out. A release-only version works too.",
+          "study": null
+        },
+        {
+          "text": "Consult your doctor before starting a new breathing practice, especially if you are pregnant or have a heart, lung, eye, or blood pressure condition.",
+          "study": null
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long is the Sleep workout?",
+          "a": "About 17 minutes: three each of rose breathing, left nostril breathing, humming breath and slow breathing with a longer exhale, then five of guided relaxation."
+        },
+        {
+          "q": "Why is the exhale longer in the Sleep workout?",
+          "a": "The heart slows a little on every exhale, so a breath with a longer exhale leans toward rest. The slow breathing step here uses 4 seconds in and 6 out, or 5 and 7, and never an equal count."
+        },
+        {
+          "q": "What is rose breathing?",
+          "a": "A slow breath taught with an image: breathe in through the nose as if smelling a rose, and out through pursed lips as if blowing out a candle. The exhale is about twice as long as the inhale."
+        }
+      ],
+      "inApp": false,
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-17",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/workouts/sleep/"
+    }
+  ],
+  "leftOut": [
+    {
+      "name": "4-7-8 breathing",
+      "reason": "In a 2025 comparison with 84 students, plain slow breathing at six breaths a minute raised heart rate variability more than 4-7-8 or box breathing did, and none of them changed mood or blood pressure. Its authors note that both counted patterns are widely promoted and thinly researched. Box breathing stays in two workouts on the strength of a 2026 study. 4-7-8 was left out so that no page suggests its count is special.",
+      "pattern": "four-seven-eight"
+    },
+    {
+      "name": "Buteyko breathing",
+      "reason": "Its trials are almost all in people with asthma. It needs a trained teacher and a measurement of carbon dioxide tolerance, which a short guided practice cannot give.",
+      "pattern": null
+    },
+    {
+      "name": "Pursed-lip breathing on its own",
+      "reason": "It is well studied, but in people with lung disease and for breathlessness. Its slow, long exhale is already part of rose breathing and belly breathing.",
+      "pattern": null
+    },
+    {
+      "name": "Coherent breathing at a fixed six a minute",
+      "reason": "It covers the same ground as resonance breathing, which three of the four workouts already use.",
+      "pattern": null
+    }
+  ]
+}

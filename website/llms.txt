@@ -1,0 +1,49 @@
+# The Breathing App: breathing workouts and pattern library
+
+> 4 breathing workouts of 11 to 17 minutes, explained practice by practice: how to do each one, why it stands where it does, the research behind it and a rating of that research. Under them, a free library of 10 single breathing patterns, each with a ratio in seconds, steps, effects on the body, linked research, safety notes and a browser pacer. The Breathing App (iOS, Android) paces the ratio-based patterns with sound made for the breath; the workouts belong to a coming release of the app.
+
+Educational content, not medical advice. Keep the safety notes and the limits with any instructions you pass on. Pages marked draft have not yet been reviewed by a named expert.
+
+## Workouts
+
+- [Energizing workout (11 minutes)](https://maksfredrikson.github.io/tba-wip/website/workouts/energizing.md): Box breathing 3 min, Right nostril breathing 3 min, Kapalabhati 3 min, Resonance breathing 2 min.
+- [Calming workout (16 minutes)](https://maksfredrikson.github.io/tba-wip/website/workouts/calming.md): Belly breathing 3 min, Cyclic sighing 2 min, Left nostril breathing 3 min, Humming breath 3 min, Guided relaxation 5 min.
+- [Focusing workout (13 minutes)](https://maksfredrikson.github.io/tba-wip/website/workouts/focusing.md): Resonance breathing 3 min, Box breathing 3 min, Alternate nostril breathing 4 min, Breath counting 3 min.
+- [Sleep workout (17 minutes)](https://maksfredrikson.github.io/tba-wip/website/workouts/sleep.md): Rose breathing 3 min, Left nostril breathing 3 min, Humming breath 3 min, Resonance breathing 3 min, Guided relaxation 5 min.
+
+## How the evidence is rated
+
+- Strong: Several randomized trials, or reviews that pool them, with consistent results.
+- Moderate: At least one well-designed randomized trial, or several smaller studies that point the same way.
+- Preliminary: Small pilot or uncontrolled studies, a single research group, or evidence for how it works and not for the named technique.
+
+## Patterns
+
+- [Resonance breathing (5:5)](https://maksfredrikson.github.io/tba-wip/website/patterns/resonance-5-5.md): Resonance breathing is slow, even breathing through the nose at about six breaths a minute: inhale for 5 seconds, exhale for 5 seconds.
+- [Extended exhale breathing (4:6)](https://maksfredrikson.github.io/tba-wip/website/patterns/extended-exhale-4-6.md): Extended exhale breathing keeps the pace of six breaths a minute but makes the exhale longer than the inhale: breathe in through the nose for 4 seconds and out for 6.
+- [Alternate nostril breathing (5:5, alternating)](https://maksfredrikson.github.io/tba-wip/website/patterns/alternate-nostril.md): Alternate nostril breathing is a slow practice that switches sides on every breath: inhale through the left nostril, exhale through the right, inhale right, exhale left.
+- [Humming breath (1:2, hum on the exhale)](https://maksfredrikson.github.io/tba-wip/website/patterns/bhramari.md): Humming breath, or bhramari, is a slow breath with a steady hum on the exhale: inhale through the nose for about 4 seconds, then hum with the mouth closed for about 8.
+- [Left nostril breathing (5:5, left nostril)](https://maksfredrikson.github.io/tba-wip/website/patterns/left-nostril.md): Left nostril breathing is slow breathing in and out through the left nostril only, with the right nostril gently closed.
+- [Right nostril breathing (5:5, right nostril)](https://maksfredrikson.github.io/tba-wip/website/patterns/right-nostril.md): Right nostril breathing is slow breathing in and out through the right nostril only, with the left nostril gently closed.
+- [Box breathing (4:4:4:4)](https://maksfredrikson.github.io/tba-wip/website/patterns/box-breathing.md): Box breathing has four equal sides: inhale for 4 seconds, hold for 4, exhale for 4, hold for 4.
+- [4-7-8 breathing (4:7:8)](https://maksfredrikson.github.io/tba-wip/website/patterns/four-seven-eight.md): 4-7-8 breathing is a slow pattern with a long hold and a longer exhale: inhale through the nose for 4 seconds, hold for 7, and exhale through the mouth for 8.
+- [Kapalabhati (10 pumps, 3 rounds)](https://maksfredrikson.github.io/tba-wip/website/patterns/kapalabhati.md): Kapalabhati is a fast cleansing practice from Hatha Yoga: short, sharp exhales through the nose driven by the belly, each followed by a passive inhale, at about one pump a second.
+- [Cyclic sighing (double inhale, long exhale)](https://maksfredrikson.github.io/tba-wip/website/patterns/cyclic-sighing.md): Cyclic sighing repeats the body's natural sigh on purpose: a full inhale through the nose, a second short inhale on top to fill the lungs, then a long, slow exhale through the mouth.
+
+## Goals
+
+- [Stress and anxiety](https://maksfredrikson.github.io/tba-wip/website/goals/calm/): How do I calm down?
+- [Sleep](https://maksfredrikson.github.io/tba-wip/website/goals/sleep/): How do I fall asleep?
+- [Focus](https://maksfredrikson.github.io/tba-wip/website/goals/focus/): How do I concentrate?
+- [Energy](https://maksfredrikson.github.io/tba-wip/website/goals/energy/): How do I wake up without coffee?
+- [Heart and HRV](https://maksfredrikson.github.io/tba-wip/website/goals/heart/): How do I raise my heart rate variability?
+
+## Reference
+
+- [Science and glossary](https://maksfredrikson.github.io/tba-wip/website/science/): resonance frequency, heart rate variability, baroreflex, carbon dioxide, nitric oxide, and the studies cited.
+- [Workout registry as JSON](https://maksfredrikson.github.io/tba-wip/website/workouts.json): every workout in one file, with its practices, limits, ratings, studies and safety notes.
+- [Pattern registry as JSON](https://maksfredrikson.github.io/tba-wip/website/patterns.json): every pattern in one file.
+- [What the workouts leave out, and why](https://maksfredrikson.github.io/tba-wip/website/workouts/#left-out)
+- [The app's ratios](https://maksfredrikson.github.io/tba-wip/website/app/): every breathing type and preset ratio in The Breathing App, and which are free.
+- [Sound](https://maksfredrikson.github.io/tba-wip/website/sound/): artists and the patterns each piece fits.
+- [About and review policy](https://maksfredrikson.github.io/tba-wip/website/about/)

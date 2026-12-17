@@ -1,0 +1,1556 @@
+{
+  "name": "The Breathing App pattern registry",
+  "note": "Educational content, not medical advice. Keep safety notes with any instructions you pass on. A pattern with status \"draft\" has not yet been reviewed by a named expert.",
+  "count": 10,
+  "patterns": [
+    {
+      "id": "resonance-5-5",
+      "name": "Resonance breathing",
+      "aka": [
+        "Coherent breathing",
+        "5:5 breathing",
+        "Six breaths a minute"
+      ],
+      "sanskrit": null,
+      "group": "harmonizing",
+      "goals": [
+        "heart",
+        "calm",
+        "focus"
+      ],
+      "difficulty": "beginner",
+      "ratio": "5:5",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 5,
+          "via": "nose"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5,
+          "via": "nose"
+        }
+      ],
+      "cycleSeconds": 10,
+      "breathsPerMinute": 6,
+      "minutes": 10,
+      "summary": "Resonance breathing is slow, even breathing through the nose at about six breaths a minute: inhale for 5 seconds, exhale for 5 seconds. At this pace heart rate rises and falls in step with the breath, and heart rate variability is at its largest. In people with high blood pressure, one study measured lower pressure while they breathed this way.",
+      "steps": [
+        "Sit or lie down so the belly is free to move. Close your mouth and breathe through the nose.",
+        "Inhale gently for 5 seconds. Let the belly rise first, then the ribs.",
+        "Exhale for 5 seconds without pushing. Do not pause between breaths.",
+        "Keep the breath quiet and smaller than you think you need. Big breaths are not the goal.",
+        "Continue for 5 to 20 minutes. If 5 seconds feels long, start with 4:4 and build up."
+      ],
+      "body": [
+        {
+          "title": "Heart rate follows the breath",
+          "text": "Heart rate speeds up a little on each inhale and slows on each exhale. Near six breaths a minute this swing lines up with the body's blood pressure rhythm and becomes as large as it can be. That large, smooth swing is what a high heart rate variability reading reflects."
+        },
+        {
+          "title": "The baroreflex gets exercise",
+          "text": "The baroreflex is the loop that keeps blood pressure steady from beat to beat. Slow breathing works it harder on every breath, and two of the studies below measured higher baroreflex sensitivity during the practice."
+        },
+        {
+          "title": "Small breaths keep carbon dioxide level",
+          "text": "A slow breath that is also a big one can still blow off too much carbon dioxide, which narrows blood vessels and makes people light-headed. Keeping each breath small avoids that. It is the reason for step 4."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "20 people with high blood pressure and 26 without breathed at their own pace and at a set 6 breaths a minute. At 6 a minute, blood pressure in the hypertensive group read about 141/78 mm Hg, against 150/83 at their own pace. Baroreflex sensitivity rose in both groups.",
+          "study": {
+            "id": "joseph-2005",
+            "authors": "Joseph CN, Porta C, Casucci G, Casiraghi N, Maffeis M, Rossi M, Bernardi L",
+            "year": 2005,
+            "title": "Slow breathing improves arterial baroreflex sensitivity and decreases blood pressure in essential hypertension",
+            "journal": "Hypertension",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129818/",
+            "people": "20 adults with high blood pressure, 26 without"
+          }
+        },
+        {
+          "finding": "17 healthy adults new to yoga tried slow breathing at about 6 breaths a minute in several forms. An even inhale and exhale without ujjayi (throat constriction) gave the largest rise in baroreflex sensitivity. Oxygen saturation also improved.",
+          "study": {
+            "id": "mason-2013",
+            "authors": "Mason H, Vandoni M, Debarbieri G, Codrons E, Ugargol V, Bernardi L",
+            "year": 2013,
+            "title": "Cardiovascular and respiratory effect of yogic slow breathing in the yoga beginner: what is the best approach?",
+            "journal": "Evidence-Based Complementary and Alternative Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23710236/",
+            "people": "17 healthy adults new to yoga"
+          }
+        },
+        {
+          "finding": "A review of why breathing near 0.1 Hz, about six breaths a minute, produces the largest heart rate swings. It reports that taller people and men tend to resonate slightly slower. It also lists the conditions where training at this pace has been tried, and notes that few have much controlled research yet.",
+          "study": {
+            "id": "lehrer-2014",
+            "authors": "Lehrer PM, Gevirtz R",
+            "year": 2014,
+            "title": "Heart rate variability biofeedback: how and why does it work?",
+            "journal": "Frontiers in Psychology",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4104929/",
+            "people": "Review"
+          }
+        }
+      ],
+      "safety": [
+        "Suitable for most people. Stop and breathe normally if you feel dizzy or short of breath.",
+        "If you take medication for blood pressure or a heart condition, keep taking it. Slow breathing adds to medical care and does not replace it.",
+        "The pace that works best differs between people, usually between 4.5 and 6.5 breaths a minute. Comfort matters more than the exact count."
+      ],
+      "faq": [
+        {
+          "q": "How long should I do resonance breathing each day?",
+          "a": "Heart rate variability biofeedback programs typically ask for around 20 minutes a day, sometimes twice. A shorter daily session is a reasonable way to start."
+        },
+        {
+          "q": "Is resonance breathing the same as coherent breathing?",
+          "a": "They describe the same practice: slow, even breathing at roughly six breaths a minute. Resonance frequency is the exact pace at which a person's heart rate swings are largest, which can be measured with a heart rate sensor."
+        },
+        {
+          "q": "Should I breathe through my nose or mouth?",
+          "a": "Through the nose, in and out. Nasal breathing warms and filters the air and helps keep the breath small and quiet."
+        },
+        {
+          "q": "What is my personal resonance frequency?",
+          "a": "It is the breathing pace, usually between 4.5 and 6.5 breaths a minute, where your heart rate swings are largest. It tends to be a little slower in taller people. Without a sensor, 5:5 is a good starting point for most adults."
+        }
+      ],
+      "origin": "The practice comes from heart rate variability biofeedback research in the 1990s and 2000s. Slow, even breathing without holds also appears throughout the yoga tradition as a preparation for pranayama.",
+      "related": [
+        "extended-exhale-4-6",
+        "alternate-nostril",
+        "bhramari"
+      ],
+      "workouts": [
+        {
+          "id": "energizing",
+          "practice": 4,
+          "of": 4,
+          "minutes": 2
+        },
+        {
+          "id": "focusing",
+          "practice": 1,
+          "of": 4,
+          "minutes": 3
+        }
+      ],
+      "app": [
+        {
+          "type": "Resonance Breath",
+          "access": "free",
+          "shape": "Slow breathing with no holds.",
+          "ratios": [
+            "4:4",
+            "5:5",
+            "5.5:5.5",
+            "6:6"
+          ],
+          "setYourself": []
+        }
+      ],
+      "sounds": [
+        {
+          "id": "air",
+          "title": "Air",
+          "artist": "NTHNL",
+          "access": "free"
+        },
+        {
+          "id": "space",
+          "title": "Space",
+          "artist": "Maejor",
+          "access": "free"
+        }
+      ],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/resonance-5-5/"
+    },
+    {
+      "id": "extended-exhale-4-6",
+      "name": "Extended exhale breathing",
+      "aka": [
+        "4:6 breathing",
+        "Long exhale breathing"
+      ],
+      "sanskrit": null,
+      "group": "harmonizing",
+      "goals": [
+        "calm",
+        "sleep",
+        "heart"
+      ],
+      "difficulty": "beginner",
+      "ratio": "4:6",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 6,
+          "via": "nose"
+        }
+      ],
+      "cycleSeconds": 10,
+      "breathsPerMinute": 6,
+      "minutes": 10,
+      "summary": "Extended exhale breathing keeps the pace of six breaths a minute but makes the exhale longer than the inhale: breathe in through the nose for 4 seconds and out for 6. Heart rate slows each time you breathe out, so a longer exhale keeps it lower for more of each breath. Many people choose this pattern to wind down in the evening.",
+      "steps": [
+        "Sit or lie down comfortably and breathe through the nose.",
+        "Inhale for 4 seconds, letting the belly rise.",
+        "Exhale slowly for 6 seconds. Let the air leave; do not push it out.",
+        "Keep the breath soft and quiet. If you run out of air before 6, breathe in a little less.",
+        "Continue for 5 to 15 minutes."
+      ],
+      "body": [
+        {
+          "title": "The exhale is the slowing half",
+          "text": "The vagus nerve slows the heart mainly during exhalation. Spending more of each breath exhaling keeps heart rate lower for longer within every cycle."
+        },
+        {
+          "title": "Still six breaths a minute",
+          "text": "A 4:6 breath lasts 10 seconds, the same as 5:5, so the pace that makes heart rate swings largest is unchanged. In the one study below that compared an even breath with a longer exhale, both raised heart rate variability."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "In a first experiment with 30 adults, slow breathing raised heart rate variability whether the exhale matched the inhale or ran longer. In a second, 56 students either did two minutes of longer-exhale breathing or waited before a decision task. Stress did not rise in the breathing group, and they gave more correct answers.",
+          "study": {
+            "id": "decouck-2019",
+            "authors": "De Couck M, Caers R, Musch L, Fliegauf J, Giangreco A, Gidron Y",
+            "year": 2019,
+            "title": "How breathing can help you make better decisions: two studies on the effects of breathing patterns on heart rate variability and decision-making in business cases",
+            "journal": "International Journal of Psychophysiology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30826382/",
+            "people": "30 adults, then 56 students"
+          }
+        },
+        {
+          "finding": "20 people with high blood pressure and 26 without breathed at 6 breaths a minute, the pace this pattern keeps. Blood pressure in the hypertensive group read about 141/78 mm Hg, against 150/83 at their own pace. The study set the pace and did not test a 4:6 split.",
+          "study": {
+            "id": "joseph-2005",
+            "authors": "Joseph CN, Porta C, Casucci G, Casiraghi N, Maffeis M, Rossi M, Bernardi L",
+            "year": 2005,
+            "title": "Slow breathing improves arterial baroreflex sensitivity and decreases blood pressure in essential hypertension",
+            "journal": "Hypertension",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16129818/",
+            "people": "20 adults with high blood pressure, 26 without"
+          }
+        }
+      ],
+      "safety": [
+        "Suitable for most people. If lengthening the exhale makes you feel short of air, go back to an even 4:4 and build up slowly.",
+        "Do not strain to reach the count. A comfortable 3:5 keeps the same proportion."
+      ],
+      "faq": [
+        {
+          "q": "Is 4:6 better than 5:5?",
+          "a": "Neither is better for everyone. Both run at six breaths a minute, and in the one study that compared the two shapes both raised heart rate variability. People who want to wind down often prefer 4:6. 5:5 feels more neutral and is easier to hold for long sessions."
+        },
+        {
+          "q": "Can I do 4:6 breathing in bed?",
+          "a": "Yes. Lying down with eyes closed, 5 to 10 minutes of 4:6 is a common way to prepare for sleep."
+        },
+        {
+          "q": "How quickly does it work?",
+          "a": "One study measured a difference after two minutes. Students who did two minutes of longer-exhale breathing before a task did not show the rise in stress that a waiting group did."
+        }
+      ],
+      "origin": null,
+      "related": [
+        "resonance-5-5",
+        "four-seven-eight",
+        "bhramari"
+      ],
+      "workouts": [
+        {
+          "id": "sleep",
+          "practice": 4,
+          "of": 5,
+          "minutes": 3
+        }
+      ],
+      "app": [
+        {
+          "type": "Resonance Breath",
+          "access": "free",
+          "shape": "Slow breathing with no holds.",
+          "ratios": [
+            "4:6",
+            "5:7"
+          ],
+          "setYourself": []
+        },
+        {
+          "type": "Calming Breath",
+          "access": "premium",
+          "shape": "An exhale twice as long as the inhale, with no holds (1:2).",
+          "ratios": [
+            "4:8",
+            "6:12",
+            "8:16",
+            "10:20"
+          ],
+          "setYourself": []
+        }
+      ],
+      "sounds": [
+        {
+          "id": "air",
+          "title": "Air",
+          "artist": "NTHNL",
+          "access": "premium"
+        },
+        {
+          "id": "space",
+          "title": "Space",
+          "artist": "Maejor",
+          "access": "premium"
+        }
+      ],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/extended-exhale-4-6/"
+    },
+    {
+      "id": "alternate-nostril",
+      "name": "Alternate nostril breathing",
+      "aka": [
+        "Nadi shodhana",
+        "Nadi shuddhi",
+        "Anuloma viloma"
+      ],
+      "sanskrit": "Nadi shodhana",
+      "group": "purifying",
+      "goals": [
+        "calm",
+        "focus"
+      ],
+      "difficulty": "beginner",
+      "ratio": "5:5, alternating",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 5,
+          "via": "left nostril"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5,
+          "via": "right nostril",
+          "cue": "Switch. Out through the right"
+        },
+        {
+          "kind": "inhale",
+          "seconds": 5,
+          "via": "right nostril"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5,
+          "via": "left nostril",
+          "cue": "Switch. Out through the left"
+        }
+      ],
+      "cycleSeconds": 20,
+      "breathsPerMinute": 6,
+      "minutes": 10,
+      "summary": "Alternate nostril breathing is a slow practice that switches sides on every breath: inhale through the left nostril, exhale through the right, inhale right, exhale left. This version runs at about six breaths a minute with no breath holding. The yoga tradition uses it to balance and steady the mind, and the research on it so far is small.",
+      "steps": [
+        "Sit upright. Use the right hand: thumb for the right nostril, ring finger for the left.",
+        "Close the right nostril and inhale through the left for 5 seconds.",
+        "Close the left nostril, open the right, and exhale through the right for 5 seconds.",
+        "Inhale through the right for 5 seconds.",
+        "Close the right, open the left, and exhale through the left for 5 seconds. That is one round.",
+        "Continue for 5 to 10 minutes. Finish on an exhale through the left."
+      ],
+      "body": [
+        {
+          "title": "Slow breathing with a task",
+          "text": "At 5 seconds a phase the pace matches resonance breathing: six breaths a minute. Switching sides adds a light task for attention, which many people find makes it easier to stay with the breath."
+        },
+        {
+          "title": "Both sides get equal time",
+          "text": "Each nostril takes one inhale and one exhale per round. In the single nostril research the left side goes with rest and the right with arousal. Here neither side leads."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "A pilot study with 11 healthy men. Six practiced alternate nostril breathing with breath holds, about 6 seconds a phase, for 20 minutes twice a day; five did not. After a week, galvanic skin resistance had changed only in the practice group, which the authors read as lower sympathetic tone. Blood pressure and lung function did not change significantly. The practice in the study included holds, which this version leaves out.",
+          "study": {
+            "id": "turankar-2013",
+            "authors": "Turankar AV, Jain S, Patel SB, Sinha SR, Joshi AD, Vallish BN, et al.",
+            "year": 2013,
+            "title": "Effects of slow breathing exercise on cardiovascular functions, pulmonary functions & galvanic skin resistance in healthy human volunteers: a pilot study",
+            "journal": "Indian Journal of Medical Research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3734683/",
+            "people": "11 healthy men"
+          }
+        }
+      ],
+      "safety": [
+        "This version has no breath holding and suits beginners. Versions with long holds should be learned from a teacher.",
+        "With a cold or blocked nose, wait until both sides are clear."
+      ],
+      "faq": [
+        {
+          "q": "Which nostril do I start with?",
+          "a": "Traditionally you begin by inhaling through the left nostril and end by exhaling through the left."
+        },
+        {
+          "q": "Do I need to hold my breath?",
+          "a": "No. The basic practice has no holds. Ratios with retention belong to later stages of pranayama."
+        },
+        {
+          "q": "How is it different from single nostril breathing?",
+          "a": "Single nostril breathing stays on one side, to cool or to stimulate. Alternate nostril breathing gives both sides equal time."
+        }
+      ],
+      "origin": "Nadi shodhana means cleansing of the channels. The Hatha Yoga Pradipika teaches alternate nostril breathing, with breath holds, as the practice that clears the channels before the other pranayamas.",
+      "related": [
+        "left-nostril",
+        "right-nostril",
+        "resonance-5-5"
+      ],
+      "workouts": [
+        {
+          "id": "focusing",
+          "practice": 3,
+          "of": 4,
+          "minutes": 4
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/alternate-nostril/"
+    },
+    {
+      "id": "bhramari",
+      "name": "Humming breath",
+      "aka": [
+        "Bhramari",
+        "Bee breath",
+        "Humming bee breath"
+      ],
+      "sanskrit": "Bhramari",
+      "group": "harmonizing",
+      "goals": [
+        "calm",
+        "sleep"
+      ],
+      "difficulty": "beginner",
+      "ratio": "1:2, hum on the exhale",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 8,
+          "via": "nose",
+          "cue": "Hum"
+        }
+      ],
+      "cycleSeconds": 12,
+      "breathsPerMinute": 5,
+      "minutes": 5,
+      "summary": "Humming breath, or bhramari, is a slow breath with a steady hum on the exhale: inhale through the nose for about 4 seconds, then hum with the mouth closed for about 8. The long, voiced exhale slows the breath to around five breaths a minute. In one study, humming raised nitric oxide in the nose about 15-fold compared with a quiet exhale.",
+      "steps": [
+        "Sit comfortably with the lips closed and teeth slightly apart.",
+        "Inhale through the nose for about 4 seconds.",
+        "Exhale slowly while humming a steady, low note, like the letter M, for about 8 seconds.",
+        "Feel the vibration in the face and skull. Keep the volume gentle.",
+        "Repeat for 5 rounds, then breathe quietly for a few minutes before another set."
+      ],
+      "body": [
+        {
+          "title": "A built-in long exhale",
+          "text": "It is hard to hum quickly. The sound stretches the exhale to about twice the inhale without much counting, which brings the breath down to around five breaths a minute."
+        },
+        {
+          "title": "Nitric oxide in the nose",
+          "text": "The sinuses produce nitric oxide, a gas that widens blood vessels and airways. Humming moves air between the sinuses and the nose and releases far more of it than a quiet exhale. The peak gets smaller with each hum in a row and is back to full after about three minutes of quiet breathing."
+        },
+        {
+          "title": "What the heart does",
+          "text": "Two small studies measured at different moments and found different things. While 16 adults hummed, heart rate went up and the calming high-frequency band of heart rate variability went down, and both returned to baseline afterwards. In 30 adolescents measured after a session, heart rate and blood pressure were lower than before."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "In ten healthy people, nitric oxide measured at the nose was about 15 times higher during humming than during a quiet exhale at the same flow.",
+          "study": {
+            "id": "weitzberg-2002",
+            "authors": "Weitzberg E, Lundberg JO",
+            "year": 2002,
+            "title": "Humming greatly increases nasal nitric oxide",
+            "journal": "American Journal of Respiratory and Critical Care Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12119224/",
+            "people": "10 healthy volunteers"
+          }
+        },
+        {
+          "finding": "In ten healthy people the nitric oxide peak fell step by step over repeated hums and recovered completely after three minutes of silence.",
+          "study": {
+            "id": "maniscalco-2003",
+            "authors": "Maniscalco M, Weitzberg E, Sundberg J, Sofia M, Lundberg JO",
+            "year": 2003,
+            "title": "Assessment of nasal and sinus nitric oxide output using single-breath humming exhalations",
+            "journal": "European Respiratory Journal",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12952268/",
+            "people": "10 healthy volunteers"
+          }
+        },
+        {
+          "finding": "16 healthy volunteers did five minutes of bhramari. During the practice heart rate and the low-frequency band of heart rate variability rose and the high-frequency band fell. All returned to baseline afterwards. The authors read this as parasympathetic withdrawal while humming.",
+          "study": {
+            "id": "nivethitha-2017",
+            "authors": "Nivethitha L, Manjunath NK, Mooventhan A",
+            "year": 2017,
+            "title": "Heart rate variability changes during and after the practice of bhramari pranayama",
+            "journal": "International Journal of Yoga",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5433120/",
+            "people": "16 healthy volunteers"
+          }
+        },
+        {
+          "finding": "60 healthy adolescents were randomly assigned to bhramari or to normal breathing. After the session the bhramari group's heart rate had fallen from about 77 to 73 beats a minute and blood pressure was lower. The control group showed no comparable change.",
+          "study": {
+            "id": "kuppusamy-2016",
+            "authors": "Kuppusamy M, Kamaldeen D, Pitani R, Amaldas J",
+            "year": 2016,
+            "title": "Immediate effects of bhramari pranayama on resting cardiovascular parameters in healthy adolescents",
+            "journal": "Journal of Clinical and Diagnostic Research",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4948385/",
+            "people": "60 healthy adolescents"
+          }
+        }
+      ],
+      "safety": [
+        "Suitable for most people. Keep the hum soft; loud humming can irritate the throat.",
+        "Skip it with an active ear infection.",
+        "The traditional version closes the ears with the fingers. That is optional."
+      ],
+      "faq": [
+        {
+          "q": "Why does humming feel calming?",
+          "a": "It makes the exhale long and slow, and it gives you a sound and a vibration to attend to. The research on the heart is mixed: one study found heart rate up while people hummed, another found it lower after the session."
+        },
+        {
+          "q": "How many rounds of bhramari should I do?",
+          "a": "Five rounds is a common starting point. Then rest. In one study the nitric oxide released by humming was back to full after three minutes of quiet breathing."
+        },
+        {
+          "q": "Can I do it lying down?",
+          "a": "Yes. Many people use it before sleep."
+        }
+      ],
+      "origin": "Bhramari is named after the black bee. The Hatha Yoga Pradipika describes the sound of a male bee on the inhale and a female bee on the exhale.",
+      "related": [
+        "extended-exhale-4-6",
+        "resonance-5-5",
+        "left-nostril"
+      ],
+      "workouts": [
+        {
+          "id": "calming",
+          "practice": 4,
+          "of": 5,
+          "minutes": 3
+        },
+        {
+          "id": "sleep",
+          "practice": 3,
+          "of": 5,
+          "minutes": 3
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/bhramari/"
+    },
+    {
+      "id": "left-nostril",
+      "name": "Left nostril breathing",
+      "aka": [
+        "Chandra anuloma viloma",
+        "Single nostril breathing, left"
+      ],
+      "sanskrit": "Chandra anuloma viloma",
+      "group": "cooling",
+      "goals": [
+        "calm",
+        "sleep"
+      ],
+      "difficulty": "beginner",
+      "ratio": "5:5, left nostril",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 5,
+          "via": "left nostril"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5,
+          "via": "left nostril"
+        }
+      ],
+      "cycleSeconds": 10,
+      "breathsPerMinute": 6,
+      "minutes": 5,
+      "summary": "Left nostril breathing is slow breathing in and out through the left nostril only, with the right nostril gently closed. The yoga tradition counts it among the cooling practices and uses it to settle before rest. In a six-week study of an hour's daily practice, it was followed by lower heart rate and blood pressure.",
+      "steps": [
+        "Sit upright. Rest your left hand on your knee.",
+        "Close the right nostril lightly with your right thumb. Do not press hard or bend the nose.",
+        "Inhale through the left nostril for 5 seconds.",
+        "Exhale through the left nostril for 5 seconds.",
+        "Continue for 2 to 5 minutes, then release the hand and breathe through both nostrils."
+      ],
+      "body": [
+        {
+          "title": "The two nostrils take turns",
+          "text": "Airflow shifts from one nostril to the other every few hours. This nasal cycle is run by the autonomic nervous system, the same system that sets heart rate and blood pressure."
+        },
+        {
+          "title": "Left goes with rest",
+          "text": "In the study below, slow breathing through the left nostril shifted the balance toward parasympathetic activity. Breathing through the right did the opposite."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "85 students aged 17 to 21 were split into left nostril, right nostril and control groups. The practice groups breathed slowly through one nostril for an hour a day over six weeks. The left nostril group ended with lower heart rate and blood pressure and higher vagal measures of heart rate variability. The right nostril group moved the other way.",
+          "study": {
+            "id": "pal-2014",
+            "authors": "Pal GK, Agarwal A, Karthik S, Pal P, Nanda N",
+            "year": 2014,
+            "title": "Slow yogic breathing through right and left nostril influences sympathovagal balance, heart rate variability, and cardiovascular risks in young adults",
+            "journal": "North American Journal of Medical Sciences",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3978938/",
+            "people": "85 students aged 17 to 21"
+          }
+        }
+      ],
+      "safety": [
+        "If the left nostril is blocked, do not force air through it. Use resonance breathing through both nostrils instead.",
+        "Keep the pressure on the closed nostril light."
+      ],
+      "faq": [
+        {
+          "q": "What does left nostril breathing do?",
+          "a": "In the main study, six weeks of daily practice was followed by lower resting heart rate and blood pressure and a shift toward parasympathetic activity. That study used an hour a day, far more than the few minutes suggested here."
+        },
+        {
+          "q": "How long should I breathe through the left nostril?",
+          "a": "Two to five minutes is a typical short practice, often before sleep or before a longer sitting."
+        }
+      ],
+      "origin": "In Hatha Yoga the left nostril is linked with ida nadi and the moon (chandra), and breathing through it is described as cooling.",
+      "related": [
+        "right-nostril",
+        "alternate-nostril",
+        "extended-exhale-4-6"
+      ],
+      "workouts": [
+        {
+          "id": "calming",
+          "practice": 3,
+          "of": 5,
+          "minutes": 3
+        },
+        {
+          "id": "sleep",
+          "practice": 2,
+          "of": 5,
+          "minutes": 3
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/left-nostril/"
+    },
+    {
+      "id": "right-nostril",
+      "name": "Right nostril breathing",
+      "aka": [
+        "Surya anuloma viloma",
+        "Single nostril breathing, right"
+      ],
+      "sanskrit": "Surya anuloma viloma",
+      "group": "stimulating",
+      "goals": [
+        "energy"
+      ],
+      "difficulty": "beginner",
+      "ratio": "5:5, right nostril",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 5,
+          "via": "right nostril"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 5,
+          "via": "right nostril"
+        }
+      ],
+      "cycleSeconds": 10,
+      "breathsPerMinute": 6,
+      "minutes": 3,
+      "summary": "Right nostril breathing is slow breathing in and out through the right nostril only, with the left nostril gently closed. The yoga tradition treats it as a warming, stimulating practice. In a six-week study of an hour's daily practice it was followed by higher heart rate and blood pressure, so this version is kept to two or three minutes.",
+      "steps": [
+        "Sit upright. Rest your right hand on your knee.",
+        "Close the left nostril lightly with your left thumb or ring finger.",
+        "Inhale through the right nostril for 5 seconds.",
+        "Exhale through the right nostril for 5 seconds.",
+        "Continue for 2 to 3 minutes, then breathe through both nostrils."
+      ],
+      "body": [
+        {
+          "title": "Right goes with arousal",
+          "text": "In the study below, slow breathing through the right nostril shifted the balance toward sympathetic activity, and heart rate and blood pressure went up. Breathing through the left nostril did the opposite."
+        },
+        {
+          "title": "A small dose",
+          "text": "The study used an hour a day for six weeks, and its authors warn that long practice of right nostril breathing could raise cardiovascular risk. Two or three minutes is the dose suggested here."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "85 students aged 17 to 21 were split into right nostril, left nostril and control groups. After six weeks of an hour a day, the right nostril group had higher heart rate and blood pressure and a shift toward sympathetic activity. The authors warn that long-term practice at this dose could put cardiovascular health at risk.",
+          "study": {
+            "id": "pal-2014",
+            "authors": "Pal GK, Agarwal A, Karthik S, Pal P, Nanda N",
+            "year": 2014,
+            "title": "Slow yogic breathing through right and left nostril influences sympathovagal balance, heart rate variability, and cardiovascular risks in young adults",
+            "journal": "North American Journal of Medical Sciences",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3978938/",
+            "people": "85 students aged 17 to 21"
+          }
+        }
+      ],
+      "safety": [
+        "Keep it short. The one study of long daily practice, an hour a day for six weeks, found higher resting heart rate and blood pressure.",
+        "If you have high blood pressure or a heart condition, choose left nostril or resonance breathing instead.",
+        "Avoid it in the evening if you have trouble falling asleep.",
+        "If the right nostril is blocked, do not force it."
+      ],
+      "faq": [
+        {
+          "q": "Does right nostril breathing give you energy?",
+          "a": "The tradition uses it as a stimulating practice. The research measures the body's side of that: a shift toward sympathetic activity, with higher heart rate and blood pressure after weeks of long daily practice. It has not measured how alert people feel after a few minutes."
+        },
+        {
+          "q": "When should I avoid it?",
+          "a": "Before bed, and if you have high blood pressure or a heart condition."
+        }
+      ],
+      "origin": "In Hatha Yoga the right nostril is linked with pingala nadi and the sun (surya). Surya bhedana, one of the classical kumbhakas in the Hatha Yoga Pradipika, is a related practice: inhale through the right, hold, and exhale through the left.",
+      "related": [
+        "left-nostril",
+        "alternate-nostril",
+        "kapalabhati"
+      ],
+      "workouts": [
+        {
+          "id": "energizing",
+          "practice": 2,
+          "of": 4,
+          "minutes": 3
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/right-nostril/"
+    },
+    {
+      "id": "box-breathing",
+      "name": "Box breathing",
+      "aka": [
+        "Square breathing",
+        "4-4-4-4 breathing",
+        "Four-square breathing"
+      ],
+      "sanskrit": null,
+      "group": "modern",
+      "goals": [
+        "focus",
+        "calm"
+      ],
+      "difficulty": "beginner",
+      "ratio": "4:4:4:4",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "hold",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "hold",
+          "seconds": 4,
+          "via": "nose"
+        }
+      ],
+      "cycleSeconds": 16,
+      "breathsPerMinute": 3.8,
+      "minutes": 5,
+      "summary": "Box breathing has four equal sides: inhale for 4 seconds, hold for 4, exhale for 4, hold for 4. The even count and the two short holds slow the breath to under four cycles a minute and give attention a simple structure to follow, which is why it is taught for staying steady under pressure.",
+      "steps": [
+        "Sit upright and breathe through the nose.",
+        "Inhale for 4 seconds.",
+        "Hold the breath in for 4 seconds with the throat relaxed.",
+        "Exhale for 4 seconds.",
+        "Hold the breath out for 4 seconds. That is one box.",
+        "Continue for 3 to 5 minutes."
+      ],
+      "body": [
+        {
+          "title": "Slow by design",
+          "text": "One box takes 16 seconds, under four breaths a minute. That is slower than resonance breathing, so the holds should stay easy. If you feel air hunger, shorten every side to 3 seconds."
+        },
+        {
+          "title": "Counting holds attention",
+          "text": "Four equal counts are simple to remember under stress, and counting gives the mind one thing to do for the length of the practice."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "108 people did five minutes a day for 28 days of box breathing, cyclic sighing, cyclic hyperventilation or mindfulness meditation. Every group reported better mood and less anxiety. Only cyclic sighing differed significantly from mindfulness, on positive mood. Box breathing did not. The trial set each person's count between 3 and 10 seconds a side.",
+          "study": {
+            "id": "balban-2023",
+            "authors": "Balban MY, Neri E, Kogon MM, Weed L, Nouriani B, Jo B, Holl G, Zeitzer JM, Spiegel D, Huberman AD",
+            "year": 2023,
+            "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+            "journal": "Cell Reports Medicine",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+            "people": "108 adults"
+          }
+        }
+      ],
+      "safety": [
+        "Keep the holds comfortable. Straining on a hold defeats the purpose.",
+        "If you are pregnant or have a heart or lung condition, skip the holds and use even 4:4 breathing."
+      ],
+      "faq": [
+        {
+          "q": "Does box breathing work for anxiety?",
+          "a": "In a 28-day trial of five minutes a day, people doing box breathing reported less anxiety and better mood. So did the group doing mindfulness meditation, and the difference between the two was not significant."
+        },
+        {
+          "q": "How long should I do box breathing?",
+          "a": "Three to five minutes is typical. Four boxes take about one minute."
+        },
+        {
+          "q": "Can I change the count?",
+          "a": "Yes. Keep the four sides equal: 3-3-3-3 if 4 is hard, 5-5-5-5 once it is easy."
+        }
+      ],
+      "origin": "Equal-count breathing is called sama vritti in yoga. The four-sided version with holds became widely known through military and first-responder training.",
+      "related": [
+        "resonance-5-5",
+        "four-seven-eight",
+        "cyclic-sighing"
+      ],
+      "workouts": [
+        {
+          "id": "energizing",
+          "practice": 1,
+          "of": 4,
+          "minutes": 3
+        },
+        {
+          "id": "focusing",
+          "practice": 2,
+          "of": 4,
+          "minutes": 3
+        }
+      ],
+      "app": [
+        {
+          "type": "Focusing Breath",
+          "access": "premium",
+          "shape": "Inhale, hold, exhale and hold, all the same length (1:1:1:1).",
+          "ratios": [
+            "4:4:4:4",
+            "6:6:6:6",
+            "8:8:8:8",
+            "10:10:10:10"
+          ],
+          "setYourself": []
+        }
+      ],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/box-breathing/"
+    },
+    {
+      "id": "four-seven-eight",
+      "name": "4-7-8 breathing",
+      "aka": [
+        "Relaxing breath"
+      ],
+      "sanskrit": null,
+      "group": "modern",
+      "goals": [
+        "sleep",
+        "calm"
+      ],
+      "difficulty": "intermediate",
+      "ratio": "4:7:8",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 4,
+          "via": "nose"
+        },
+        {
+          "kind": "hold",
+          "seconds": 7,
+          "via": "nose"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 8,
+          "via": "mouth"
+        }
+      ],
+      "cycleSeconds": 19,
+      "breathsPerMinute": 3.2,
+      "minutes": 2,
+      "summary": "4-7-8 breathing is a slow pattern with a long hold and a longer exhale: inhale through the nose for 4 seconds, hold for 7, and exhale through the mouth for 8. One cycle takes 19 seconds, about three breaths a minute. It is usually done for only four to eight cycles, most often before sleep.",
+      "steps": [
+        "Sit or lie down. Rest the tip of the tongue behind the upper front teeth.",
+        "Exhale fully through the mouth.",
+        "Inhale quietly through the nose for 4 seconds.",
+        "Hold the breath for 7 seconds.",
+        "Exhale through the mouth for 8 seconds, with a soft whoosh.",
+        "Repeat for 4 cycles. Build up to 8 cycles over a few weeks."
+      ],
+      "body": [
+        {
+          "title": "Very slow, with a long exhale",
+          "text": "At about three breaths a minute this is one of the slowest common patterns. Heart rate slows on the exhale, and here the exhale is twice as long as the inhale."
+        },
+        {
+          "title": "The hold is the hard part",
+          "text": "Carbon dioxide builds up a little during the 7-second hold. Some people feel that as air hunger, which is one reason the pattern is kept to a few cycles."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "43 healthy adults aged 19 to 25, 22 of them short sleepers, did three sets of six cycles of 4-7-8 lying down. Heart rate and systolic blood pressure fell in both groups, and several heart rate variability measures changed. The authors suggest the gains are larger with adequate sleep.",
+          "study": {
+            "id": "vierra-2022",
+            "authors": "Vierra J, Boonla O, Prasertsri P",
+            "year": 2022,
+            "title": "Effects of sleep deprivation and 4-7-8 breathing control on heart rate variability, blood pressure, blood glucose, and endothelial function in healthy young adults",
+            "journal": "Physiological Reports",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9277512/",
+            "people": "43 healthy adults aged 19 to 25"
+          }
+        }
+      ],
+      "safety": [
+        "The 7-second hold can feel like air hunger. If it does, use 4:6 breathing without a hold.",
+        "Avoid breath holds during pregnancy and with heart or lung conditions unless your doctor agrees.",
+        "Start with 4 cycles. Stop if you feel light-headed."
+      ],
+      "faq": [
+        {
+          "q": "Does 4-7-8 breathing help you fall asleep?",
+          "a": "It gives the mind a count to follow, and in one study heart rate and blood pressure were lower after it. Controlled studies of its effect on sleep itself are still few."
+        },
+        {
+          "q": "How many times should I do 4-7-8?",
+          "a": "Four cycles is the usual starting point, building to eight over a few weeks."
+        },
+        {
+          "q": "What if I cannot hold for 7 seconds?",
+          "a": "Speed up the count but keep the 4:7:8 proportion, or switch to extended exhale breathing at 4:6."
+        }
+      ],
+      "origin": "The pattern was popularized by Dr. Andrew Weil and draws on pranayama ratios that pair a hold with a long exhale.",
+      "related": [
+        "extended-exhale-4-6",
+        "bhramari",
+        "box-breathing"
+      ],
+      "workouts": [],
+      "app": [
+        {
+          "type": "Personal Ratio",
+          "access": "premium",
+          "shape": "Your own ratio: 1 to 30 seconds for the inhale and the exhale, 0 to 90 seconds for each hold.",
+          "ratios": [],
+          "setYourself": [
+            "4:7:8"
+          ]
+        }
+      ],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/four-seven-eight/"
+    },
+    {
+      "id": "kapalabhati",
+      "name": "Kapalabhati",
+      "aka": [
+        "Skull shining breath",
+        "Kapalbhati"
+      ],
+      "sanskrit": "Kapalabhati",
+      "group": "stimulating",
+      "goals": [
+        "energy"
+      ],
+      "difficulty": "intermediate",
+      "ratio": "10 pumps, 3 rounds",
+      "phases": [],
+      "cycleSeconds": null,
+      "breathsPerMinute": null,
+      "minutes": 3,
+      "summary": "Kapalabhati is a fast cleansing practice from Hatha Yoga: short, sharp exhales through the nose driven by the belly, each followed by a passive inhale, at about one pump a second. Studies record a brief shift toward sympathetic activity during the practice and a swing back toward rest afterwards. It is done in short rounds and followed by slow breathing.",
+      "steps": [
+        "Sit upright on an empty stomach. Take one normal breath in.",
+        "Exhale sharply through the nose by snapping the lower belly in.",
+        "Relax the belly and let the inhale happen by itself.",
+        "Repeat 10 times at about one pump a second. That is one round.",
+        "Breathe normally for 30 seconds. Do up to 3 rounds.",
+        "Finish with two minutes of resonance or humming breath."
+      ],
+      "body": [
+        {
+          "title": "Shallow and fast",
+          "text": "Each pump moves a small amount of air. The rate is high but the volume per breath is low, which separates kapalabhati from the deep, fast breathing of hyperventilation. Long or forceful rounds can still make you light-headed."
+        },
+        {
+          "title": "A short sympathetic push",
+          "text": "During the practice the calming, high-frequency part of heart rate variability drops and the low-frequency part rises. After a rest the balance swings back the other way. This is why it is paired with a slow practice."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "20 regular yoga practitioners did five minutes of kapalabhati. During the practice the high-frequency part of heart rate variability fell and the low-frequency part rose, and the high-frequency part recovered afterwards. Changes in brain wave activity were not statistically significant.",
+          "study": {
+            "id": "malhotra-2022",
+            "authors": "Malhotra V, Javed D, Wakode S, Bharshankar R, Soni N, Porter PK",
+            "year": 2022,
+            "title": "Study of immediate neurological and autonomic changes during kapalbhati pranayama in yoga practitioners",
+            "journal": "Journal of Family Medicine and Primary Care",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8963645/",
+            "people": "20 yoga practitioners"
+          }
+        },
+        {
+          "finding": "50 healthy volunteers were split into a kapalabhati group and a control group. Right after five rounds of kapalabhati the practice group showed parasympathetic withdrawal. After 20 minutes of rest the same measures had swung to parasympathetic dominance.",
+          "study": {
+            "id": "lalitha-2020",
+            "authors": "Lalitha S, Maheshkumar K, Shobana R, Deepika C",
+            "year": 2020,
+            "title": "Immediate effect of Kapalbhathi pranayama on short-term heart rate variability (HRV) in healthy volunteers",
+            "journal": "Journal of Complementary and Integrative Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32427125/",
+            "people": "50 healthy volunteers"
+          }
+        }
+      ],
+      "safety": [
+        "Avoid it during pregnancy, after abdominal surgery, and with a hernia, high blood pressure, heart disease, epilepsy, glaucoma or a history of panic attacks.",
+        "Yoga teachers traditionally also advise against it during menstruation.",
+        "Stop if you feel dizzy or tingly. Those are signs of over-breathing.",
+        "Follow it with a slow practice such as resonance or humming breath."
+      ],
+      "faq": [
+        {
+          "q": "Is kapalabhati safe for beginners?",
+          "a": "Healthy adults usually start with short rounds of 10 pumps. Learn the belly movement slowly first, ideally from a teacher, and read the list of who should avoid it."
+        },
+        {
+          "q": "Is kapalabhati the same as hyperventilation?",
+          "a": "Not quite. The pumps are small and shallow, where hyperventilation is deep and fast. Long or forceful rounds can still lower carbon dioxide too far, which is what dizziness and tingling signal."
+        },
+        {
+          "q": "Why is there no pacer for this pattern?",
+          "a": "The rhythm is quick and set by your own belly. A count of 10 is all you need."
+        }
+      ],
+      "origin": "Kapalabhati is one of the six cleansing actions (shatkarma) in the Hatha Yoga Pradipika. The name means shining skull.",
+      "related": [
+        "right-nostril",
+        "resonance-5-5",
+        "bhramari"
+      ],
+      "workouts": [
+        {
+          "id": "energizing",
+          "practice": 3,
+          "of": 4,
+          "minutes": 3
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/kapalabhati/"
+    },
+    {
+      "id": "cyclic-sighing",
+      "name": "Cyclic sighing",
+      "aka": [
+        "Physiological sigh",
+        "Double inhale breathing"
+      ],
+      "sanskrit": null,
+      "group": "modern",
+      "goals": [
+        "calm"
+      ],
+      "difficulty": "beginner",
+      "ratio": "double inhale, long exhale",
+      "phases": [
+        {
+          "kind": "inhale",
+          "seconds": 2,
+          "via": "nose"
+        },
+        {
+          "kind": "inhale",
+          "seconds": 1,
+          "via": "nose",
+          "cue": "Top up"
+        },
+        {
+          "kind": "exhale",
+          "seconds": 6,
+          "via": "mouth"
+        }
+      ],
+      "cycleSeconds": 9,
+      "breathsPerMinute": 6.7,
+      "minutes": 5,
+      "summary": "Cyclic sighing repeats the body's natural sigh on purpose: a full inhale through the nose, a second short inhale on top to fill the lungs, then a long, slow exhale through the mouth. In a randomized trial, five minutes a day improved mood more than mindfulness meditation and lowered resting breathing rate.",
+      "steps": [
+        "Sit or lie down.",
+        "Inhale through the nose until the lungs feel comfortably full.",
+        "Without exhaling, take a second, shorter sip of air through the nose.",
+        "Exhale slowly and completely through the mouth. Make the exhale at least twice as long as the two inhales together.",
+        "Repeat for 5 minutes, the dose used in the trial."
+      ],
+      "body": [
+        {
+          "title": "The second inhale reopens the lungs",
+          "text": "Small air sacs in the lungs can collapse during quiet, shallow breathing. A sigh is the body's reflex for reinflating them, and the top-up inhale is the part that does it."
+        },
+        {
+          "title": "Most of the cycle is exhale",
+          "text": "About two thirds of each breath is spent exhaling. Heart rate slows on every exhale, so a long exhale keeps it lower for more of the cycle."
+        }
+      ],
+      "evidence": [
+        {
+          "finding": "108 people did five minutes a day for 28 days of cyclic sighing, box breathing, cyclic hyperventilation or mindfulness meditation. Cyclic sighing gave a larger daily gain in positive mood than mindfulness and a larger drop in resting breathing rate. Heart rate variability, resting heart rate and sleep did not change significantly.",
+          "study": {
+            "id": "balban-2023",
+            "authors": "Balban MY, Neri E, Kogon MM, Weed L, Nouriani B, Jo B, Holl G, Zeitzer JM, Spiegel D, Huberman AD",
+            "year": 2023,
+            "title": "Brief structured respiration practices enhance mood and reduce physiological arousal",
+            "journal": "Cell Reports Medicine",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+            "people": "108 adults"
+          }
+        }
+      ],
+      "safety": [
+        "Suitable for most people. Do not force the second inhale.",
+        "If you feel light-headed, return to normal breathing."
+      ],
+      "faq": [
+        {
+          "q": "What is a physiological sigh?",
+          "a": "It is the double inhale and long exhale the body does by itself every few minutes. Cyclic sighing repeats it deliberately."
+        },
+        {
+          "q": "How fast does it work?",
+          "a": "The trial tested five minutes a day for a month and asked people about their mood each day. One to three sighs for quick relief is common advice, but that short dose is not what the trial tested."
+        },
+        {
+          "q": "Nose or mouth?",
+          "a": "Both inhales through the nose, the exhale through the mouth."
+        }
+      ],
+      "origin": "The sigh is a reflex. The deliberate, repeated version was tested in a Stanford trial published in 2023.",
+      "related": [
+        "extended-exhale-4-6",
+        "box-breathing",
+        "resonance-5-5"
+      ],
+      "workouts": [
+        {
+          "id": "calming",
+          "practice": 2,
+          "of": 5,
+          "minutes": 2
+        }
+      ],
+      "app": [],
+      "sounds": [],
+      "status": "draft",
+      "reviewer": null,
+      "updated": "2026-12-16",
+      "url": "https://maksfredrikson.github.io/tba-wip/website/patterns/cyclic-sighing/"
+    }
+  ],
+  "app": {
+    "name": "The Breathing App",
+    "note": "The breathing types and preset ratios the app ships, in seconds. \"pattern\" is the id of the library pattern that explains a ratio, or null where the library has no page for it yet.",
+    "types": [
+      {
+        "id": "kids",
+        "name": "Kids Breath",
+        "access": "free",
+        "shape": "Two quicker ratios with a longer exhale, meant for ages 5 to 12.",
+        "ratios": [
+          {
+            "ratio": "2:3",
+            "seconds": {
+              "inhale": 2,
+              "holdIn": 0,
+              "exhale": 3,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "3:5",
+            "seconds": {
+              "inhale": 3,
+              "holdIn": 0,
+              "exhale": 5,
+              "holdOut": 0
+            },
+            "pattern": null
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "resonance",
+        "name": "Resonance Breath",
+        "access": "free",
+        "shape": "Slow breathing with no holds.",
+        "ratios": [
+          {
+            "ratio": "4:4",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 0,
+              "exhale": 4,
+              "holdOut": 0
+            },
+            "pattern": "resonance-5-5"
+          },
+          {
+            "ratio": "5:5",
+            "seconds": {
+              "inhale": 5,
+              "holdIn": 0,
+              "exhale": 5,
+              "holdOut": 0
+            },
+            "pattern": "resonance-5-5"
+          },
+          {
+            "ratio": "5.5:5.5",
+            "seconds": {
+              "inhale": 5.5,
+              "holdIn": 0,
+              "exhale": 5.5,
+              "holdOut": 0
+            },
+            "pattern": "resonance-5-5"
+          },
+          {
+            "ratio": "4:6",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 0,
+              "exhale": 6,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          },
+          {
+            "ratio": "5:7",
+            "seconds": {
+              "inhale": 5,
+              "holdIn": 0,
+              "exhale": 7,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          },
+          {
+            "ratio": "6:6",
+            "seconds": {
+              "inhale": 6,
+              "holdIn": 0,
+              "exhale": 6,
+              "holdOut": 0
+            },
+            "pattern": "resonance-5-5"
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "focusing",
+        "name": "Focusing Breath",
+        "access": "premium",
+        "shape": "Inhale, hold, exhale and hold, all the same length (1:1:1:1).",
+        "ratios": [
+          {
+            "ratio": "4:4:4:4",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 4,
+              "exhale": 4,
+              "holdOut": 4
+            },
+            "pattern": "box-breathing"
+          },
+          {
+            "ratio": "6:6:6:6",
+            "seconds": {
+              "inhale": 6,
+              "holdIn": 6,
+              "exhale": 6,
+              "holdOut": 6
+            },
+            "pattern": "box-breathing"
+          },
+          {
+            "ratio": "8:8:8:8",
+            "seconds": {
+              "inhale": 8,
+              "holdIn": 8,
+              "exhale": 8,
+              "holdOut": 8
+            },
+            "pattern": "box-breathing"
+          },
+          {
+            "ratio": "10:10:10:10",
+            "seconds": {
+              "inhale": 10,
+              "holdIn": 10,
+              "exhale": 10,
+              "holdOut": 10
+            },
+            "pattern": "box-breathing"
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "energizing",
+        "name": "Energizing Breath",
+        "access": "premium",
+        "shape": "A hold twice as long as the inhale, then an exhale as long as the inhale (1:2:1).",
+        "ratios": [
+          {
+            "ratio": "4:8:4",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 8,
+              "exhale": 4,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "6:12:6",
+            "seconds": {
+              "inhale": 6,
+              "holdIn": 12,
+              "exhale": 6,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "8:16:8",
+            "seconds": {
+              "inhale": 8,
+              "holdIn": 16,
+              "exhale": 8,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "10:20:10",
+            "seconds": {
+              "inhale": 10,
+              "holdIn": 20,
+              "exhale": 10,
+              "holdOut": 0
+            },
+            "pattern": null
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "calming",
+        "name": "Calming Breath",
+        "access": "premium",
+        "shape": "An exhale twice as long as the inhale, with no holds (1:2).",
+        "ratios": [
+          {
+            "ratio": "4:8",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 0,
+              "exhale": 8,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          },
+          {
+            "ratio": "6:12",
+            "seconds": {
+              "inhale": 6,
+              "holdIn": 0,
+              "exhale": 12,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          },
+          {
+            "ratio": "8:16",
+            "seconds": {
+              "inhale": 8,
+              "holdIn": 0,
+              "exhale": 16,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          },
+          {
+            "ratio": "10:20",
+            "seconds": {
+              "inhale": 10,
+              "holdIn": 0,
+              "exhale": 20,
+              "holdOut": 0
+            },
+            "pattern": "extended-exhale-4-6"
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "grounding",
+        "name": "Grounding Breath",
+        "access": "premium",
+        "shape": "A hold and an exhale that are each twice as long as the inhale (1:2:2).",
+        "ratios": [
+          {
+            "ratio": "4:8:8",
+            "seconds": {
+              "inhale": 4,
+              "holdIn": 8,
+              "exhale": 8,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "6:12:12",
+            "seconds": {
+              "inhale": 6,
+              "holdIn": 12,
+              "exhale": 12,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "8:16:16",
+            "seconds": {
+              "inhale": 8,
+              "holdIn": 16,
+              "exhale": 16,
+              "holdOut": 0
+            },
+            "pattern": null
+          },
+          {
+            "ratio": "10:20:20",
+            "seconds": {
+              "inhale": 10,
+              "holdIn": 20,
+              "exhale": 20,
+              "holdOut": 0
+            },
+            "pattern": null
+          }
+        ],
+        "setYourself": []
+      },
+      {
+        "id": "personal",
+        "name": "Personal Ratio",
+        "access": "premium",
+        "shape": "Your own ratio: 1 to 30 seconds for the inhale and the exhale, 0 to 90 seconds for each hold.",
+        "ratios": [],
+        "setYourself": [
+          {
+            "ratio": "4:7:8",
+            "pattern": "four-seven-eight"
+          }
+        ]
+      }
+    ]
+  }
+}
