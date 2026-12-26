@@ -16,7 +16,7 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 | `onboarding/` | The 2.5.6 build step by step, with its screenshots. `#paywall` and the other step names open one step | Copied from its Claude page, figures taken out |
 | `onion/` | Onion skins: the 2.5.6 build under the rebuild, with the reskin layers | Copied from its Claude page |
 | `dotted-ball/` | Dotted ball, study 3 | Copied from its Claude page |
-| `sand-figures/` | Sand figures, study 1: sand on a round vibrating plate that gathers into a figure as you breathe in and drifts apart as you breathe out | Copied from its Claude page on 26 Dec 2026, with the site's bar put round it by `tools/frame.py` (`--band --width 560px --pad 20px`) |
+| `sand-figures/` | Sand figures, study 2: sand on a round or square vibrating plate that gathers into another figure with every breath in and is carried apart by slow air on the breath out | Copied from its Claude page on 26 Dec 2026, with the site's bar put round it by `tools/frame.py` (`--band --width 560px --pad 20px`) |
 | `docs/<name>/` | Six written proposals: find-your-pace, analytics, website-architecture, ds-reconciliation, ds-gap-map, new-visual-language | Exported from Claude Docs on 17 Dec 2026, figures taken out |
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
 | `sky/` | Sky gradient: demo, the thirteen skies as backgrounds with the type each can carry, video, snippet | Page written by hand, the table of skies included. Demo, library and media copied from the sky gradient folder |
