@@ -1,6 +1,6 @@
 # The Breathing App: work in progress
 
-A small site that gathers the team's work in progress, 21 pieces in three groups, for the team to look at. It is a snapshot. The work itself lives in other folders, and this site shows copies of it.
+A small site that gathers the team's work in progress, 22 pieces in three groups, for the team to look at. It is a snapshot. The work itself lives in other folders, and this site shows copies of it.
 
 The first piece, the V2 strategy, is not on this site. It is a page in the TBA Notion space (Product, "OG V2 strategy: workouts, navigation, onboarding"), open to members of the space, and the front page links to it. Keep it that way: it holds prices and plans that do not belong on a page anyone can open.
 
@@ -16,6 +16,7 @@ The site is live at https://maksfredrikson.github.io/tba-wip/. Anyone with the l
 | `onboarding/` | The 2.5.6 build step by step, with its screenshots. `#paywall` and the other step names open one step | Copied from its Claude page, figures taken out |
 | `onion/` | Onion skins: the 2.5.6 build under the rebuild, with the reskin layers | Copied from its Claude page |
 | `dotted-ball/` | Dotted ball, study 3 | Copied from its Claude page |
+| `sand-figures/` | Sand figures, study 1: sand on a round vibrating plate that gathers into a figure as you breathe in and drifts apart as you breathe out | Copied from its Claude page on 26 Dec 2026, with the site's bar put round it by `tools/frame.py` (`--band --width 560px --pad 20px`) |
 | `docs/<name>/` | Six written proposals: find-your-pace, analytics, website-architecture, ds-reconciliation, ds-gap-map, new-visual-language | Exported from Claude Docs on 17 Dec 2026, figures taken out |
 | `prototype/v2/` | Home and onboarding prototype, V2 | Copied from the prototype folder |
 | `sky/` | Sky gradient: demo, the thirteen skies as backgrounds with the type each can carry, video, snippet | Page written by hand, the table of skies included. Demo, library and media copied from the sky gradient folder |

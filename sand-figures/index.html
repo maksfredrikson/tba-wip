@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breathing sand figures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Merriweather:opsz,wght@18..144,900&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: one sky frame. The word of the breath on top, the plate in the middle, the tones under it. */
+  :root {
+    --ink: #fff;            /* type, grains and dots: black on a light sky, white on a dark one (set by the script) */
+    --on: #000;             /* what stands on a filled button */
+    --sky: linear-gradient(180deg, #091f2e, #0e283b);   /* replaced by the script from the 24-hour sky */
+    --paper: #fff;          /* the sheet you read on */
+    --type: #14161A;        /* type on paper */
+    --display: Merriweather, Georgia, "Times New Roman", serif;
+    --body: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color-scheme: only light;
+  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font: 400 15px/1.35 var(--body); color: var(--ink);
+    background: #0b2233; background-image: var(--sky);
+    overflow: hidden; overscroll-behavior: none;
+    display: flex; flex-direction: column;
+  }
+  body > #tba-bar { flex: 0 0 auto; }     /* on the team's work-in-progress site a bar sits above the page */
+  main {
+    flex: 1 1 auto; min-height: 0; width: 100%; max-width: 560px; margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 600 13px/1.3 var(--body); }
+  .link { font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 0 10px 12px; margin: -10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  .phase { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .phase h1 { font: 900 44px/1 var(--display); font-variation-settings: "opsz" 144; letter-spacing: -0.01em; }
+  .read { text-align: right; font: 600 13px/1.4 var(--body); font-variant-numeric: tabular-nums; }
+  .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; border-radius: 50%; touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; }
+  canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .hint { min-height: 1.35em; text-wrap: balance; }
+  .tones { display: flex; gap: 6px; justify-content: space-between; }
+  .tone {
+    flex: 0 1 46px; min-width: 0; aspect-ratio: 1; padding: 0; border-radius: 50%;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer;
+    display: grid; place-items: center; font: 600 13px/1 var(--body);
+  }
+  .tone svg { width: 76%; height: 76%; display: block; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    font: 600 14px/1 var(--body); height: 44px; padding: 0 13px; border-radius: 22px;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap;
+  }
+  .pair { display: flex; }
+  .pair .pill:first-child { border-radius: 22px 0 0 22px; border-right-width: 1px; padding-right: 11px; }
+  .pair .pill:last-child { border-radius: 0 22px 22px 0; border-left-width: 1px; padding-left: 11px; }
+  .tone[aria-pressed="true"], .pill[aria-pressed="true"] { background: var(--ink); color: var(--on); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* The sheet you read on: white, black type, one 4 px rule. */
+  dialog {
+    width: min(520px, calc(100% - 32px)); max-height: calc(100% - 32px); margin: auto; padding: 22px 22px 20px;
+    border: 0; background: var(--paper); color: var(--type); font: 400 15px/1.45 var(--body); overflow: auto;
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .55); }
+  dialog h2 { font: 600 20px/1.2 var(--body); padding-bottom: 12px; border-bottom: 4px solid var(--type); text-wrap: balance; }
+  dialog dl { display: grid; gap: 12px; margin: 16px 0 18px; }
+  dialog dt { font-weight: 600; }
+  dialog dd { max-width: 62ch; }
+  dialog .numbers { font-variant-numeric: tabular-nums; padding-top: 12px; border-top: 2px solid var(--type); }
+  dialog button {
+    font: 600 15px/1 var(--body); height: 44px; padding: 0 18px; border-radius: 22px; margin-top: 16px;
+    border: 2px solid var(--type); background: var(--type); color: var(--paper); cursor: pointer;
+  }
+  dialog button:focus-visible { outline: 2px solid var(--type); outline-offset: 3px; }
+
+  @media (max-width: 350px) {
+    main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .pill { font-size: 13px; padding: 0 10px; }
+    .pair .pill:first-child { padding-right: 8px; }
+    .pair .pill:last-child { padding-left: 8px; }
+  }
+  @media (max-height: 640px) {
+    main { gap: 8px; padding-top: calc(10px + env(safe-area-inset-top)); }
+    .phase h1 { font-size: 34px; }
+    .hint { display: none; }
+  }
+</style>
+<!-- tba-frame -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&display=swap">
+<style>
+#tba-bar, #tba-foot { all: initial; display: block; box-sizing: border-box; flex: 0 0 100%; order: -99; width: 100%; grid-column: 1 / -1;
+  background: #1A1E23; color: #fff; font: 400 13px/1.4 "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .04em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+#tba-foot { order: 99; }
+#tba-bar > div, #tba-foot > div { box-sizing: border-box; max-width: 560px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 20px); min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0 20px; flex-wrap: wrap; }
+#tba-bar.block { margin-bottom: 16px; }
+#tba-bar.block > div, #tba-foot.block > div { max-width: none; padding: 0 18px; }
+#tba-bar a, #tba-foot a { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+#tba-bar a:hover, #tba-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#tba-bar a:focus-visible, #tba-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#tba-bar span { color: #fff; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+html.single #tba-bar, html.sheet #tba-bar, html.single #tba-foot, html.sheet #tba-foot { display: none; }
+@media print { #tba-bar, #tba-foot { display: none; } }
+</style>
+<!-- /tba-frame -->
+</head>
+<body>
+<!-- tba-frame -->
+<div id="tba-bar"><div><a href="../#brand">&larr; All pieces</a><span>Sand figures</span></div></div>
+<!-- /tba-frame -->
+
+<main>
+  <div class="top"><span>Sand figures, study 1</span><button class="link" id="about-open">How it works</button></div>
+  <div class="phase">
+    <h1 id="phase" aria-live="polite">Inhale</h1>
+    <p class="read" id="read"></p>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="plate" tabindex="0" role="img" aria-label="Sand on a round plate. The grains gather into a figure as you breathe in and drift apart as you breathe out. Hold the plate, or hold the space bar, to breathe in at your own pace."></canvas>
+  </div>
+  <p class="hint" id="hint">Hold the plate to breathe in at your own pace.</p>
+  <div class="tones" id="tones" role="group" aria-label="Tone"></div>
+  <div class="row">
+    <div class="pair" role="group" aria-label="How the sand is drawn">
+      <button class="pill" id="look-grains" aria-pressed="true">Grains</button>
+      <button class="pill" id="look-dots" aria-pressed="false">Dots</button>
+    </div>
+    <button class="pill" id="sound" aria-pressed="false">Sound</button>
+    <button class="pill" id="sky">Sky: now</button>
+  </div>
+</main>
+
+<dialog id="about" aria-labelledby="about-title">
+  <h2 id="about-title">How the figures are made</h2>
+  <dl>
+    <div><dt>The plate</dt><dd>A thin round plate, free at its edge. At each of its own tones some lines stay still: straight lines through the centre, and circles. The page works them out when it opens, from the plate equation with Bessel functions. The same solver matches 26 values of the standard table (Leissa, Vibration of Plates) within 1.4%.</dd></div>
+    <div><dt>The sand</dt><dd>Where the plate moves, a grain hops, and it hops further where the plate moves more. Where the plate is still, it rests. Packed sand holds its place, so a line has a width.</dd></div>
+    <div><dt>The breath</dt><dd>The tone swells as you breathe in. As you breathe out the tone stops and the grains drift apart. That drift is a design choice: on a real plate the figure would stay.</dd></div>
+    <div><dt>The pitch</dt><dd>Worked out for an aluminium plate 42 cm across and 0.5 mm thick.</dd></div>
+    <div><dt>The dots</dt><dd>The same sand printed as a halftone screen at 45 degrees. Each dot is as large as the sand that lies in its cell.</dd></div>
+  </dl>
+  <p class="numbers" id="numbers"></p>
+  <form method="dialog"><button id="about-close">Close</button></form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================= 1. The plate =================
+     A thin round plate with a free edge (Kirchhoff plate, Poisson ratio 0.33). At one of its own tones it moves as
+         W(r, t) = [ J_n(L r) + C I_n(L r) ] sin(n t)        r = 0..1 from the centre, t = angle from straight up
+     so n straight lines through the centre and s circles stay still. L and C come from the two conditions at the
+     free edge (no bending moment, no shear). The tone's pitch goes with L squared. */
+  const NU = 0.33;
+  const QUAD = 72;                       // steps of the trapezoid rule, which is exact to rounding for these integrals
+  const K = 256;                         // samples of a tone's shape along the radius
+  const QT = new Float64Array(QUAD + 1), QS = new Float64Array(QUAD + 1), QC = new Float64Array(QUAD + 1), QW = new Float64Array(QUAD + 1);
+  for (let k = 0; k <= QUAD; k++) {
+    const t = Math.PI * k / QUAD;
+    QT[k] = t; QS[k] = Math.sin(t); QC[k] = Math.cos(t) - 1; QW[k] = (k === 0 || k === QUAD ? 0.5 : 1) / QUAD;
+  }
+  const besselJ = (n, x) => { let s = 0; for (let k = 0; k <= QUAD; k++) s += QW[k] * Math.cos(n * QT[k] - x * QS[k]); return s; };
+  // I_n(x) times e^-x, so that a large x cannot overflow
+  const besselIe = (n, x) => { let s = 0; for (let k = 0; k <= QUAD; k++) s += QW[k] * Math.exp(x * QC[k]) * Math.cos(n * QT[k]); return s; };
+
+  function edge(n, L) {
+    const J = besselJ(n, L), Jp = (besselJ(n - 1, L) - besselJ(n + 1, L)) / 2;
+    const I = besselIe(n, L), Ip = (besselIe(n - 1, L) + besselIe(n + 1, L)) / 2;
+    const n2 = n * n, q = 1 - NU;
+    const MJ = L * L * J + q * (L * Jp - n2 * J), MI = L * L * I - q * (L * Ip - n2 * I);            // bending moment
+    const VJ = L * L * L * Jp + q * n2 * (L * Jp - J), VI = L * L * L * Ip - q * n2 * (L * Ip - I);  // shear
+    return { C: MJ / MI, det: MJ * VI - MI * VJ };
+  }
+  /* L of the tone with n straight lines and s circles. With no line or one line the plate's first "tone" is the
+     whole plate moving, so those start at one circle. */
+  function eigen(n, s) {
+    let want = s - (n < 2 ? 1 : 0);
+    if (want < 0) return 0;
+    let a = Math.max(0.4, 0.6 * n), fa = edge(n, a).det;
+    while (a < 60) {
+      const b = a + 0.05, fb = edge(n, b).det;
+      if (fa * fb < 0) {
+        if (want-- === 0) {
+          let lo = a, hi = b, flo = fa;
+          for (let i = 0; i < 48; i++) { const mid = (lo + hi) / 2, fm = edge(n, mid).det; if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; } }
+          return (lo + hi) / 2;
+        }
+      }
+      a = b; fa = fb;
+    }
+    return 0;
+  }
+
+  // The pitch, for a real plate: aluminium, 42 cm across, 0.5 mm thick.
+  const PLATE = { young: 69e9, density: 2700, radius: 0.21, thickness: 0.0005 };
+  const HZ = PLATE.thickness * Math.sqrt(PLATE.young / (12 * PLATE.density * (1 - NU * NU))) / (2 * Math.PI * PLATE.radius * PLATE.radius);
+
+  const toneCache = new Map();
+  function makeTone(n, s) {
+    const key = n + ',' + s;
+    if (toneCache.has(key)) return toneCache.get(key);
+    const L = eigen(n, s);
+    if (!L) return null;
+    const C = edge(n, L).C, R = new Float32Array(K + 2), dR = new Float32Array(K + 2);
+    let top = 0;
+    for (let k = 0; k <= K; k++) {
+      const r = k / K, v = besselJ(n, L * r) + C * besselIe(n, L * r) * Math.exp(L * (r - 1));
+      R[k] = v; top = Math.max(top, Math.abs(v));
+    }
+    for (let k = 0; k <= K; k++) R[k] /= top;                    // the plate's largest swing is 1
+    R[K + 1] = R[K];
+    for (let k = 0; k <= K; k++) { const lo = Math.max(0, k - 1), hi = Math.min(K, k + 1); dR[k] = (R[hi] - R[lo]) * K / (hi - lo); }
+    dR[K + 1] = dR[K];
+    const rings = [];
+    for (let k = 1; k <= K; k++) if (R[k - 1] * R[k] < 0 && Math.max(Math.abs(R[k - 1]), Math.abs(R[k])) > 1e-3) rings.push((k - 1 + R[k - 1] / (R[k - 1] - R[k])) / K);
+    let heart = 0;                                               // the still middle that many-lined tones leave
+    if (n >= 2) { for (let k = 0; k <= K; k++) if (Math.abs(R[k]) > 0.05) { heart = k / K; break; } }
+    const tone = { n, s, L, hz: L * L * HZ, R, dR, rings, heart };
+    toneCache.set(key, tone);
+    return tone;
+  }
+  function describe(t) {
+    const rings = t.s ? t.s + (t.s === 1 ? ' ring' : ' rings') : '';
+    if (!t.n) return rings;
+    return 2 * t.n + ' spokes' + (rings ? ' and ' + rings : '');
+  }
+
+  /* ================= 2. The sand =================
+     Each grain is a small disc on the plate (the plate's radius is 1). In a step of dt seconds a grain
+       - is pushed off any grain it overlaps, so sand piles into ridges that have a width;
+       - hops at random, further where the plate swings more, and not at all under the swing a grain needs to lift off;
+       - slides down the slope of the swing, towards the still lines;
+       - stays put once it is wedged between three or more others, unless the plate under it shakes hard;
+       - on the breath out, glides slowly its own way (this part is design, not plate physics). */
+  const COVER = 0.2;        // share of the plate the sand covers when it lies evenly
+  const SIZES = [0.78, 1, 1.3];   // three sizes of grain, as shares of the middle one
+  const SPACE = 1.08;       // how close two grains come: the sum of their radii times this
+  const FIRM = 0.6;         // share of an overlap undone in one step
+  const RIM = 0.985;        // grains stay inside this radius
+  const LIFT = 0.015;       // swing under which a grain rests (largest swing = 1)
+  const DRIFT = 8;          // how fast grains slide towards the still lines
+  const KICK = 0.4;         // how far a hop goes
+  const SHAKE = 0.3;        // swing that breaks up wedged sand
+  const GLIDE = 0.024;      // speed of the drift on the breath out, plate radii a second
+  const GLIDE_TURN = 1.2;   // seconds a grain keeps its course
+
+  let seed = 20261226;
+  const rnd = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; };
+
+  const sand = {
+    max: 0, n: 0, grain: 0,
+    x: null, y: null, vx: null, vy: null, kind: null, rank: null, touch: null,
+    spare: null, cell: null, at: null, across: 0, per: 0, reach: null,
+    tone: null,                                                     // the tone that sounds
+
+    init(max) {
+      this.max = max;
+      const set = () => ({ x: new Float32Array(max), y: new Float32Array(max), vx: new Float32Array(max), vy: new Float32Array(max), kind: new Uint8Array(max), rank: new Uint16Array(max) });
+      Object.assign(this, set()); this.spare = set();
+      this.touch = new Uint8Array(max); this.cell = new Int32Array(max);
+      // sifted evenly: a sunflower spiral, each grain nudged, then shuffled so that any first part is an even sample
+      const golden = Math.PI * (3 - Math.sqrt(5)), gap = RIM * Math.sqrt(Math.PI / max);
+      for (let i = 0; i < max; i++) {
+        const r = RIM * Math.sqrt((i + 0.5) / max), t = i * golden;
+        let px = r * Math.cos(t) + (rnd() - 0.5) * gap, py = r * Math.sin(t) + (rnd() - 0.5) * gap;
+        const rr = Math.hypot(px, py); if (rr > RIM) { px *= RIM / rr; py *= RIM / rr; }
+        this.x[i] = px; this.y[i] = py;
+        const u = rnd(); this.kind[i] = u < 0.25 ? 0 : u < 0.8 ? 1 : 2;      // small, middle, large
+      }
+      for (let i = max - 1; i > 0; i--) {
+        const j = (rnd() * (i + 1)) | 0;
+        let t = this.x[i]; this.x[i] = this.x[j]; this.x[j] = t;
+        t = this.y[i]; this.y[i] = this.y[j]; this.y[j] = t;
+      }
+      for (let i = 0; i < max; i++) this.rank[i] = i;             // a grain's rank decides whether it stays when grains are dropped
+      this.n = max; this.setCount(max);
+    },
+    // fewer grains are larger grains: the sand always covers the same share of the plate
+    setCount(n) {
+      n = Math.max(1000, Math.min(this.n, n | 0));
+      if (n < this.n) {                                           // keep the grains of low rank, wherever they lie
+        let k = 0;
+        for (let i = 0; i < this.n; i++) if (this.rank[i] < n) { this.x[k] = this.x[i]; this.y[k] = this.y[i]; this.vx[k] = this.vx[i]; this.vy[k] = this.vy[i]; this.kind[k] = this.kind[i]; this.rank[k] = this.rank[i]; k++; }
+      }
+      this.n = n;
+      this.grain = Math.sqrt(COVER * Math.PI / n);                        // side of a square as large as the middle grain
+      const radius = this.grain / Math.sqrt(Math.PI);
+      this.reach = Float64Array.from(SIZES, v => v * radius * SPACE);
+      this.per = 1 / (2.12 * this.reach[2]);                              // cells to one plate radius: a cell is wider than any pair
+      this.across = Math.ceil(2 * this.per) + 3;
+      this.at = new Int32Array(this.across * this.across + 1);
+    },
+    /* Push overlapping grains apart, and count for each grain how many others it touches. First the grains are put
+       in the order of the cells they lie in, so that neighbours on the plate are neighbours in memory. */
+    part() {
+      const n = this.n, across = this.across, per = this.per, cell = this.cell, at = this.at, touch = this.touch, b = this.spare;
+      const ax = this.x, ay = this.y, avx = this.vx, avy = this.vy, akind = this.kind, arank = this.rank;
+      const x = b.x, y = b.y, vx = b.vx, vy = b.vy, kind = b.kind, rank = b.rank;
+      at.fill(0);
+      for (let i = 0; i < n; i++) { const c = ((((ay[i] + 1) * per) | 0) + 1) * across + (((ax[i] + 1) * per) | 0) + 1; cell[i] = c; at[c + 1]++; }
+      for (let c = 1, m = at.length; c < m; c++) at[c] += at[c - 1];        // at[c] = where cell c begins
+      for (let i = 0; i < n; i++) { const d = at[cell[i]]++; x[d] = ax[i]; y[d] = ay[i]; vx[d] = avx[i]; vy[d] = avy[i]; kind[d] = akind[i]; rank[d] = arank[i]; }
+      // now at[c] = where cell c ends and at[c - 1] = where it begins; the ordered arrays become the sand's own
+      this.spare = { x: ax, y: ay, vx: avx, vy: avy, kind: akind, rank: arank };
+      this.x = x; this.y = y; this.vx = vx; this.vy = vy; this.kind = kind; this.rank = rank;
+      const reach = this.reach, lax = 1.12;                       // within 6% of touching counts as touching
+      touch.fill(0, 0, n);
+      // each grain against the rest of its cell and the cell to the right, then the three cells below: every pair once
+      for (let c = across + 1, last = across * (across - 1) - 1; c < last; c++) {
+        const end = at[c];
+        let i = at[c - 1];
+        if (i === end) continue;
+        const end1 = at[c + 1], lo = at[c + across - 2], hi = at[c + across + 1];
+        for (; i < end; i++) {
+          const ri = reach[kind[i]];
+          let xi = x[i], yi = y[i], ti = 0;
+          for (let j = i + 1; j < end1; j++) {
+            const dx = x[j] - xi, dy = y[j] - yi, d2 = dx * dx + dy * dy, m = ri + reach[kind[j]], m2 = m * m;
+            if (d2 < m2 * lax) {
+              ti++; touch[j]++;
+              if (d2 < m2) {
+                if (d2 < 1e-12) x[j] += m * 0.01;
+                else { const d = Math.sqrt(d2), p = (m - d) * 0.5 * FIRM / d; xi -= dx * p; yi -= dy * p; x[j] += dx * p; y[j] += dy * p; }
+              }
+            }
+          }
+          for (let j = lo; j < hi; j++) {
+            const dx = x[j] - xi, dy = y[j] - yi, d2 = dx * dx + dy * dy, m = ri + reach[kind[j]], m2 = m * m;
+            if (d2 < m2 * lax) {
+              ti++; touch[j]++;
+              if (d2 < m2) {
+                if (d2 < 1e-12) x[j] += m * 0.01;
+                else { const d = Math.sqrt(d2), p = (m - d) * 0.5 * FIRM / d; xi -= dx * p; yi -= dy * p; x[j] += dx * p; y[j] += dy * p; }
+              }
+            }
+          }
+          x[i] = xi; y[i] = yi; touch[i] += ti;
+        }
+      }
+    },
+    /* One step. swing = how hard the tone drives the plate (0..1), air = how strong the drift of the breath out is (0..1). */
+    step(dt, swing, air) {
+      this.part();
+      const n = this.n, x = this.x, y = this.y, vx = this.vx, vy = this.vy, touch = this.touch;
+      const tone = this.tone, R = tone.R, dR = tone.dR, lines = tone.n;
+      const kick = KICK * Math.sqrt(3) / tone.L * Math.sqrt(dt) * swing, slide = DRIFT * swing * swing * dt / (tone.L * tone.L);
+      const lift = swing > 0 ? LIFT / swing : Infinity, shake = swing > 0 ? SHAKE / swing : Infinity;
+      const keep = Math.exp(-dt / GLIDE_TURN), push = GLIDE * air * Math.sqrt(3 * (1 - keep * keep)), gliding = air > 0;
+      const rim2 = RIM * RIM, U = 4.656612873077393e-10;
+      let sd = seed;                                              // xorshift: numbers between -1 and 1
+      for (let i = 0; i < n; i++) {
+        let px = x[i], py = y[i], dx = 0, dy = 0;
+        if (swing > 0) {
+          // the plate under the grain: W = its swing there, (wx, wy) = the slope of the swing
+          const r = Math.sqrt(px * px + py * py), fr = r * K, k = fr < K ? fr | 0 : K, f = fr - k;
+          const Rr = R[k] + (R[k + 1] - R[k]) * f, dRr = dR[k] + (dR[k + 1] - dR[k]) * f;
+          const c1 = r > 1e-6 ? -py / r : 1, s1 = r > 1e-6 ? px / r : 0;      // cosine and sine of the angle from straight up
+          let W, wx, wy;
+          if (lines === 0) { W = Rr; wx = dRr * s1; wy = -dRr * c1; }
+          else {
+            let c = 1, s = 0, bc = c1, bs = s1, e = lines;                      // (c1 + i s1) to the power of `lines`
+            while (e) {
+              if (e & 1) { const t = c * bc - s * bs; s = s * bc + c * bs; c = t; }
+              e >>= 1;
+              if (e) { const t = bc * bc - bs * bs; bs = 2 * bc * bs; bc = t; }
+            }
+            const wr = dRr * s, wa = r > 1e-4 ? lines * Rr * c / r : 0;           // slope along the radius, and around
+            W = Rr * s; wx = wr * s1 + wa * c1; wy = -wr * c1 + wa * s1;
+          }
+          const A = W < 0 ? -W : W;                               // times `swing` = how hard the plate moves here
+          if (A > lift) {
+            const held = touch[i], free = held < 2 || A > shake ? 1 : held === 2 ? 0.5 : 0;
+            if (free > 0) {
+              const go = (1 - lift / A) * free, down = slide * go * W, hop = kick * go * A;
+              sd ^= sd << 13; sd ^= sd >>> 17; sd ^= sd << 5; dx = hop * ((sd >>> 0) * U - 1) - down * wx;
+              sd ^= sd << 13; sd ^= sd >>> 17; sd ^= sd << 5; dy = hop * ((sd >>> 0) * U - 1) - down * wy;
+            }
+          }
+        }
+        if (gliding) {
+          sd ^= sd << 13; sd ^= sd >>> 17; sd ^= sd << 5; vx[i] = vx[i] * keep + push * ((sd >>> 0) * U - 1);
+          sd ^= sd << 13; sd ^= sd >>> 17; sd ^= sd << 5; vy[i] = vy[i] * keep + push * ((sd >>> 0) * U - 1);
+          dx += vx[i] * dt; dy += vy[i] * dt;
+        } else if (vx[i] !== 0 || vy[i] !== 0) {
+          vx[i] *= keep; vy[i] *= keep; dx += vx[i] * dt; dy += vy[i] * dt;
+          if (vx[i] * vx[i] + vy[i] * vy[i] < 1e-10) { vx[i] = 0; vy[i] = 0; }
+        }
+        if (dx > 0.04) dx = 0.04; else if (dx < -0.04) dx = -0.04;
+        if (dy > 0.04) dy = 0.04; else if (dy < -0.04) dy = -0.04;
+        px += dx; py += dy;
+        const r2 = px * px + py * py;
+        if (r2 > rim2) {                                          // the rim turns a grain back
+          const rr = Math.sqrt(r2), back = Math.max(0.5, (2 * RIM - rr) / rr), ox = px / rr, oy = py / rr, out = vx[i] * ox + vy[i] * oy;
+          px *= back; py *= back;
+          if (out > 0) { vx[i] -= 2 * out * ox; vy[i] -= 2 * out * oy; }
+        }
+        x[i] = px; y[i] = py;
+      }
+      seed = sd;
+    }
+  };
+
+  /* ================= 3. The breath ================= */
+  const INHALE = 5, EXHALE = 5;
+  const SWELL = 0.6;        // the tone swells ahead of the breath: under 1, the sand starts to move sooner
+  const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ease = u => (1 - Math.cos(Math.PI * clamp01(u))) / 2;
+  const unease = a => Math.acos(1 - 2 * clamp01(a)) / Math.PI;
+  const breath = { inhale: true, t: 0, own: false, swing: 0, air: 0, from: 1 };
+  function breathe(dt) {
+    const b = breath;
+    b.t += dt;
+    if (b.inhale) {
+      b.swing = Math.pow(ease(b.t / INHALE), SWELL); b.air = 0;
+      if (!b.own && b.t >= INHALE) { b.inhale = false; b.t = 0; b.from = b.swing; }
+    } else {
+      const u = clamp01(b.t / EXHALE), let_go = clamp01(u / 0.3);
+      b.swing = b.from * (1 - let_go * let_go * (3 - 2 * let_go));          // the tone lets go in the first third
+      b.air = Math.sin(Math.PI * u);
+      if (b.t >= EXHALE) { b.inhale = true; b.t = 0; b.own = false; b.swing = 0; b.air = 0; }
+    }
+  }
+  function press() {
+    if (breath.own && breath.inhale) return;
+    if (!breath.inhale) { breath.inhale = true; breath.t = INHALE * unease(Math.pow(breath.swing, 1 / SWELL)); }
+    breath.own = true;
+  }
+  function release() {
+    if (!breath.own || !breath.inhale) return;
+    breath.inhale = false; breath.t = 0; breath.from = breath.swing;
+  }
+
+  /* ================= 4. The sky =================
+     The app's 24-hour sky (TBA Sky, look "tba", 40 degrees north at the equinox, looking west), baked to 72 moments
+     of six colours each, from straight up to the horizon. The page shows the one for the viewer's clock. */
+  const SKY = [[0,"091f2e091f2e09202f0b22330d27390e283b"],[0.717,"091f2e091f2e09202f0b22330d27390e283b"],[1.435,"091f2e091f2e09202f0b22330d27390e283b"],[2.152,"091f2e091f2e09202f0b22330d27390e283b"],[2.869,"091f2e091f2e09202f0b22330d27390e283b"],[3.586,"091f2e091f2e09202f0b22330d27390e283b"],[4.299,"091f2e091f2e09202f0b22330d27390e283a"],[4.565,"0a21310a21310a22320b24340c26370d2638"],[4.69,"0c25360c25360c26370d27380c25370c2536"],[4.79,"0e283b0e283b0e293c0f2a3d0c26370b2333"],[4.88,"0f2b3f0f2b3f102c40102d410e283a0b2232"],[4.97,"112e42112e42112f44123146102c400c2435"],[5.059,"12304512304613324814344b1332470f293c"],[5.149,"12334912334a13354d14385017384e183042"],[5.239,"10354f10354f103852123b561b3d54233647"],[5.328,"0d39560c38550c3a570b3d5b1b41592b3b4b"],[5.418,"0f3d5e0e3d5e0e3d5f053e6019435e313f4f"],[5.508,"1743661a43661f4567194366164563364355"],[5.597,"234a6e284c6f305072364f6e1c496a3c485b"],[5.687,"325275385577435b7b4f5e7938506e444f61"],[5.777,"3f5a7a455e7d536683646c83685c6d4e5666"],[5.866,"4862804f67835e718a747a8c8f716f595e6b"],[5.956,"4e6a86556f89657a917c86959f867864666f"],[6.047,"4e6d8755728b657e947d8d9aa49382746a6d"],[6.141,"4c6e8851738c6280967a909fa49c8c8d7067"],[6.243,"476d894c738d5c81997693a3a2a397997a66"],[6.356,"426c8846718d57809a7194a79fa8a19e846c"],[6.489,"3c6a88406f8d517f9b6d96ac9eadaca18e78"],[6.665,"3768873a6c8c4b7e9d6997b19eb3b7a49888"],[6.993,"326688336a8d447c9f6399b79ebac5a9a59e"],[7.696,"316a8f2f6a913c7ba15b97ba97bbccaaaeb1"],[8.414,"336d942e6b933878a15493b990b8ccaab1b8"],[9.131,"3670982f6c953677a04f8fb689b3cba8b0ba"],[9.848,"3a739a316e973676a04c8cb485b0c8a6afb9"],[10.565,"3e759d35719a3878a14c8bb381adc6a6aeb9"],[11.283,"41779e3a759d3c7aa44d8cb480abc6a6aeb8"],[12,"42789f4078a0417ea7508eb681acc6a7aeb8"],[12.717,"41779e457ca34883ab5692b985afc8aab0b9"],[13.435,"3e759d497ea55088af5e98bd8cb3cbb0b4bb"],[14.152,"3a739a4b7fa5598db26a9fc196b9ceb9babe"],[14.869,"3670984b7fa56192b577a6c6a4c1d3c7c2c3"],[15.586,"336d94487da26794b686aec9b5cad7d8cec8"],[16.304,"316a8f45799d6893b38fb1c9c3d0d8e5d7c9"],[17.007,"326688437395658daa93aec1cbd0d0ecd7bc"],[17.335,"3768874673916589a391a7b6c7c6c0e8c798"],[17.511,"3c6a8849739066879f90a1aec3bdb1e2b778"],[17.644,"426c884e748f69869c909da8c0b6a4dea75a"],[17.757,"476d8952758f6b859a909aa3bfaf9ad89442"],[17.859,"4c6e8855758e6c83988e96a0bca893ce7e3d"],[17.953,"4e6d8757738d6b819789929fb6a290b66b55"],[18.044,"4e6a8655708b667d95818e9ead9d908d6767"],[18.134,"4862804e68855e759076869aa2978e7a6166"],[18.223,"3f5a7a456080546d8b6c7e969a908c715962"],[18.313,"32527538587b476587607894948d8d6e525d"],[18.403,"234a6e295175385e825372928d8c8f6e4b56"],[18.492,"1743661d496d2d577a476d8d878c9273454b"],[18.582,"0f3d5e154365234f72406787858d93783f41"],[18.672,"0d3956103d5c1b4869365f7e828c91793a3a"],[18.761,"10354f11385315415e2a55757b868c743637"],[18.851,"12334913354d153b551f4b696e7d87693338"],[18.941,"12304513334815374f19405b59708358303b"],[19.03,"112e4212304514354b183c5540617b412e3e"],[19.12,"0f2b3f102e42133247173951284f6b232d40"],[19.21,"0e283b0f2a3e112f4315354c1b415b0f2b3e"],[19.31,"0c25360d27390f2a3d12304516384f0e283b"],[19.435,"0a21310b22330c24360e293c1231460d2739"],[19.701,"091f2e091f2e0920300b23340e283b0e283a"],[20.414,"091f2e091f2e09202f0b22330d27390e283b"],[21.131,"091f2e091f2e09202f0b22330d27390e283b"],[21.848,"091f2e091f2e09202f0b22330d27390e283b"],[22.565,"091f2e091f2e09202f0b22330d27390e283b"],[23.283,"091f2e091f2e09202f0b22330d27390e283b"]];
+  const SKIES = [['now', 'Sky: now', null], ['noon', 'Sky: noon', 12], ['sunset', 'Sky: sunset', 17.8], ['night', 'Sky: night', 0]];
+  let skyAt = 0, ink = '#fff';
+  function skyColours(hour) {
+    hour = ((hour % 24) + 24) % 24;
+    let i = SKY.length - 1;
+    while (i > 0 && SKY[i][0] > hour) i--;
+    const a = SKY[i], b = SKY[(i + 1) % SKY.length], end = i + 1 < SKY.length ? b[0] : 24, f = (hour - a[0]) / (end - a[0]), out = [];
+    for (let k = 0; k < 6; k++) {
+      const c = [];
+      for (let j = 0; j < 3; j++) { const p = parseInt(a[1].substr(k * 6 + j * 2, 2), 16), q = parseInt(b[1].substr(k * 6 + j * 2, 2), 16); c.push(Math.round(p + (q - p) * f)); }
+      out.push(c);
+    }
+    return out;
+  }
+  function paintSky() {
+    const set = SKIES[skyAt][2], now = new Date(), hour = set === null ? now.getHours() + now.getMinutes() / 60 : set;
+    const c = skyColours(hour), root = document.documentElement.style;
+    root.setProperty('--sky', 'linear-gradient(180deg, ' + c.map((v, k) => `rgb(${v[0]}, ${v[1]}, ${v[2]}) ${k * 20}%`).join(', ') + ')');
+    // black or white: the one that still reads best at its worst place on this sky
+    const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    let white = Infinity, black = Infinity;
+    for (const v of c) {
+      const lum = 0.2126 * lin(v[0]) + 0.7152 * lin(v[1]) + 0.0722 * lin(v[2]);
+      white = Math.min(white, 1.05 / (lum + 0.05)); black = Math.min(black, (lum + 0.05) / 0.05);
+    }
+    const next = white >= black ? '#fff' : '#000';
+    root.setProperty('--ink', next); root.setProperty('--on', next === '#fff' ? '#000' : '#fff');
+    ink = next;
+    el.sky.textContent = SKIES[skyAt][1];
+  }
+
+  /* ================= 5. Drawing ================= */
+  const el = {
+    canvas: document.getElementById('plate'), stage: document.getElementById('stage'), phase: document.getElementById('phase'),
+    read: document.getElementById('read'), hint: document.getElementById('hint'), tones: document.getElementById('tones'),
+    grains: document.getElementById('look-grains'), dots: document.getElementById('look-dots'), sound: document.getElementById('sound'),
+    sky: document.getElementById('sky'), about: document.getElementById('about'), aboutOpen: document.getElementById('about-open'),
+    numbers: document.getElementById('numbers')
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PITCH = 0.0535;      // the screen of the dots: distance between dots, in plate radii (about 37 dots across)
+  const view = {
+    ctx: el.canvas.getContext('2d'), side: 0, R: 0, dots: false, M: 0, c0: 0, load: null, shown: null,
+    img: null, word: null, stamps: [], width: [], half: [],
+
+    resize() {
+      const box = el.stage.getBoundingClientRect(), css = Math.floor(Math.max(120, Math.min(box.width, box.height, 620)));
+      // grains are written pixel by pixel, so two device pixels to a point is enough; the dots are round paths and take three
+      const dpr = Math.min(window.devicePixelRatio || 1, this.dots ? 3 : 2), side = Math.round(css * dpr);
+      if (side === this.side) return;
+      el.canvas.style.width = el.canvas.style.height = css + 'px';
+      el.canvas.width = el.canvas.height = side;
+      this.side = side; this.R = side / 2 - 3; this.img = null;
+      this.sprites();
+    },
+    /* Three sizes of round grain, each as 16 small stamps of coverage (one for every quarter-pixel position), so a
+       grain that creeps along moves smoothly. The image holds the ink's colour in every pixel; only alpha is stamped. */
+    sprites() {
+      if (!this.side) return;
+      const d = sand.grain * this.R * 2 / Math.sqrt(Math.PI);     // a disc as large as the grain's square
+      this.stamps = []; this.width = []; this.half = [];
+      for (const size of [d * 0.78, d, d * 1.3]) {
+        const dia = Math.max(1.1, size), w = Math.ceil(dia) + 1, set = [];
+        for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) {
+          const st = new Uint8Array(w * w), cx = (a + 0.5) / 4 + dia / 2, cy = (b + 0.5) / 4 + dia / 2, rr = dia * dia / 4;
+          for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) {
+            let hit = 0;
+            for (let v = 0; v < 4; v++) for (let u = 0; u < 4; u++) { const ex = i + (u + 0.5) / 4 - cx, ey = j + (v + 0.5) / 4 - cy; if (ex * ex + ey * ey <= rr) hit++; }
+            st[j * w + i] = Math.round(hit * 255 / 16);
+          }
+          set.push(st);
+        }
+        this.stamps.push(set); this.width.push(w); this.half.push(dia / 2);
+      }
+      if (!this.img) { this.img = this.ctx.createImageData(this.side, this.side); this.word = new Uint32Array(this.img.data.buffer); }
+    },
+    grains() {
+      const n = sand.n, x = sand.x, y = sand.y, kind = sand.kind, R = this.R, side = this.side, mid = side / 2, data = this.img.data;
+      this.word.fill(ink === '#fff' ? 0x00ffffff : 0);            // every pixel: the ink's colour, clear
+      for (let i = 0; i < n; i++) {
+        const j = kind[i], w = this.width[j], X = mid + x[i] * R - this.half[j], Y = mid + y[i] * R - this.half[j], ix = X | 0, iy = Y | 0;
+        const st = this.stamps[j][(((Y - iy) * 4) | 0) * 4 + (((X - ix) * 4) | 0)], skip = (side - w) * 4;
+        let p = (iy * side + ix) * 4 + 3, q = 0;
+        for (let b = 0; b < w; b++, p += skip) for (let a = 0; a < w; a++, p += 4, q++) data[p] += st[q];   // the array stops at 255 by itself
+      }
+      this.ctx.putImageData(this.img, 0, 0);
+    },
+    /* The same sand as a halftone screen at 45 degrees: each dot covers as much of its cell as the sand in it does. */
+    dotsDraw(dt) {
+      if (!this.load) {
+        this.c0 = Math.ceil(1 / PITCH) + 1; this.M = 2 * this.c0 + 2;
+        this.load = new Float32Array(this.M * this.M); this.shown = new Float32Array(this.M * this.M);
+      }
+      const M = this.M, c0 = this.c0, load = this.load, shown = this.shown, n = sand.n, x = sand.x, y = sand.y, k = Math.SQRT1_2 / PITCH;
+      load.fill(0);
+      for (let i = 0; i < n; i++) {
+        const gu = (x[i] + y[i]) * k + c0, gv = (y[i] - x[i]) * k + c0, iu = gu | 0, iv = gv | 0, fu = gu - iu, fv = gv - iv, o = iv * M + iu;
+        load[o] += (1 - fu) * (1 - fv); load[o + 1] += fu * (1 - fv); load[o + M] += (1 - fu) * fv; load[o + M + 1] += fu * fv;
+      }
+      const share = sand.grain * sand.grain / (PITCH * PITCH), follow = dt > 0 ? 1 - Math.exp(-dt / 0.1) : 1;
+      const c = this.ctx, R = this.R, mid = this.side / 2, P = PITCH * R, rimSq = (RIM + 0.012) * (RIM + 0.012);
+      c.clearRect(0, 0, this.side, this.side);
+      c.fillStyle = ink; c.beginPath();
+      for (let iv = 0; iv < M; iv++) for (let iu = 0; iu < M; iu++) {
+        const o = iv * M + iu, u = (iu - c0) * PITCH, v = (iv - c0) * PITCH, px = (u - v) * Math.SQRT1_2, py = (u + v) * Math.SQRT1_2;
+        if (px * px + py * py > rimSq) { shown[o] = 0; continue; }
+        const f = Math.min(0.74, load[o] * share);
+        shown[o] += (f - shown[o]) * follow;
+        const rad = P * Math.sqrt(shown[o] / Math.PI);
+        if (rad < 0.3) continue;
+        const cx = mid + px * R, cy = mid + py * R;
+        c.moveTo(cx + rad, cy); c.arc(cx, cy, rad, 0, 6.2832);
+      }
+      c.fill();
+    },
+    draw(dt) { if (this.dots) this.dotsDraw(dt); else this.grains(); }
+  };
+
+  /* ================= 6. The tone you hear ================= */
+  const audio = { ctx: null, osc: null, tone: null, air: null, on: false };
+  function soundOn() {
+    try {
+      if (!audio.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext, a = new AC();
+        audio.ctx = a;
+        audio.osc = a.createOscillator(); audio.osc.type = 'sine'; audio.osc.frequency.value = now.hz;
+        audio.tone = a.createGain(); audio.tone.gain.value = 0;
+        audio.osc.connect(audio.tone).connect(a.destination); audio.osc.start();
+        const buf = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = a.createBufferSource(), band = a.createBiquadFilter();
+        src.buffer = buf; src.loop = true; band.type = 'bandpass'; band.frequency.value = 650; band.Q.value = 0.5;
+        audio.air = a.createGain(); audio.air.gain.value = 0;
+        src.connect(band).connect(audio.air).connect(a.destination); src.start();
+      }
+      audio.ctx.resume(); audio.on = true;
+    } catch (e) { audio.on = false; }
+    return audio.on;
+  }
+  function soundOff() { audio.on = false; if (audio.ctx) { const t = audio.ctx.currentTime; audio.tone.gain.setTargetAtTime(0, t, 0.03); audio.air.gain.setTargetAtTime(0, t, 0.03); } }
+  function soundFollow() {
+    if (!audio.on) return;
+    const t = audio.ctx.currentTime, low = Math.min(1.6, Math.max(0.6, Math.sqrt(420 / now.hz)));   // low tones need more to be heard
+    audio.osc.frequency.setTargetAtTime(now.hz, t, 0.04);
+    audio.tone.gain.setTargetAtTime(0.14 * low * breath.swing * breath.swing, t, 0.06);
+    audio.air.gain.setTargetAtTime(0.05 * breath.air, t, 0.08);
+  }
+
+  /* ================= 7. The page ================= */
+  const TONES = [[0, 3], [3, 2], [6, 1], [5, 2], [8, 1], [8, 2]];        // straight lines through the centre, circles
+  const POOL = []; for (let n = 0; n <= 12; n++) for (let s = 1; s <= 3; s++) if (n + 2 * s >= 5 && n + 2 * s <= 15) POOL.push([n, s]);   // what Any picks from
+  const BUDGET = 7, FEWEST = 3000;      // ms of work a frame before the sand thins out, and the least sand it thins to
+  let now = null, slow = 0, cost = 0, raf = 0, last = 0;
+  const state = { tone: 4, any: null, dots: false, sky: 0 };
+
+  function icon(t) {
+    // a small drawing of where the sand will lie: the still middle, the spokes, the rings
+    let d = '';
+    for (let k = 0; k < 2 * t.n; k++) { const a = Math.PI * k / t.n, s = Math.sin(a), c = -Math.cos(a), r0 = Math.max(t.heart * 0.9, 0.02); d += `M${(r0 * s).toFixed(3)} ${(r0 * c).toFixed(3)}L${(0.97 * s).toFixed(3)} ${(0.97 * c).toFixed(3)}`; }
+    const rings = t.rings.map(r => `<circle r="${r.toFixed(3)}" fill="none" stroke="currentColor" stroke-width="0.085"/>`).join('');
+    const heart = t.heart > 0.08 ? `<circle r="${(t.heart * 0.9).toFixed(3)}" fill="currentColor"/>` : '';
+    return `<svg viewBox="-1 -1 2 2" aria-hidden="true">${heart}<path d="${d}" stroke="currentColor" stroke-width="0.085" stroke-linecap="round" fill="none"/>${rings}</svg>`;
+  }
+  function buildTones() {
+    TONES.forEach(([n, s], k) => {
+      const t = makeTone(n, s), b = document.createElement('button');
+      b.className = 'tone'; b.type = 'button'; b.innerHTML = icon(t);
+      b.setAttribute('aria-label', `Tone ${k + 1}: ${describe(t)}, ${Math.round(t.hz)} hertz`);
+      b.addEventListener('click', () => { state.tone = k; state.any = null; setTone(t, true); });
+      el.tones.appendChild(b);
+    });
+    const any = document.createElement('button');
+    any.className = 'tone'; any.type = 'button'; any.textContent = 'Any';
+    any.setAttribute('aria-label', 'Any tone: another figure, picked at random');
+    any.addEventListener('click', () => {
+      let p; do { p = POOL[(Math.random() * POOL.length) | 0]; } while (now && p[0] === now.n && p[1] === now.s);
+      state.tone = -1; state.any = p; setTone(makeTone(p[0], p[1]), true);
+    });
+    el.tones.appendChild(any);
+  }
+  function setTone(t, restart) {
+    now = t; sand.tone = t;
+    [...el.tones.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === (state.tone < 0 ? TONES.length : state.tone))));
+    el.read.innerHTML = '';
+    el.read.append(describe(t), document.createElement('br'), Math.round(t.hz) + ' Hz');
+    if (restart) {
+      if (still) { settle(); view.draw(0); }
+      else { breath.inhale = true; breath.t = 0; breath.own = false; breath.swing = 0; breath.air = 0; }
+    }
+  }
+  function setLook(dots) {
+    state.dots = view.dots = dots;
+    el.grains.setAttribute('aria-pressed', String(!dots)); el.dots.setAttribute('aria-pressed', String(dots));
+    if (view.shown) view.shown.fill(0);
+    view.resize(); view.draw(0);
+  }
+  // run the sand ahead without drawing: `seconds` of breath from where it stands
+  function ahead(seconds) { for (let k = Math.round(seconds * 60); k > 0; k--) { breathe(1 / 60); sand.step(1 / 60, breath.swing, breath.air); } }
+  function settle() { breath.inhale = true; breath.t = 0; breath.own = true; ahead(INHALE); breath.own = false; }
+
+  function frame(t) {
+    const dt = Math.min(0.25, Math.max(0, (t - last) / 1000)); last = t;
+    const t0 = performance.now();
+    breathe(dt);                                                  // the breath keeps the real clock
+    sand.step(Math.min(dt, 0.05), breath.swing, breath.air);      // the sand takes one step a frame, never a long one
+    view.draw(dt);
+    cost += (performance.now() - t0 - cost) * 0.05;
+    const word = breath.inhale ? 'Inhale' : 'Exhale';
+    if (el.phase.textContent !== word) el.phase.textContent = word;
+    soundFollow();
+    // a slow device gets fewer, larger grains: the same cover of sand. One slow second is enough to decide.
+    if (cost > BUDGET && sand.n > FEWEST) {
+      slow += dt;
+      if (slow > 1) { const cut = Math.max(0.5, Math.min(0.85, 0.85 * BUDGET / cost)); slow = 0; cost *= cut; sand.setCount(Math.max(FEWEST, Math.round(sand.n * cut))); view.sprites(); }
+    } else slow = 0;
+    raf = requestAnimationFrame(frame);
+  }
+  function numbers() {
+    el.numbers.textContent = `On this device now: ${sand.n.toLocaleString('en')} grains, ${cost < 0.05 ? 'no time measured yet' : cost.toFixed(1) + ' ms of work a frame'}. A frame at 60 a second has 16.7 ms.`;
+  }
+
+  function start(saved) {
+    if (saved && typeof saved === 'object') {
+      if (Number.isInteger(saved.tone) && saved.tone >= -1 && saved.tone < TONES.length) state.tone = saved.tone;
+      if (Array.isArray(saved.any) && makeTone(saved.any[0] | 0, saved.any[1] | 0)) state.any = [saved.any[0] | 0, saved.any[1] | 0]; else if (state.tone < 0) state.tone = 4;
+      state.dots = !!saved.dots;
+      if (Number.isInteger(saved.sky) && saved.sky >= 0 && saved.sky < SKIES.length) state.sky = saved.sky;
+    }
+    sand.init(11000);
+    buildTones();
+    skyAt = state.sky; paintSky(); setInterval(paintSky, 30000);
+    view.resize();
+    setTone(state.tone < 0 ? makeTone(state.any[0], state.any[1]) : makeTone(...TONES[state.tone]), false);
+    view.dots = state.dots; el.grains.setAttribute('aria-pressed', String(!state.dots)); el.dots.setAttribute('aria-pressed', String(state.dots)); view.resize();
+    if (still) {
+      settle(); el.phase.textContent = 'Inhale';
+      el.hint.textContent = 'Motion is reduced on this device, so each figure is shown at the top of a breath in.';
+    } else ahead(2.2);                                            // open part of the way into the first breath in
+    view.draw(0);
+    new ResizeObserver(() => { view.resize(); view.draw(0); }).observe(el.stage);
+
+    el.grains.addEventListener('click', () => setLook(false));
+    el.dots.addEventListener('click', () => setLook(true));
+    el.sky.addEventListener('click', () => { skyAt = state.sky = (skyAt + 1) % SKIES.length; paintSky(); view.draw(0); });
+    el.sound.addEventListener('click', () => {
+      const on = el.sound.getAttribute('aria-pressed') !== 'true';
+      if (on && !soundOn()) { el.hint.textContent = 'This browser did not let the page play sound.'; return; }
+      if (!on) soundOff();
+      el.sound.setAttribute('aria-pressed', String(on));
+    });
+    let timer = 0;
+    el.aboutOpen.addEventListener('click', () => { numbers(); clearInterval(timer); timer = setInterval(numbers, 500); el.about.showModal(); });
+    el.about.addEventListener('close', () => clearInterval(timer));
+    el.about.addEventListener('click', e => { if (e.target === el.about) el.about.close(); });
+
+    if (!still) {
+      // your own breath: hold the plate, or the space bar, to breathe in; let go to breathe out
+      const c = el.canvas;
+      c.addEventListener('pointerdown', e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (_) {} press(); });
+      for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) c.addEventListener(name, release);
+      c.addEventListener('contextmenu', e => e.preventDefault());
+      addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && (e.target === c || e.target === document.body)) { e.preventDefault(); if (!e.repeat) press(); } });
+      addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
+      addEventListener('blur', release);
+      // a hidden page stops drawing, so its tone must stop too
+      document.addEventListener('visibilitychange', () => { if (document.hidden && audio.ctx) { const t = audio.ctx.currentTime; audio.tone.gain.setTargetAtTime(0, t, 0.03); audio.air.gain.setTargetAtTime(0, t, 0.03); } });
+      last = performance.now(); raf = requestAnimationFrame(frame);
+    }
+    window.claude?.hot?.snapshot?.(() => ({ tone: state.tone, any: state.any, dots: state.dots, sky: state.sky }));
+    // for checks and stills: step the page by hand
+    window.sandStudy = { sand, breath, view, state, makeTone, setTone, setLook, ahead, settle, stop() { cancelAnimationFrame(raf); }, cost: () => cost };
+  }
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
