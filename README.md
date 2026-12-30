@@ -31,4 +31,3 @@ New: `/support/`, `/about/`, `/app/`, `/sound/`, `/workouts/`, `/patterns/`, `/g
 - What the Flock's privacy page prints the company name and support@thebreathing.app, no postal address.
   Its date reads 29 December 2026 and should be the day it goes public.
 - What the Flock's app page has no App Store button yet.
-- The about page names six people, as on dx.thebreathing.app/about. Two of them are not on the 2026 team slide: confirm before it goes public.
